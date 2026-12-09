@@ -17,7 +17,7 @@ const FRENTES = [
       {id:'artefato', custo:3, max:1, un:'Artefato', nome:'Artefato de software documentado', desc:'Acelerador reutilizável com documentação e validação.',
         campos:[{k:'n', l:'Nome do artefato', ph:'Nome'},{k:'d', l:'O que ele faz', ph:'Em uma frase'}]}
     ]},
-  { id:'kr2', titulo:'KR2 · Disseminação de conhecimento', orcamento:8, orcLider:6, minimo:4,
+  { id:'kr2', titulo:'KR2 · Disseminação de conhecimento', orcamento:8, orcLider:8, minimo:4,
     itens:[
       {id:'apres', custo:3, max:2, un:'Apresentação', nome:'Apresentação elaborada', desc:'Tech Talk, Templo Jedi, Academia Jedi ou palestra, com material preparado.',
         campos:[{k:'t', l:'Tema', ph:'Tema da apresentação'},

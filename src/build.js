@@ -205,7 +205,7 @@ const tabela=(cap,cabItem,linhas,lim,colPts)=>`
   </div>`;
 const tabelas=lim=>
   tabela('<strong>KR1 Autocapacitação</strong> · total de '+(lim?'10 pontos para o time e 8 para o líder · referência: 1 ponto ≈ 20 h de dedicação':'10 pontos'),'',linhasKr1(lim),lim,'Pontos')+
-  tabela('<strong>KR2 Disseminação</strong> · total de '+(lim?'8 pontos para o time e 6 para o líder · referência: 1 ponto ≈ 6 h de preparo':'8 pontos'),'',linhasKr2(lim),lim,'Pontos')+
+  tabela('<strong>KR2 Disseminação</strong> · total de '+(lim?'8 pontos para o time e 8 para o líder · referência: 1 ponto ≈ 6 h de preparo':'8 pontos'),'',linhasKr2(lim),lim,'Pontos')+
   tabela('<strong>KR3 Entregas em cliente</strong> · '+(lim?'líder: obrigatória, mínimo de 3 pontos, sem abono · time: opcional, cada entrega gera créditos que abatem pontos da KR1 ou da KR2':'opcional · cada entrega gera créditos que abatem pontos da KR1 ou da KR2'),'',linhasKr3(lim),lim,lim?'Créditos ou pontos':'Créditos');
 
 /* ---------- time ---------- */
@@ -302,7 +302,7 @@ const pontosLider=`<section id="pontos">
     <p>Cada valor combina esforço em horas, custo e aderência à estratégia. Nas certificações, o fornecedor estratégico pesa mais que o tema isolado, porque reforça a parceria da SDA. No KR2, falar ao vivo exige mais preparo e exposição que escrever, e escrever para um canal oficial exige mais que organizar material de consulta.</p>
     <h3>Como a KR3 funciona</h3>
     <p><strong>Para o time.</strong> Os totais são 10 pontos na KR1 e 8 na KR2. A KR3 (seção 6.2.3 do Playbook) é opcional. Cada entrega gera créditos, e a pessoa marca se ela abate a KR1 ou a KR2. Cada crédito reduz em 1 ponto o que ela precisa gastar naquela frente. O abono máximo é de 5 créditos na KR1 e de 4 na KR2, para que nenhuma frente fique abaixo da metade.</p>
-    <p><strong>Para o líder.</strong> Os totais são 8 pontos na KR1 e 6 na KR2, como na proposta original. A KR3 é obrigatória, vale no mínimo 3 pontos (uma entrega de alto impacto, ou duas entregas com resultado mensurável) e não substitui pontos da KR1 nem da KR2.</p>
+    <p><strong>Para o líder.</strong> Os totais são 8 pontos na KR1 e 8 na KR2 (a KR2 do líder foi ampliada de 6 para 8, porque a KR3 é obrigatória e a disseminação é parte central do papel). A KR3 é obrigatória, vale no mínimo 3 pontos (uma entrega de alto impacto, ou duas entregas com resultado mensurável) e não substitui pontos da KR1 nem da KR2.</p>
     <p>Quem escolhe a KR3 precisa preencher todos os campos, e a ficha só gera PDF assim.</p>
     <p>As horas de referência (20 h e 6 h por ponto), os totais e os créditos são estimativas. Se você mudar um valor, as duas páginas precisam ser republicadas e as fichas já preenchidas devem ser refeitas.</p>
   </div>
@@ -311,7 +311,7 @@ const pontosLider=`<section id="pontos">
 <section id="minha-ficha">
   <span class="tag">Parte 5</span>
   <h2>Sua ficha de líder</h2>
-  <p class="lead">A sua ficha, as fichas do time e o consolidado ficam na Mesa da campanha. Lá você preenche a sua ficha (8 pontos na KR1, 6 na KR2 e KR3 obrigatória, com no mínimo 3 pontos), importa os backups do time, escreve anotações só suas, exporta o CSV e faz o backup de tudo. Para não existir mais de uma ficha sua, ela não é feita neste painel.</p>
+  <p class="lead">A sua ficha, as fichas do time e o consolidado ficam na Mesa da campanha. Lá você preenche a sua ficha (8 pontos na KR1, 8 na KR2 e KR3 obrigatória, com no mínimo 3 pontos), importa os backups do time, escreve anotações só suas, exporta o CSV e faz o backup de tudo. Para não existir mais de uma ficha sua, ela não é feita neste painel.</p>
   <p class="abrir-ficha"><a class="btn" href="campanha/">Ir para a Mesa da campanha</a></p>
 </section>
 

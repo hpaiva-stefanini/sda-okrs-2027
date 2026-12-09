@@ -645,7 +645,7 @@ function iniciarFicha(opts){
       msg.textContent=(nova?'Versão '+hp.length+' registrada':'Sem alterações novas: a versão '+hp.length+' continua a última')+' e os itens ficaram travados. Falta fazer o backup para guardar o arquivo e enviá-lo ao seu líder.';
     });
   });
-  const vazia=()=>!Object.keys(estado.qtd).length && !(estado.nome||'').trim() && !(estado.tema||'').trim() && !estado.hist.length;
+  const vazia=()=>!Object.keys(estado.qtd).length && !(estado.nome||'').trim() && !(estado.tema||'').trim() && !(estado.objetivo||'').trim() && !estado.diario.length && !estado.hist.length;
   const conf=$('f-conf');
   function concluirImport(o){
     aplicarImport(o); nome.value=estado.nome; tema.value=estado.tema; obj.value=estado.objetivo; conf.hidden=true; conf.innerHTML='';

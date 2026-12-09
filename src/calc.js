@@ -12,12 +12,16 @@ function calcular(o){
     if(!it){ r.desconhecidos++; return; }
     const fr = frenteDe(id), eKr3 = !fr;
     const det = [];
+    const cxl = (o.cx && Array.isArray(o.cx[id])) ? o.cx[id] : [];
+    const canc = u => /^\d{4}-\d\d-\d\d$/.test(cxl[u]||'');
+    let nAt = 0;
     for(let u=0;u<n;u++){
+      const cancelado = canc(u); if(!cancelado) nAt++;
       const arr = (o.d && Array.isArray(o.d[id]) && Array.isArray(o.d[id][u])) ? o.d[id][u] : null;
       let txt='';
       if(arr){
         const vals = it.campos.map((c,ci)=>String(arr[ci]||'').trim().slice(0,80));
-        if(eKr3){
+        if(eKr3 && !cancelado){
           const a = vals[it.campos.findIndex(c=>c.k==='a')];
           if(!r.lider && (a==='kr1'||a==='kr2')) r.cred[a]+=it.credito;
           if(it.campos.some((c,ci)=>!vals[ci] && !(r.lider && c.k==='a'))) r.faltaKr3=true;
@@ -25,15 +29,15 @@ function calcular(o){
         txt = it.campos.map((c,ci)=>(!vals[ci]||(r.lider&&c.k==='a'))?'':(c.k==='a'?'abona '+vals[ci].toUpperCase():fmtV(c,vals[ci]))).filter(Boolean).join(' · ');
       } else {
         txt = (u===0 && o.k && o.k[id]) ? String(o.k[id]).slice(0,90) : '';
-        if(eKr3) r.faltaKr3=true;
+        if(eKr3 && !cancelado) r.faltaKr3=true;
       }
       det.push(txt);
     }
-    if(fr) r.pts[fr.id]+=n*it.custo; else { r.kr3n+=n; r.kr3pts+=n*it.credito; }
+    if(fr) r.pts[fr.id]+=nAt*it.custo; else { r.kr3n+=nAt; r.kr3pts+=nAt*it.credito; }
     const dts=(o.dt&&o.dt[id])||[]; dts.forEach(p=>{ (p||[]).forEach(x=>{ if(x&&String(x)>r.atual) r.atual=String(x); }); });
     const krs=Array.from({length:n},(_,u)=>krsDoObj(o,id,u));
-    krs.forEach(l=>{ r.krTot+=l.length; r.krOk+=l.filter(k=>k.c).length; if(!l.length) r.semKr++; });
-    r.itens.push({id, n, nome:it.nome, un:it.un, det, krs, dt:Array.from({length:n},(_,u)=>{ const p=dts[u]||[]; return p[0]?(p[1]&&p[1]!==p[0]?fmtD(p[0])+' (editado em '+fmtD(p[1])+')':fmtD(p[0])):''; })});
+    krs.forEach((l,u)=>{ if(canc(u)) return; r.krTot+=l.length; r.krOk+=l.filter(k=>k.c).length; if(!l.length) r.semKr++; });
+    r.itens.push({id, n, nAt, nome:it.nome, un:it.un, det, krs, cx:Array.from({length:n},(_,u)=>canc(u)?cxl[u]:''), dt:Array.from({length:n},(_,u)=>{ const p=dts[u]||[]; return p[0]?(p[1]&&p[1]!==p[0]?fmtD(p[0])+' (editado em '+fmtD(p[1])+')':fmtD(p[0])):''; })});
   });
   if(r.hist.length){ const t=r.hist[r.hist.length-1].t||''; r.atual=t.slice(0,10)>r.atual?t.slice(0,10):r.atual; r.atualT=t; }
   FRENTES.forEach(f=>{ r.req[f.id]=(r.lider?f.orcLider:f.orcamento)-r.cred[f.id]; });

@@ -17,6 +17,13 @@ ele só lê os arquivos que você carregar, dentro do seu navegador.
 ## KRs do item
 Cada item escolhido na ficha (cada unidade, como "Certificação 1") tem a sua lista de KRs: as etapas para chegar lá. Cada KR tem descrição (com a meta), prazo opcional em 2027 e a marca de concluída. É preciso cadastrar ao menos uma; sem isso o item aparece como pendente (aviso, sem bloquear). As KRs entram no backup, no histórico (adicionada, alterada, concluída, removida), na Mesa, no consolidado e no CSV. Marcar uma KR como concluída não muda os pontos.
 
+## Itens travados e cancelados
+- **Importar um backup** traz tudo travado: os itens e as KRs aparecem como foram preenchidos, mas só para leitura (selo "Travado").
+- **Salvar** trava os itens e as KRs atuais e registra uma versão no histórico. Salvar não gera arquivo: ainda é preciso **Fazer backup**.
+- Num item travado, ainda é possível **marcar KRs como concluídas** e **adicionar KRs novas**. O resto só muda cancelando o item.
+- **Cancelar item** marca o item em vermelho, sem excluir, e **libera os pontos** para redistribuir (o item cancelado não conta pontos nem ocupa o limite). **Reativar** só funciona se houver pontos livres. O cancelamento aparece no histórico, na Mesa, no consolidado e no CSV.
+- É uma proteção de uso, não de segurança: o arquivo `.json` pode ser editado à mão, mas o histórico mostra as mudanças entre versões.
+
 ## Como os dados funcionam
 - A ficha é salva automaticamente no navegador (localStorage). Trocar de navegador ou de computador não leva a ficha junto.
 - **Fazer backup** baixa um arquivo `.json` (ficha, datas e histórico) com nome, data e hora, por exemplo `Backup-OKR-2027-Ana-Souza-2027-03-10_14-30.json`, para cada backup ficar único. **Importar backup** restaura esse arquivo.

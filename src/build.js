@@ -53,6 +53,17 @@ css+=`
 .kr-li .krc{display:flex;flex-direction:row;align-items:center;gap:5px;font-size:.8rem;color:var(--muted);white-space:nowrap}
 .kr-li.feita input.krt{text-decoration:line-through;opacity:.75}.kr-li.feita .kn{background:var(--good);color:#fff}
 .krres{margin:2px 0 4px;padding-left:1.2em;list-style:none;font-size:.88rem;color:var(--muted)}.krres li.feita{text-decoration:line-through;opacity:.8}
+.unit.travada .fields input:disabled,.unit.travada .fields select:disabled,.unit.cancelada .fields input:disabled,.unit.cancelada .fields select:disabled,.krs-item input:disabled{opacity:.8;cursor:not-allowed}
+.selo-trav,.selo-canc{display:inline-block;font:700 .6rem/1 var(--display);letter-spacing:.08em;text-transform:uppercase;border-radius:999px;padding:3px 8px;margin-left:6px;vertical-align:middle}
+.selo-trav{color:var(--muted);border:1px solid var(--line)}
+.selo-canc{color:#fff;background:var(--bad);border:1px solid var(--bad)}
+.unit.cancelada{border-top:2px solid var(--bad);background:color-mix(in srgb,var(--bad) 9%,transparent);border-radius:8px;padding:10px}
+.unit.cancelada .fields,.unit.cancelada .krs-item{text-decoration:line-through;text-decoration-color:var(--bad)}
+.unit.cancelada h5{color:var(--bad)}
+.unit-acoes{display:flex;align-items:center;gap:10px;flex-wrap:wrap;margin-top:10px}
+.unit-acoes .hint{margin:0;font-size:.8rem}
+button.danger{color:var(--bad);border-color:var(--bad)}button.danger:hover:not(:disabled){background:var(--bad);color:#fff}
+.res li.canc,.krres li.canc,.its li.canc{color:var(--bad);text-decoration:line-through}
 .diario{margin:16px 0}
 .dia-lista{list-style:none;margin:10px 0;padding:0;display:grid;gap:8px}
 .dia-lista li{display:flex;gap:12px;align-items:flex-start;border:1px solid var(--line);border-left:4px solid var(--accent);border-radius:8px;padding:10px 12px;background:var(--surface)}

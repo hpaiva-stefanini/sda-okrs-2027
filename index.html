@@ -1184,10 +1184,17 @@ function iniciarFicha(opts){
     let o=null;
     try{ o=lerBackup(await f.text()); }catch(x){ o=null; }
     if(!o){ let t=''; try{ t=await f.text(); }catch(x){} msg.textContent=motivoBackup(t); return; }
-    if(!!o.l!==!!CFG.lider){ msg.textContent=o.l?'Este backup é de uma ficha de líder. Importe-o na ficha do líder.':'Este backup é de uma ficha do time. Importe-o na ficha do time.'; return; }
-    if(vazia()){ concluirImport(o); return; }
+    let aviso='';
+    if(!!o.l!==!!CFG.lider){
+      if(o.l){ msg.textContent='Este backup é de uma ficha de líder. Importe-o na ficha do líder.'; return; }
+      /* backup feito na ficha do time: aproveita o que existe também na ficha do líder */
+      const perdidos=Object.keys(o.q||{}).filter(id=>!itemDe(id)).length;
+      aviso='Este backup é de uma ficha do time. Ele será convertido para a ficha do líder'+(perdidos?' ('+perdidos+' tipo(s) de item que só existem na ficha do time serão ignorados)':'')+'. ';
+      o=Object.assign({},o,{l:1});
+    }
+    if(vazia()&&!aviso){ concluirImport(o); return; }
     conf.hidden=false;
-    conf.innerHTML='<p>Importar este backup substitui a ficha que está na tela. Substituir?</p><div class="actions"><button type="button" class="btn" id="f-conf-sim">Substituir</button><button type="button" class="btn ghost" id="f-conf-nao">Cancelar</button></div>';
+    conf.innerHTML='<p>'+aviso+(vazia()?'Importar?':'Importar este backup substitui a ficha que está na tela. Substituir?')+'</p><div class="actions"><button type="button" class="btn" id="f-conf-sim">Substituir</button><button type="button" class="btn ghost" id="f-conf-nao">Cancelar</button></div>';
     $('f-conf-sim').addEventListener('click',()=>concluirImport(o));
     $('f-conf-nao').addEventListener('click',()=>{ conf.hidden=true; conf.innerHTML=''; msg.textContent='Importação cancelada.'; });
   });

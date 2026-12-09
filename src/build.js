@@ -2,6 +2,8 @@ const fs=require('fs'), path=require('path');
 const R=p=>fs.readFileSync(path.join(__dirname,p),'utf8').replace(/\r\n/g,'\n');
 const svg0=n=>'<svg class="ic" viewBox="0 0 24 24" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="9"/><circle cx="12" cy="12" r="5"/><circle cx="12" cy="12" r="1"/></svg>';
 const engine=R('engine.js');
+const FAV='<link rel="icon" type="image/png" href="data:image/png;base64,'+fs.readFileSync(path.join(__dirname,'favicon.png')).toString('base64')+'">';
+const comIcone=h=>h.replace('</title>',()=>'</title>\n'+FAV);
 let css=R('shared.css').replace('#msg{','#msg,#f-msg{');
 css+=`
 
@@ -259,7 +261,7 @@ const fabTime=`
 `;
 team=team.replace('<script>\n{{SCRIPT}}',()=>fabTime+'<script>\n{{SCRIPT}}');
 team=team.replace('{{CSS}}',()=>css+cssFab).replace('{{SCRIPT}}',()=>engine+'\n'+R('team.page.js'));
-fs.writeFileSync(path.join(__dirname,'..','index.html'),team);
+fs.writeFileSync(path.join(__dirname,'..','index.html'),comIcone(team));
 
 /* ---------- líder ---------- */
 let lead=R('leader.tpl.html');
@@ -293,7 +295,7 @@ lead=lead.replace('<span class="tag">Parte 5</span>\n  <h2>Consolidar','<span cl
 lead=lead.replace('<script>\n{{SCRIPT}}',()=>`<a class="fab" href="campanha/" aria-label="Ir para a Mesa da campanha">${svg0('kr3')}<span>Mesa da campanha</span></a>\n<script>\n{{SCRIPT}}`);
 lead=lead.replace('{{CSS}}',()=>css+cssFab).replace('{{SCRIPT}}',()=>'/* painel sem script: tudo o que muda de estado fica na Mesa da campanha */');
 fs.mkdirSync(path.join(__dirname,'..','lider'),{recursive:true});
-fs.writeFileSync(path.join(__dirname,'..','lider','index.html'),lead);
+fs.writeFileSync(path.join(__dirname,'..','lider','index.html'),comIcone(lead));
 
 /* ---------- Mesa da campanha (líder) ---------- */
 const cssMesa=`
@@ -326,5 +328,5 @@ const cssMesa=`
 let camp=R('campanha.tpl.html');
 camp=camp.replace('{{CSS}}',()=>css+cssMesa).replace('{{SCRIPT}}',()=>engine+'\n'+R('calc.js')+'\n'+R('campanha.page.js'));
 fs.mkdirSync(path.join(__dirname,'..','lider','campanha'),{recursive:true});
-fs.writeFileSync(path.join(__dirname,'..','lider','campanha','index.html'),camp);
+fs.writeFileSync(path.join(__dirname,'..','lider','campanha','index.html'),comIcone(camp));
 console.log('build ok', team.length, lead.length);

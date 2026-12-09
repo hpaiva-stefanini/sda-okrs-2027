@@ -1,0 +1,1212 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Mesa da campanha · OKRs 2027</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=IBM+Plex+Sans:wght@400;500;600&family=Oxanium:wght@500;700;800&display=swap" rel="stylesheet">
+<style>
+/* Layout: coluna única de leitura para o texto; a ficha usa duas colunas (KR1 | KR2) a partir de 900px. */
+:root{
+  --bg:#f2f4f8; --surface:#ffffff; --ink:#14213d; --muted:#5a6479; --line:#d9dee8;
+  --accent:#0b6e6e; --accent-ink:#ffffff; --gold:#b7791f; --gold-soft:#fbf1dc;
+  --good:#18794e; --warn:#b45309; --bad:#b42318; --accent-soft:#dff1f0;
+  --display:'Oxanium','Segoe UI',system-ui,sans-serif; --body:'IBM Plex Sans','Segoe UI',system-ui,sans-serif;
+}
+@media (prefers-color-scheme:dark){
+  :root:not([data-theme="light"]){
+    --bg:#0e1424; --surface:#172036; --ink:#e8ecf5; --muted:#9aa5bd; --line:#2a3550;
+    --accent:#4fd1c5; --accent-ink:#06201f; --gold:#f2c261; --gold-soft:#2b2412; --accent-soft:#12303a;
+    --good:#4ade80; --warn:#fbbf24; --bad:#f87171; color-scheme:dark;
+  }
+}
+:root[data-theme="dark"]{
+  --bg:#0e1424; --surface:#172036; --ink:#e8ecf5; --muted:#9aa5bd; --line:#2a3550;
+  --accent:#4fd1c5; --accent-ink:#06201f; --gold:#f2c261; --gold-soft:#2b2412; --accent-soft:#12303a;
+  --good:#4ade80; --warn:#fbbf24; --bad:#f87171; color-scheme:dark;
+}
+*{box-sizing:border-box}
+html{scroll-behavior:smooth}
+body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.6 var(--body);-webkit-font-smoothing:antialiased}
+h1,h2,h3{font-family:var(--display);line-height:1.15;margin:0;text-wrap:balance}
+h2{font-size:clamp(1.5rem,3vw,2rem);font-weight:700}
+h3{font-size:1.15rem;font-weight:700}
+p{margin:0 0 .8em}
+a{color:var(--accent)}
+.wrap{max-width:1080px;margin:0 auto;padding:0 20px}
+.read{max-width:720px}
+section{padding:56px 0 8px}
+.tag{font:600 .75rem/1 var(--display);letter-spacing:.12em;text-transform:uppercase;color:var(--accent)}
+.lead{font-size:1.1rem;color:var(--muted);max-width:62ch}
+header.top{background:var(--ink);color:#f4f6fb;padding:40px 0 36px}
+:root[data-theme="dark"] header.top{background:#0a0f1c}
+@media (prefers-color-scheme:dark){:root:not([data-theme="light"]) header.top{background:#0a0f1c}}
+header.top h1{font-size:clamp(2rem,5vw,3.2rem);font-weight:800;margin:10px 0 12px}
+header.top p{color:#c6cee0;max-width:60ch;margin:0}
+header.top .tag{color:#7be0d6}
+nav.jump{display:flex;flex-wrap:wrap;gap:8px;margin-top:22px}
+nav.jump a{color:#f4f6fb;text-decoration:none;border:1px solid #3c4a6b;border-radius:999px;padding:6px 14px;font-size:.9rem}
+nav.jump a:hover,nav.jump a:focus-visible{background:#7be0d6;color:#06201f;border-color:#7be0d6;outline:none}
+.grid{display:grid;gap:16px;margin-top:24px;grid-template-columns:repeat(auto-fill,minmax(300px,1fr))}
+.card{background:var(--surface);border:1px solid var(--line);border-radius:10px;padding:20px;min-width:0}
+.card .cap{font:600 .75rem/1 var(--display);letter-spacing:.1em;color:var(--muted);text-transform:uppercase;margin-bottom:8px}
+.card ul{margin:8px 0 0;padding-left:1.1em}
+.card li{margin-bottom:4px}
+.card.you{border-color:var(--accent);box-shadow:inset 4px 0 0 var(--accent)}
+.tablewrap{overflow-x:auto;margin-top:20px;border:1px solid var(--line);border-radius:10px;background:var(--surface)}
+table{border-collapse:collapse;width:100%;min-width:560px}
+th,td{text-align:left;padding:10px 14px;border-bottom:1px solid var(--line);vertical-align:top;font-size:.95rem}
+th{font:600 .75rem/1.2 var(--display);letter-spacing:.08em;text-transform:uppercase;color:var(--muted);background:color-mix(in srgb,var(--surface) 70%,var(--bg))}
+tr:last-child td{border-bottom:0}
+td.num{font-variant-numeric:tabular-nums;white-space:nowrap;font-family:var(--display);font-weight:700}
+caption{text-align:left;padding:12px 14px 0;caption-side:top;color:var(--muted);font-size:.9rem}
+.krs{display:grid;gap:16px;grid-template-columns:repeat(auto-fit,minmax(240px,1fr));margin-top:24px}
+.kr{background:var(--surface);border:1px solid var(--line);border-radius:10px;padding:20px;min-width:0}
+.kr .n{font:800 2rem/1 var(--display);color:var(--accent)}
+.kr.off{opacity:.8;border-style:dashed}
+.callout{border-left:4px solid var(--gold);background:var(--gold-soft);padding:14px 18px;border-radius:0 8px 8px 0;margin:24px 0}
+.callout strong{font-family:var(--display)}
+.steps{counter-reset:s;list-style:none;padding:0;margin:20px 0 0;display:grid;gap:10px;grid-template-columns:repeat(auto-fit,minmax(220px,1fr))}
+.steps li{counter-increment:s;background:var(--surface);border:1px solid var(--line);border-radius:10px;padding:14px 16px 14px 56px;position:relative}
+.steps li::before{content:counter(s);position:absolute;left:14px;top:12px;width:30px;height:30px;border-radius:8px;background:var(--accent);color:var(--accent-ink);font:800 1rem/30px var(--display);text-align:center}
+
+.sheet{margin-top:28px;background:var(--surface);border:2px solid var(--ink);border-radius:14px;overflow:hidden}
+:root[data-theme="dark"] .sheet{border-color:var(--accent)}
+@media (prefers-color-scheme:dark){:root:not([data-theme="light"]) .sheet{border-color:var(--accent)}}
+.sheet-head{background:var(--ink);color:#f4f6fb;padding:20px 24px;display:grid;gap:16px;grid-template-columns:repeat(auto-fit,minmax(220px,1fr));align-items:end}
+:root[data-theme="dark"] .sheet-head{background:#0a0f1c}
+@media (prefers-color-scheme:dark){:root:not([data-theme="light"]) .sheet-head{background:#0a0f1c}}
+.sheet-head h3{font-size:1.4rem;grid-column:1/-1;color:#7be0d6;letter-spacing:.06em;text-transform:uppercase}
+label.f{display:flex;flex-direction:column;gap:4px;font:600 .75rem/1 var(--display);letter-spacing:.1em;text-transform:uppercase;color:#aab4cc}
+input[type=text]{font:400 1rem var(--body);padding:9px 12px;border-radius:6px;border:1px solid var(--line);background:var(--surface);color:var(--ink);width:100%}
+.sheet-head input{background:#0f1830;color:#f4f6fb;border-color:#3c4a6b}
+input:focus-visible,button:focus-visible,textarea:focus-visible{outline:3px solid var(--accent);outline-offset:2px}
+.sheet-head input:focus-visible{outline-color:#7be0d6}
+.cols{display:grid;grid-template-columns:1fr;gap:0}
+@media (min-width:900px){.cols{grid-template-columns:1fr 1fr}.cols .col+.col{border-left:1px solid var(--line)}}
+.col{padding:24px;min-width:0}
+.col-head{display:flex;justify-content:space-between;align-items:baseline;gap:12px;flex-wrap:wrap}
+.status{font:700 .8rem/1 var(--display);letter-spacing:.06em;text-transform:uppercase;padding:6px 10px;border-radius:999px;border:1px solid currentColor}
+.status.ok{color:var(--good)} .status.low{color:var(--warn)} .status.zero{color:var(--muted)}
+.pips{display:flex;gap:5px;margin:14px 0 4px;flex-wrap:wrap}
+.pip{width:26px;height:26px;border-radius:6px;border:2px solid var(--line);background:transparent;transition:background .15s,border-color .15s}
+.pip.on{background:var(--gold);border-color:var(--gold)}
+.pip.full{background:var(--good);border-color:var(--good)}
+.count{font:700 1rem var(--display);font-variant-numeric:tabular-nums}
+.hint{color:var(--muted);font-size:.9rem}
+.items{display:flex;flex-direction:column;gap:10px;margin-top:16px}
+.item{border:1px solid var(--line);border-radius:10px;padding:12px 14px;display:grid;grid-template-columns:auto 1fr auto;gap:4px 12px;align-items:center}
+.item.picked{border-color:var(--accent);background:var(--accent-soft)}
+.cost{font:800 1.25rem/1 var(--display);color:var(--gold);background:var(--gold-soft);border-radius:8px;padding:10px 0;width:52px;text-align:center;font-variant-numeric:tabular-nums}
+.cost small{display:block;font:600 .6rem/1 var(--display);letter-spacing:.08em;margin-top:3px;color:var(--muted)}
+.item h4{margin:0;font:700 1rem/1.3 var(--body)}
+.item p.d{margin:2px 0 0;font-size:.85rem;color:var(--muted)}
+.step{display:flex;align-items:center;gap:8px}
+.step button{width:36px;height:36px;border-radius:8px;border:1px solid var(--line);background:var(--surface);color:var(--ink);font:700 1.2rem var(--display);cursor:pointer}
+.step button:hover:not(:disabled){background:var(--accent);color:var(--accent-ink);border-color:var(--accent)}
+.step button:disabled{opacity:.35;cursor:not-allowed}
+.step output{min-width:1.4em;text-align:center;font:700 1.1rem var(--display);font-variant-numeric:tabular-nums}
+.note{grid-column:1/-1}
+.note input{font-size:.9rem;padding:7px 10px}
+.summary{padding:24px;border-top:1px solid var(--line);background:color-mix(in srgb,var(--surface) 80%,var(--bg))}
+.sumgrid{display:grid;gap:20px;grid-template-columns:repeat(auto-fit,minmax(260px,1fr))}
+.sumgrid h4{margin:0 0 6px;font:700 .8rem var(--display);letter-spacing:.1em;text-transform:uppercase;color:var(--muted)}
+.sumgrid ul{margin:0;padding-left:1.1em}
+.actions{display:flex;gap:10px;flex-wrap:wrap;margin-top:18px;align-items:center}
+button.btn{font:700 .95rem var(--display);letter-spacing:.04em;padding:11px 20px;border-radius:8px;border:2px solid var(--accent);background:var(--accent);color:var(--accent-ink);cursor:pointer}
+button.btn.ghost{background:transparent;color:var(--accent)}
+button.btn:hover:not(:disabled){filter:brightness(1.08)}
+button.btn:disabled{opacity:.5;cursor:not-allowed}
+#msg,#f-msg{font-size:.9rem;color:var(--muted)}
+details.fb{margin-top:16px}
+details.fb summary{cursor:pointer;color:var(--muted);font-size:.9rem}
+textarea{width:100%;min-height:200px;font:400 .85rem/1.5 ui-monospace,Consolas,monospace;padding:12px;border:1px solid var(--line);border-radius:8px;background:var(--surface);color:var(--ink);margin-top:10px;resize:vertical}
+.units{grid-column:1/-1;display:grid;gap:10px;margin-top:6px}
+.unit{border-top:1px dashed var(--line);padding-top:10px}
+.unit h5{margin:0 0 8px;font:700 .75rem var(--display);letter-spacing:.08em;text-transform:uppercase;color:var(--accent)}
+.unit .fields{display:grid;gap:8px 10px;grid-template-columns:repeat(auto-fit,minmax(170px,1fr))}
+.unit label{font-size:.75rem;color:var(--muted);display:flex;flex-direction:column;gap:3px;min-width:0}
+.unit input,.unit select{font-size:.9rem;padding:7px 10px}
+select{font:400 1rem var(--body);padding:9px 12px;border-radius:6px;border:1px solid var(--line);background:var(--surface);color:var(--ink);width:100%}
+select:focus-visible{outline:3px solid var(--accent);outline-offset:2px}
+ul.res{margin:0;padding-left:1.1em}
+ul.res ul{margin:2px 0 8px;padding-left:1.1em;color:var(--muted);font-size:.9rem}
+.faltou{color:var(--warn)}
+footer{padding:48px 0 64px;color:var(--muted);font-size:.9rem}
+@media (max-width:520px){.item{grid-template-columns:auto 1fr}.item .step{grid-column:1/-1;justify-content:flex-end}.pip{width:22px;height:22px}}
+@media (prefers-reduced-motion:reduce){*{transition:none!important;scroll-behavior:auto!important}}
+
+
+#f-print-view{display:none}
+#f-print-view.on{display:block;position:fixed;inset:0;z-index:99999;background:#fff;color:#111;overflow:auto;font:14px/1.5 system-ui,Segoe UI,Arial,sans-serif}
+.p-bar{position:sticky;top:0;display:flex;gap:10px;align-items:center;flex-wrap:wrap;padding:10px 16px;background:#eef2f7;border-bottom:1px solid #cbd5e1}
+.p-bar span{font-size:.85rem;color:#334155}
+.p-doc{max-width:860px;margin:0 auto;padding:18px 24px 40px;-webkit-print-color-adjust:exact;print-color-adjust:exact}
+.p-head{display:flex;justify-content:space-between;align-items:center;gap:16px;background:#14213d;color:#fff;border-radius:10px;padding:16px 20px;border-bottom:4px solid #0b6e6e}
+.p-head small{font-size:.68rem;letter-spacing:.14em;color:#4fd1c5}.p-head h1{margin:2px 0;font-size:1.55rem;color:#fff;letter-spacing:.01em}.p-who{margin:0;color:#dbe4f3}
+.p-arq{display:flex;align-items:center;gap:10px;text-align:left;border:1px solid #4fd1c5;border-radius:8px;padding:8px 12px;max-width:260px}
+.p-arq svg{width:34px;height:34px;stroke:#4fd1c5;fill:none;stroke-width:1.7;flex:none}.p-arq small{display:block;color:#4fd1c5}.p-arq b{display:block;color:#fff}.p-arq span{font-size:.78rem;color:#c3cde0}
+.p-prog{margin:12px 0 4px;font-size:.8rem;color:#475569}
+.p-bar2{height:7px;background:#e2e8f0;border-radius:4px;overflow:hidden;margin:4px 0}.p-bar2 u{display:block;height:100%;background:#0b6e6e}
+.p-attrs{display:grid;grid-template-columns:repeat(3,1fr);gap:10px;margin:10px 0 6px}
+.p-attr{border:1px solid #cbd5e1;border-top:3px solid #0b6e6e;border-radius:8px;padding:9px 11px;background:#f8fafc}.p-attr.ok{border-top-color:#18794e;background:#eefaf3}
+.p-attr small{display:block;font-size:.68rem;letter-spacing:.08em;text-transform:uppercase;color:#475569}.p-attr b{font-size:1.7rem;color:#14213d;line-height:1.1}.p-attr b i{font-size:.9rem;font-style:normal;color:#64748b;font-weight:500}.p-attr em{font-style:normal;font-size:.72rem;color:#64748b}
+.p-sec{margin-top:16px;break-inside:avoid-page}.p-doc h3{font-size:1rem;margin:0 0 8px;color:#14213d;border-bottom:2px solid #0b6e6e;padding-bottom:3px}
+.p-flag{font-size:.65rem;border:1px solid #b7791f;color:#b7791f;border-radius:10px;padding:1px 7px;margin-left:6px;vertical-align:middle}
+.p-card{display:flex;gap:12px;border:1px solid #cbd5e1;border-left:4px solid #b7791f;border-radius:8px;padding:8px 12px;margin:0 0 8px;break-inside:avoid;background:#fff}
+.p-card.t-prata{border-left-color:#94a3b8}.p-card.t-bronze{border-left-color:#b4793f}.p-card.t-ouro{border-left-color:#d4a017}
+.p-cost{flex:none;width:46px;text-align:center;background:#14213d;color:#fff;border-radius:6px;padding:4px 0;align-self:flex-start}.p-cost b{display:block;font-size:1.25rem;line-height:1.1}.p-cost small{font-size:.58rem;letter-spacing:.08em;color:#4fd1c5}
+.p-info h4{margin:0 0 3px;font-size:.92rem}.p-tier{font-size:.68rem;font-weight:500;color:#64748b;margin-left:4px}.p-info ul{margin:2px 0 0;padding-left:1.1em;font-size:.84rem}
+.p-mut{color:#64748b;font-weight:400}.p-ver{margin:6px 0}.p-ver ul{margin:2px 0 4px;padding-left:1.2em;font-size:.82rem}
+.p-cod{margin-top:22px;font:8.5px/1.3 monospace;word-break:break-all;color:#64748b}.p-foot{font-size:.72rem;color:#94a3b8;margin:4px 0 0}
+@media print{
+  body.imprimindo>*:not(#f-print-view){display:none!important}
+  #f-print-view.on{position:static;overflow:visible}
+  .p-bar{display:none}.p-doc{max-width:none;padding:0}
+}
+.od{margin-top:12px;font-size:.9rem}.od summary{cursor:pointer;color:var(--accent)}.od ol{margin:8px 0;padding-left:1.3em}.od code{background:var(--accent-soft);padding:1px 6px;border-radius:4px;word-break:break-all}
+.sheet-head .obj{grid-column:1/-1}
+.sheet-head textarea{background:#0f1830;color:#f4f6fb;border:1px solid #3c4a6b;border-radius:8px;min-height:84px;font:400 .95rem/1.5 var(--body);text-transform:none;letter-spacing:0;padding:10px 12px;resize:vertical}
+.sheet-head textarea:focus-visible{outline-color:#7be0d6}
+.diario{margin:16px 0}
+.dia-lista{list-style:none;margin:10px 0;padding:0;display:grid;gap:8px}
+.dia-lista li{display:flex;gap:12px;align-items:flex-start;border:1px solid var(--line);border-left:4px solid var(--accent);border-radius:8px;padding:10px 12px;background:var(--surface)}
+.dia-data{flex:none;width:46px;text-align:center;background:var(--ink);color:#fff;border-radius:6px;padding:4px 0}
+.dia-data b{display:block;font:700 1.15rem/1.1 var(--display)}.dia-data small{font:600 .6rem/1 var(--display);letter-spacing:.1em;text-transform:uppercase;color:#7be0d6}
+.dia-lista p{flex:1;margin:2px 0 0;white-space:pre-wrap;overflow-wrap:anywhere}
+.btn.mini{padding:2px 8px;font-size:.75rem;flex:none}
+.diario .novo{display:grid;gap:6px;margin-top:12px}
+.diario .novo label{font:600 .75rem/1.2 var(--display);letter-spacing:.08em;text-transform:uppercase;color:var(--muted)}
+.diario .novo label small{text-transform:none;letter-spacing:0;font:400 .78rem/1.2 var(--body)}
+.diario .novo textarea{width:100%;min-height:84px;font:400 .95rem/1.5 var(--body);resize:vertical}
+.diario .novo-acoes{display:flex;justify-content:flex-end}
+.datafield input{font:inherit}
+.hist{margin-top:18px}.hist .reg{margin:0 0 6px;font-size:.95rem}
+.hist .alt,.hist .ver ul,.vers .ver ul{margin:4px 0 8px;padding-left:1.2em;font-size:.9rem}
+.hist .vers,.vers{margin-top:8px;font-size:.9rem}.vers summary{cursor:pointer;color:var(--accent,#0f766e)}
+.vers .ver{margin:8px 0 0}.dt{font-size:.78rem;color:var(--muted);font-weight:400}
+.conf{margin-top:12px;padding:12px 14px;border:1px solid var(--line,#cbd5e1);border-radius:8px}.conf p{margin:0 0 8px}
+
+.kr3{padding:24px;border-top:1px solid var(--line)}
+.kr3 .items{display:grid;grid-template-columns:repeat(auto-fit,minmax(320px,1fr))}
+.kr3 .hint strong{font-weight:700}
+.kr.opt{border-style:dashed}
+.pill{display:inline-block;font:700 .75rem/1 var(--display);letter-spacing:.06em;text-transform:uppercase;padding:5px 9px;border-radius:999px;border:1px solid currentColor;white-space:nowrap}
+.pill.ok{color:var(--good)} .pill.low{color:var(--warn)} .pill.bad{color:var(--bad)}
+.stats{display:grid;gap:12px;grid-template-columns:repeat(auto-fit,minmax(150px,1fr));margin-top:24px}
+.stat{background:var(--surface);border:1px solid var(--line);border-radius:10px;padding:14px 16px}
+.stat b{display:block;font:800 1.8rem/1 var(--display);font-variant-numeric:tabular-nums}
+.stat span{font-size:.85rem;color:var(--muted)}
+.empty{color:var(--muted);padding:20px 14px}
+code{font-family:ui-monospace,Consolas,monospace;font-size:.9em}
+#entrada{min-height:180px;margin-top:0}
+
+/* ===== Identidade visual da ficha ===== */
+:root{--ouro:#b7791f;--prata:#64748b;--bronze:#a8552b}
+@media (prefers-color-scheme:dark){:root:not([data-theme="light"]){--ouro:#f2c261;--prata:#a3b1c6;--bronze:#e08a5b}}
+:root[data-theme="dark"]{--ouro:#f2c261;--prata:#a3b1c6;--bronze:#e08a5b}
+.sheet{position:relative}
+.corner{position:absolute;width:18px;height:18px;border:3px solid var(--gold);pointer-events:none;z-index:2}
+.corner.tl{top:8px;left:8px;border-right:0;border-bottom:0;border-top-left-radius:4px}
+.corner.tr{top:8px;right:8px;border-left:0;border-bottom:0;border-top-right-radius:4px}
+.corner.bl{bottom:8px;left:8px;border-right:0;border-top:0;border-bottom-left-radius:4px}
+.corner.br{bottom:8px;right:8px;border-left:0;border-top:0;border-bottom-right-radius:4px}
+.sheet-head{background-image:linear-gradient(rgba(255,255,255,.05) 1px,transparent 1px),linear-gradient(90deg,rgba(255,255,255,.05) 1px,transparent 1px);background-size:22px 22px;padding-top:26px}
+.sheet-head .kick{grid-column:1/-1;font:600 .7rem/1 var(--display);letter-spacing:.2em;text-transform:uppercase;color:#aab4cc}
+.sheet-head h3{margin-top:-6px;text-transform:none}
+.ic{display:inline-block;width:1.1em;height:1.1em;flex:none}
+.topo{display:grid;gap:16px;padding:22px 24px 0;grid-template-columns:1fr}
+@media (min-width:760px){.topo{grid-template-columns:1fr 1fr;align-items:center}}
+.arq{display:flex;gap:14px;align-items:center}
+.arq .ic{width:46px;height:46px;padding:10px;border-radius:12px;background:var(--accent-soft);color:var(--accent)}
+.arq small{display:block;font:600 .65rem/1 var(--display);letter-spacing:.14em;text-transform:uppercase;color:var(--muted);margin-bottom:4px}
+.arq b{display:block;font:800 1.2rem/1.1 var(--display)}
+.arq span{font-size:.85rem;color:var(--muted)}
+.prog .row{display:flex;justify-content:space-between;font:700 .8rem var(--display);letter-spacing:.06em;text-transform:uppercase;margin-bottom:6px}
+.bar{height:10px;border-radius:999px;background:var(--line);overflow:hidden}
+.bar i{display:block;height:100%;background:linear-gradient(90deg,var(--accent),var(--gold));border-radius:999px;transition:width .3s}
+.attrs{display:grid;gap:12px;padding:20px 24px 24px;grid-template-columns:repeat(auto-fit,minmax(210px,1fr))}
+.attr{border:1px solid var(--line);border-radius:12px;padding:14px 16px;background:var(--surface);min-width:0}
+.attr-top{display:flex;align-items:center;gap:8px;font:700 .72rem var(--display);letter-spacing:.1em;text-transform:uppercase;color:var(--muted)}
+.attr-top .ic{width:20px;height:20px;color:var(--accent)}
+.attr-num{display:flex;align-items:baseline;gap:6px;margin:6px 0 8px}
+.attr-num b{font:800 2.7rem/1 var(--display);font-variant-numeric:tabular-nums}
+.attr-num span{font:600 1rem var(--display);color:var(--muted)}
+.attr-sub{font-size:.8rem;color:var(--muted);margin-top:8px}
+.attr.ok{border-color:var(--good)}
+.attr.ok .bar i{background:var(--good)}
+.attr.ok .attr-num b{color:var(--good)}
+.selo{margin-left:auto;font:700 .62rem/1 var(--display);letter-spacing:.08em;color:var(--good);border:1px solid var(--good);border-radius:999px;padding:4px 8px}
+.selo.pop{animation:pop .5s ease-out}
+@keyframes pop{0%{transform:scale(.6);opacity:0}60%{transform:scale(1.15);opacity:1}100%{transform:scale(1);opacity:1}}
+.cols{border-top:1px solid var(--line)}
+.col-head h3 .ic{width:20px;height:20px;vertical-align:-3px;margin-right:8px;color:var(--accent)}
+.tier-ouro{--tc:var(--ouro)}
+.tier-prata{--tc:var(--prata)}
+.tier-bronze{--tc:var(--bronze)}
+.item{border-left:5px solid var(--tc,var(--line))}
+.item.picked{border-color:var(--accent);border-left-color:var(--tc)}
+.cost{color:var(--tc);background:color-mix(in srgb,var(--tc) 13%,var(--surface))}
+.cost b{font:800 1.3rem/1 var(--display)}
+.item .info{min-width:0}
+.item h4 .tier{font:700 .58rem/1 var(--display);letter-spacing:.1em;text-transform:uppercase;color:var(--tc);border:1px solid var(--tc);border-radius:4px;padding:2px 5px;margin-left:6px;vertical-align:middle;white-space:nowrap}
+.slots{display:flex;gap:5px;align-items:center;margin-top:8px}
+.slot{width:16px;height:16px;border-radius:4px;border:2px dashed var(--line);transition:background .15s}
+.slot.on{border:2px solid var(--tc);background:var(--tc)}
+.slots em{font:600 .75rem var(--display);font-style:normal;color:var(--muted);margin-left:4px}
+h4.reg{margin:0 0 14px;font:700 .8rem var(--display);letter-spacing:.14em;text-transform:uppercase;color:var(--accent)}
+@media (prefers-reduced-motion:reduce){.selo.pop{animation:none}}
+
+.barra{display:flex;flex-wrap:wrap;gap:10px;margin:14px 0}
+.mut{color:var(--muted)}
+.pj{background:var(--surface);border:1px solid var(--line);border-radius:14px;padding:20px 22px;margin:0 0 20px;position:relative}
+.pj.mestre{border:2px solid var(--gold);background:linear-gradient(var(--gold-soft),var(--surface) 140px)}
+.pj-top{display:flex;justify-content:space-between;gap:16px;flex-wrap:wrap;align-items:center;margin-bottom:14px}
+.pj-sit{display:flex;flex-direction:column;align-items:flex-end;gap:4px}
+.pbs{display:grid;gap:12px;grid-template-columns:repeat(auto-fit,minmax(180px,1fr));margin-bottom:12px}
+.pb span{display:flex;justify-content:space-between;font:700 .78rem var(--display);letter-spacing:.06em;text-transform:uppercase;margin-bottom:5px}
+.pj-obj{margin:12px 0;padding:12px 14px;border-left:4px solid var(--accent);background:var(--accent-soft);border-radius:8px}
+.pj-obj p{margin:0;white-space:pre-wrap;overflow-wrap:anywhere}
+.its{margin:6px 0 10px;padding-left:1.2em;font-size:.92rem}.its ul{margin:2px 0 6px;padding-left:1.1em;color:var(--muted)}
+.warn{color:var(--warn)}
+.notas{margin-top:16px;padding:14px 16px;border:2px dashed var(--gold);border-radius:10px;background:var(--gold-soft)}
+.notas h4{margin:0 0 10px;font:700 .85rem var(--display);letter-spacing:.1em;text-transform:uppercase}
+.notas h4 small{font:400 .78rem var(--body);letter-spacing:0;text-transform:none;color:var(--muted);margin-left:6px}
+.nl{list-style:none;margin:0 0 12px;padding:0;display:grid;gap:8px}
+.nl li{display:flex;gap:12px;justify-content:space-between;align-items:flex-start;background:var(--surface);border:1px solid var(--line);border-radius:8px;padding:8px 12px}
+.nl p{margin:2px 0 0;white-space:pre-wrap;overflow-wrap:anywhere}
+.notas textarea{width:100%;min-height:72px;font:400 .95rem/1.5 var(--body);resize:vertical}
+.acoes{display:flex;gap:10px;flex-wrap:wrap;margin-top:10px}.acoes.fim{margin-top:16px;padding-top:14px;border-top:1px solid var(--line)}
+.pj.vazio{border-style:dashed}
+.cab{display:flex;justify-content:space-between;align-items:center;gap:12px;flex-wrap:wrap;margin-bottom:10px}
+.pj-sit-l{display:flex;align-items:center;gap:10px}
+.pj.recolhido .pj-corpo{display:none}.pj.recolhido{padding-bottom:16px}.pj.recolhido .pbs{margin-bottom:0}
+.pj .vers summary,.pj .arq b{cursor:default}.pj .vers summary{cursor:pointer}
+
+</style>
+</head>
+<body>
+
+<header class="top">
+  <div class="wrap">
+    <span class="tag">SDA · Delivery · Uso do líder</span>
+    <h1>Mesa da campanha</h1>
+    <p>A sua ficha e as fichas do time, como numa campanha de RPG em que o mestre também joga. As anotações são só suas.</p>
+    <nav class="jump" aria-label="Navegação">
+      <a href="../">&larr; Painel do líder</a>
+      <a href="#minha-ficha">Sua ficha</a>
+      <a href="#mesa-ferr">Importar e backup</a>
+      <a href="#mesa-fichas">Liderados</a>
+      <a href="#consolidado">Consolidado</a>
+    </nav>
+  </div>
+</header>
+
+<main class="wrap">
+
+<section id="minha-ficha">
+  <span class="tag">Mestre</span>
+  <div class="cab"><h2>Sua ficha de líder</h2><button type="button" class="btn ghost" id="ficha-tg" aria-expanded="true" aria-controls="ficha-root">Recolher minha ficha</button></div>
+  <p class="lead">Os totais são 8 pontos na KR1 e 6 na KR2. A KR3 é obrigatória, vale no mínimo 3 pontos e não substitui pontos das outras duas frentes. Esta é a única ficha do líder: ela é feita e guardada só aqui.</p>
+  <div id="ficha-root"></div>
+</section>
+
+<section id="mesa-ferr">
+  <span class="tag">Mesa</span>
+  <h2>Importar e guardar</h2>
+  <p class="lead">Tudo fica só neste navegador. Para não perder nada (por exemplo, ao formatar a máquina), faça o <b>backup da campanha</b>. Ele leva as fichas e as suas anotações privadas.</p>
+  <div class="barra">
+    <button type="button" class="btn" id="imp-btn">Importar fichas (.json)</button>
+    <button type="button" class="btn ghost" id="camp-bk">Backup da campanha</button>
+    <button type="button" class="btn ghost" id="camp-load">Carregar backup da campanha</button>
+    <input type="file" id="imp-arq" accept=".json,application/json" multiple hidden>
+    <input type="file" id="camp-arq" accept=".json,application/json" hidden>
+  </div>
+  <div class="conf" id="camp-conf" hidden>
+    <p><b>Substituir a Mesa atual?</b> As fichas e as anotações que estão aqui serão trocadas pelas do backup.</p>
+    <div class="barra"><button type="button" class="btn" id="camp-sim">Substituir</button><button type="button" class="btn ghost" id="camp-nao">Cancelar</button></div>
+  </div>
+  <p class="mut" id="mesa-cont"></p>
+  <p id="mesa-msg" role="status" aria-live="polite"></p>
+  <details class="od"><summary>Como funciona</summary>
+    <ol>
+      <li><b>Importar fichas:</b> escolha os backups do time. Se a pessoa já está na Mesa, a ficha é atualizada e o cartão mostra o que mudou desde a versão anterior. Um backup mais antigo que o da Mesa é ignorado.</li>
+      <li><b>Sua ficha:</b> é preenchida no topo desta página, com backup e importação próprios. O backup da campanha também leva a sua ficha.</li>
+      <li><b>Anotações do mestre:</b> ficam em cada cartão e só aparecem aqui. Elas não entram na ficha exportada nem no backup que o time envia.</li>
+      <li><b>Exportar ficha:</b> gera o backup da pessoa, sem anotações, para ela importar na ficha dela.</li>
+      <li><b>Backup da campanha:</b> um arquivo com tudo, inclusive as anotações. Não envie ao time.</li>
+    </ol>
+  </details>
+</section>
+
+<section id="mesa-fichas">
+  <div class="cab"><h2>Liderados</h2><div class="barra" style="margin:0"><button type="button" class="btn ghost" id="tg-abrir">Expandir todos</button><button type="button" class="btn ghost" id="tg-fechar">Recolher todos</button></div></div>
+  <div id="mesa" aria-live="polite"></div>
+</section>
+
+<section id="consolidado">
+  <div class="cab"><h2>Consolidado do time</h2><div class="barra" style="margin:0"><button type="button" class="btn ghost" id="cons-tg" aria-expanded="true" aria-controls="cons-corpo">Recolher consolidado</button><button type="button" class="btn ghost" id="csv" disabled>Exportar CSV</button></div></div>
+  <p class="mut">Soma a sua ficha e as dos liderados que estão na Mesa. Atualiza sozinho quando você importa uma ficha ou mexe na sua.</p>
+  <div id="cons-corpo" aria-live="polite"></div>
+</section>
+
+</main>
+
+<footer>
+  <div class="wrap">Esta página não envia dados a ninguém: o que você importa e escreve é processado no seu navegador e guardado só nele.</div>
+</footer>
+
+<script>
+/* ===== Configuração compartilhada: orçamentos, pontos, limites e campos ===== */
+const CAMPO_FORN = {k:'f', l:'Fornecedor', ph:'Ex.: IBM, Databricks, Microsoft'};
+const ABONO = [{v:'kr1', l:'KR1 Autocapacitação'}, {v:'kr2', l:'KR2 Disseminação'}];
+const FRENTES = [
+  { id:'kr1', titulo:'KR1 · Autocapacitação', orcamento:10, orcLider:8, minimo:5,
+    itens:[
+      {id:'cert4', custo:4, max:2, un:'Certificação', nome:'Certificação de alto nível', desc:'Nível profissional ou expert, US$ 200 ou mais.',
+        campos:[CAMPO_FORN,{k:'n', l:'Nome da certificação', ph:'Ex.: Professional Data Engineer'}]},
+      {id:'cert2', custo:2, max:4, un:'Certificação', nome:'Certificação de fornecedor estratégico', desc:'Fornecedor estratégico da SDA, nível de entrada ou intermediário.',
+        campos:[CAMPO_FORN,{k:'n', l:'Nome da certificação', ph:'Ex.: Associate'}]},
+      {id:'cert1', custo:1, max:4, un:'Certificação', nome:'Certificação estratégica para a área', desc:'Ex.: IA. Importante para a área, fora do grupo de fornecedores estratégicos.',
+        campos:[CAMPO_FORN,{k:'n', l:'Nome da certificação', ph:'Ex.: Claude Certified Architect'}]},
+      {id:'trilha', custo:1, max:4, un:'Trilha ou badge', nome:'Trilha ou badge com comprovante', desc:'Carga horária concluída com evidência.',
+        campos:[CAMPO_FORN,{k:'n', l:'Nome da trilha ou badge', ph:'Ex.: Fundamentos de IA'}]},
+      {id:'lab', custo:1, max:3, un:'Laboratório', nome:'Laboratório com resultado demonstrável', desc:'Critério de validação definido antes de começar.',
+        campos:[{k:'t', l:'Tema do laboratório', ph:'O que será construído ou testado'}]},
+      {id:'artefato', custo:3, max:1, un:'Artefato', nome:'Artefato de software documentado', desc:'Acelerador reutilizável com documentação e validação.',
+        campos:[{k:'n', l:'Nome do artefato', ph:'Nome'},{k:'d', l:'O que ele faz', ph:'Em uma frase'}]}
+    ]},
+  { id:'kr2', titulo:'KR2 · Disseminação de conhecimento', orcamento:8, orcLider:6, minimo:4,
+    itens:[
+      {id:'apres', custo:3, max:2, un:'Apresentação', nome:'Apresentação elaborada', desc:'Tech Talk, Templo Jedi, Academia Jedi ou palestra, com material preparado.',
+        campos:[{k:'t', l:'Tema', ph:'Tema da apresentação'},
+                {k:'o', l:'Onde', sel:['Tech Talk','Templo Jedi','Academia Jedi','Palestra no cliente','Palestra externa']}]},
+      {id:'video', custo:2, max:2, un:'Vídeo', nome:'Vídeo com apoio do Marketing', desc:'Roteiro, gravação e publicação com Marketing.',
+        campos:[{k:'t', l:'Tema do vídeo', ph:'Tema'}]},
+      {id:'pde', custo:2, max:3, un:'Artigo', nome:'Palavra do Especialista', desc:'Artigo publicado na SDA News.',
+        campos:[{k:'t', l:'Tema do artigo', ph:'Tema'}]},
+      {id:'wiki', custo:1, max:4, un:'Material', nome:'Wiki ou material de treinamento', desc:'Conteúdo reutilizável publicado no repositório da equipe.',
+        campos:[{k:'t', l:'Tema do material', ph:'Tema'}]}
+    ]}
+];
+const CAMPOS_ENTREGA = [
+  {k:'c', l:'Cliente ou projeto', ph:'Onde será entregue'},
+  {k:'r', l:'Resultado esperado', ph:'Resultado mensurável'},
+  {k:'p', l:'Prazo (mês de 2027)', mes:true},
+  {k:'a', l:'Abona qual KR?', sel:ABONO}
+];
+const KR3 = { id:'kr3', titulo:'KR3 · Entregas em cliente',
+  itens:[
+    {id:'ent3', credito:3, max:1, un:'Entrega', nome:'Entrega em cliente de alto impacto', desc:'Resultado mensurável e evidência validada, com impacto relevante na operação do cliente.', campos:CAMPOS_ENTREGA},
+    {id:'ent2', credito:2, max:2, un:'Entrega', nome:'Entrega em cliente com resultado mensurável', desc:'Resultado demonstrável, com evidência de conclusão combinada com o líder.', campos:CAMPOS_ENTREGA}
+  ]};
+const MESES=['jan','fev','mar','abr','mai','jun','jul','ago','set','out','nov','dez'];
+const fmtV=(c,v)=>(c&&c.mes&&/^\d{4}-\d{2}$/.test(v))?MESES[+v.slice(5)-1]+'/'+v.slice(0,4):v;
+const TODOS = FRENTES.flatMap(f=>f.itens).concat(KR3.itens);
+
+/* ===== Estado ===== */
+let CFG = null, estado = { nome:'', tema:'', objetivo:'', diario:[], qtd:{}, det:{}, base:null, hist:[] };
+const q = id => estado.qtd[id]||0;
+const valor = (id,i,k) => ((estado.det[id]&&estado.det[id][i]&&estado.det[id][i][k])||'').trim();
+const gasto = f => f.itens.reduce((t,i)=>t+q(i.id)*i.custo,0);
+const MIN_KR3_LIDER = 3;
+const orc = f => CFG.lider ? f.orcLider : f.orcamento;
+const camposAtivos = it => it.campos.filter(c=>!(CFG && CFG.lider && c.k==='a'));
+const creditos = fid => CFG.lider ? 0 : KR3.itens.reduce((t,it)=>{ for(let i=0;i<q(it.id);i++) if(valor(it.id,i,'a')===fid) t+=it.credito; return t; },0);
+const creditosTotal = () => KR3.itens.reduce((t,it)=>t+q(it.id)*it.credito,0);
+const requerido = f => orc(f)-creditos(f.id);
+const teto = f => f.orcamento-f.minimo;
+const pad2 = n => String(n).padStart(2,'0');
+const hoje = () => { const d=new Date(); return d.getFullYear()+'-'+pad2(d.getMonth()+1)+'-'+pad2(d.getDate()); };
+const hoje27 = () => '2027-'+hoje().slice(5);
+const em2027 = d => (/^\d{4}-\d{2}-\d{2}$/.test(d||'') ? '2027-'+d.slice(5) : hoje27());
+const agoraISO = () => { const d=new Date(); return hoje()+'T'+pad2(d.getHours())+':'+pad2(d.getMinutes()); };
+const fmtD = iso => iso ? iso.slice(8,10)+'/'+iso.slice(5,7) : '';
+const fmtT = iso => iso ? iso.slice(8,10)+'/'+iso.slice(5,7)+'/'+iso.slice(0,4)+' '+iso.slice(11,16) : '';
+/* Quando a unidade foi registrada e, se for outro dia, quando foi alterada */
+function regUnidade(it,i){
+  const u=(estado.det[it.id]||[])[i]||{};
+  if(!u._c) return '';
+  return u._a && u._a!==u._c ? fmtD(u._c)+' (editado em '+fmtD(u._a)+')' : fmtD(u._c);
+}
+const plural = (n,s,p) => n+' '+(n===1?s:p);
+function esc(s){return String(s).replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));}
+const itemDe = id => TODOS.find(i=>i.id===id);
+const frenteDe = id => FRENTES.find(f=>f.itens.some(i=>i.id===id));
+function salvar(){
+  let ok=true;
+  try{ localStorage.setItem(CFG.key, JSON.stringify(estado)); }catch(e){ ok=false; }
+  const el=document.getElementById('f-salvo');
+  if(el) el.textContent = ok ? 'Salvo automaticamente neste navegador às '+agoraISO().slice(11,16)+'. Faça um backup para guardar uma cópia em arquivo.' : 'Este navegador não está guardando a ficha (modo privado ou bloqueio). Faça o backup para não perder os dados.';
+}
+
+/* Mantém uma entrada de detalhes por unidade escolhida; descarta as das unidades removidas */
+function garantirDatas(){ Object.keys(estado.det).forEach(id=>{ (estado.det[id]||[]).forEach(u=>{ if(!u) return; u._c=em2027(u._c); if(u._a) u._a=em2027(u._a); }); }); }
+function sincronizar(id){
+  const n=q(id); const a=estado.det[id]||(estado.det[id]=[]);
+  while(a.length<n) a.push({_c:hoje27()});
+  a.length=n;
+  if(n===0){ delete estado.det[id]; delete estado.qtd[id]; }
+}
+const tituloUnidade = (it,i) => it.un+(q(it.id)>1?' '+(i+1):'');
+function descUnidade(it,i){
+  return camposAtivos(it).map(c=>{ const v=valor(it.id,i,c.k); return !v?'':(c.k==='a'?'abona '+v.toUpperCase():fmtV(c,v)); }).filter(Boolean).join(' · ');
+}
+function faltando(lista){
+  let n=0;
+  (lista||TODOS).forEach(it=>{ for(let i=0;i<q(it.id);i++) camposAtivos(it).forEach(c=>{ if(!valor(it.id,i,c.k)) n++; }); });
+  return n;
+}
+/* O crédito de uma unidade cabe na KR? (teto de abono e pontos já gastos) */
+function abonoBloqueado(it,i,fid){
+  const f=FRENTES.find(x=>x.id===fid);
+  const outros = creditos(fid) - (valor(it.id,i,'a')===fid?it.credito:0);
+  const novo = outros+it.credito;
+  return novo>teto(f) || gasto(f)>f.orcamento-novo;
+}
+
+/* ===== Versões e diferenças ===== */
+const VAZIO = {nome:'',tema:'',objetivo:'',diario:[],qtd:{},det:{}};
+const snap = () => JSON.parse(JSON.stringify({nome:estado.nome,tema:estado.tema,objetivo:estado.objetivo,diario:estado.diario,qtd:estado.qtd,det:estado.det}));
+function descEm(st,it,i){
+  const u=(st.det[it.id]&&st.det[it.id][i])||{};
+  const t=camposAtivos(it).map(c=>{ const v=String(u[c.k]||'').trim(); return !v?'':(c.k==='a'?'abona '+v.toUpperCase():fmtV(c,v)); }).filter(Boolean).join(' · ');
+  return (t||'(sem detalhes)')+(u._c?' · data '+fmtD(u._c):'');
+}
+const resumoTxt = s => { s=String(s||'').replace(/\s+/g,' ').trim(); return s.length>110?s.slice(0,107)+'...':s; };
+function dif(base,atual){
+  base=base||VAZIO; const L=[];
+  [['nome','Nome'],['tema','Especialidade']].forEach(p=>{
+    const a=(base[p[0]]||'').trim(), b=(atual[p[0]]||'').trim();
+    if(a!==b) L.push(p[1]+': '+(a?a+' → ':'')+(b||'(vazio)'));
+  });
+  const ob=(base.objetivo||'').trim(), oa=(atual.objetivo||'').trim();
+  if(ob!==oa) L.push(ob?(oa?'Objetivo atualizado: ':'Objetivo removido: ')+resumoTxt(oa||ob):'Objetivo definido: '+resumoTxt(oa));
+  const db=base.diario||[], da=atual.diario||[];
+  for(let i=0;i<Math.max(db.length,da.length);i++){
+    if(i>=db.length) L.push('Diário ('+fmtD(da[i].d)+'): '+resumoTxt(da[i].t));
+    else if(i>=da.length) L.push('Diário, anotação removida ('+fmtD(db[i].d)+'): '+resumoTxt(db[i].t));
+    else if(db[i].t!==da[i].t||db[i].d!==da[i].d) L.push('Diário, anotação alterada ('+fmtD(da[i].d)+'): '+resumoTxt(da[i].t));
+  }
+  TODOS.forEach(it=>{
+    const nb=base.qtd[it.id]||0, na=atual.qtd[it.id]||0;
+    for(let i=0;i<Math.max(nb,na);i++){
+      const rot=it.un+' '+(i+1)+' ('+it.nome+')';
+      if(i>=nb) L.push('Adicionado: '+rot+' · '+descEm(atual,it,i));
+      else if(i>=na) L.push('Removido: '+rot+' · '+descEm(base,it,i));
+      else { const a=descEm(base,it,i), b=descEm(atual,it,i); if(a!==b) L.push('Alterado: '+rot+': '+a+' → '+b); }
+    }
+  });
+  return L;
+}
+function novaEntrada(){
+  let alt=dif(estado.base,snap());
+  if(!alt.length){ if(estado.hist.length) return null; alt=['Versão inicial registrada.']; }
+  return {t:agoraISO(), a:alt.slice(0,60).map(s=>s.slice(0,200))};
+}
+function histPrevisto(){ const n=novaEntrada(); return n?estado.hist.concat([n]):estado.hist.slice(); }
+function registrarVersao(hp){ estado.hist=hp; estado.base=snap(); salvar(); renderHist(); }
+function renderHist(){
+  const alt=dif(estado.base,snap()), box=$('f-hist'); if(!box) return;
+  let t='<h4 class="reg">Alterações desde a última versão</h4>';
+  t += alt.length ? '<ul class="alt">'+alt.map(l=>'<li>'+esc(l)+'</li>').join('')+'</ul>'
+    : '<p class="hint">'+(estado.hist.length?'Nenhuma alteração desde a versão '+estado.hist.length+'.':'Nada registrado ainda. A primeira versão é criada quando você faz o backup.')+'</p>';
+  if(estado.hist.length){
+    t+='<details class="vers"><summary>Versões registradas ('+estado.hist.length+')</summary>'+
+      estado.hist.map((v,i)=>({v:v,i:i})).reverse().map(x=>'<div class="ver"><b>Versão '+(x.i+1)+' · '+esc(fmtT(x.v.t))+'</b><ul>'+x.v.a.map(l=>'<li>'+esc(l)+'</li>').join('')+'</ul></div>').join('')+'</details>';
+  }
+  box.innerHTML=t;
+}
+/* ===== Importação de PDF gerado por esta página ===== */
+function decodificar(b64){
+  try{
+    const o = JSON.parse(decodeURIComponent(escape(atob(b64))));
+    if(!o || typeof o!=='object' || typeof o.q!=='object' || o.q===null) return null;
+    return o;
+  }catch(e){ return null; }
+}
+function aplicarImport(o){
+  const novo={nome:String(o.n||''),tema:String(o.t||''),objetivo:String(o.o||'').slice(0,600),diario:(Array.isArray(o.j)?o.j:[]).slice(0,200).map(x=>({d:em2027(String((x&&x[0])||'')),t:String((x&&x[1])||'').slice(0,400)})).filter(x=>x.t),qtd:{},det:{},base:null,hist:[]};
+  Object.keys(o.q||{}).forEach(id=>{
+    const it=itemDe(id); if(!it) return;
+    const n=Math.min(it.max,Math.max(0,Math.floor(+o.q[id]||0))); if(!n) return;
+    novo.qtd[id]=n;
+    novo.det[id]=Array.from({length:n},(_,i)=>{
+      const arr=(o.d&&Array.isArray(o.d[id])&&Array.isArray(o.d[id][i]))?o.d[id][i]:[];
+      const u={}; it.campos.forEach((c,ci)=>{ u[c.k]=String(arr[ci]||'').slice(0,80); });
+      const dt=(o.dt&&o.dt[id]&&o.dt[id][i])||[];
+      if(dt[0]) u._c=String(dt[0]); if(dt[1]) u._a=String(dt[1]);
+      return u;
+    });
+  });
+  novo.hist=Array.isArray(o.h)?o.h.map(v=>({t:String((v&&v.t)||''),a:(v&&Array.isArray(v.a)?v.a:[]).map(String)})):[];
+  estado=novo; estado.base=snap();
+}
+
+/* ===== Render ===== */
+const $ = id => document.getElementById(id);
+function blocosUnidades(it){
+  let h='';
+  for(let i=0;i<q(it.id);i++){
+    h += '<div class="unit"><h5>'+esc(tituloUnidade(it,i))+(regUnidade(it,i)?' <span class="dt">'+esc(regUnidade(it,i))+'</span>':'')+'</h5><div class="fields">'+
+      camposAtivos(it).map(c=>{
+        const fid='d-'+it.id+'-'+i+'-'+c.k, v=valor(it.id,i,c.k);
+        const attrs='id="'+fid+'" data-id="'+it.id+'" data-i="'+i+'" data-k="'+c.k+'"';
+        let ctl;
+        if(c.sel){
+          const ops=c.sel.map(o=>typeof o==='string'?{v:o,l:o}:o);
+          ctl='<select '+attrs+'><option value="">Escolha</option>'+ops.map(o=>{
+            const dis = c.k==='a' && o.v!==v && abonoBloqueado(it,i,o.v);
+            return '<option value="'+esc(o.v)+'"'+(o.v===v?' selected':'')+(dis?' disabled':'')+'>'+esc(o.l)+(dis?' (sem espaço)':'')+'</option>';
+          }).join('')+'</select>';
+        } else {
+          ctl = c.mes ? '<input type="month" '+attrs+' min="2027-01" max="2027-12" value="'+esc(/^2027-\d{2}$/.test(v)?v:'')+'">' : '<input type="text" '+attrs+' maxlength="80" placeholder="'+esc(c.ph||'')+'" value="'+esc(v)+'" autocomplete="off">';
+        }
+        return '<label for="'+fid+'">'+esc(c.l)+ctl+'</label>';
+      }).join('')+'<label for="d-'+it.id+'-'+i+'-_c" class="datafield">Data do item<input type="date" min="2027-01-01" max="2027-12-31" id="d-'+it.id+'-'+i+'-_c" data-id="'+it.id+'" data-i="'+i+'" data-k="_c" value="'+esc(((estado.det[it.id]||[])[i]||{})._c||hoje27())+'"></label></div></div>';
+  }
+  return h;
+}
+const ICON = {
+  kr1:'<path d="M22 10L12 5 2 10l10 5 10-5z"/><path d="M6 12v5c3 2 9 2 12 0v-5"/>',
+  kr2:'<path d="M21 15a2 2 0 0 1-2 2H7l-4 4V5a2 2 0 0 1 2-2h14a2 2 0 0 1 2 2z"/>',
+  kr3:'<circle cx="12" cy="12" r="9"/><circle cx="12" cy="12" r="5"/><circle cx="12" cy="12" r="1"/>',
+  certificador:'<circle cx="12" cy="9" r="6"/><path d="M8.5 14L7 22l5-3 5 3-1.5-8"/>',
+  construtor:'<path d="M14.7 6.3a4 4 0 0 0-5.4 5.4L3 18l3 3 6.3-6.3a4 4 0 0 0 5.4-5.4l-2.5 2.5-2.4-.6-.6-2.4z"/>',
+  comunicador:'<path d="M21 15a2 2 0 0 1-2 2H7l-4 4V5a2 2 0 0 1 2-2h14a2 2 0 0 1 2 2z"/>',
+  executor:'<circle cx="12" cy="12" r="9"/><circle cx="12" cy="12" r="5"/><circle cx="12" cy="12" r="1"/>',
+  polivalente:'<path d="M12 3l2.7 5.6 6.3.9-4.5 4.4 1 6.2L12 17.2 6.5 20.1l1-6.2L3 9.5l6.3-.9z"/>',
+  formacao:'<path d="M12 21V11"/><path d="M12 11c0-4 3-6 7-6 0 4-3 6-7 6z"/><path d="M12 14c0-3-2-5-6-5 0 3 2 5 6 5z"/>'
+};
+const svg = n => '<svg class="ic" viewBox="0 0 24 24" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round">'+ICON[n]+'</svg>';
+const tier = n => n>=3?'ouro':n===2?'prata':'bronze';
+const TIER_ROTULO = {ouro:'Ouro', prata:'Prata', bronze:'Bronze'};
+const ARQ = {
+  formacao:['Em formação','Escolha itens para definir o seu perfil.'],
+  certificador:['Certificador','Foco em credenciais e certificações.'],
+  construtor:['Construtor','Foco em laboratórios, trilhas e artefatos.'],
+  comunicador:['Comunicador','Foco em compartilhar conhecimento.'],
+  executor:['Executor','Foco em entregas no cliente.'],
+  polivalente:['Polivalente','Perfil equilibrado entre as frentes.']
+};
+/* Arquétipo: a frente com mais peso nas escolhas (empate próximo = polivalente) */
+function arquetipo(){
+  const pts = id => q(id)*itemDe(id).custo;
+  const sc=[['certificador',pts('cert4')+pts('cert2')+pts('cert1')],
+            ['construtor',pts('artefato')+pts('lab')+pts('trilha')],
+            ['comunicador',gasto(FRENTES[1])],
+            ['executor',creditosTotal()*1.5]].sort((a,b)=>b[1]-a[1]);
+  if(sc[0][1]===0) return 'formacao';
+  if(sc[0][1]-sc[1][1]<=1) return 'polivalente';
+  return sc[0][0];
+}
+/* Progresso da ficha: pontos gastos, campos preenchidos, nome e, para o líder, o mínimo da KR3 */
+function progresso(){
+  const p=FRENTES.map(f=>Math.min(1,gasto(f)/Math.max(1,requerido(f))));
+  const tot=TODOS.reduce((t,it)=>t+q(it.id)*camposAtivos(it).length,0);
+  p.push(tot?(tot-faltando())/tot:0);
+  p.push((estado.nome||'').trim()?1:0);
+  if(CFG.lider) p.push(Math.min(1,creditosTotal()/MIN_KR3_LIDER));
+  return Math.round(p.reduce((a,b)=>a+b,0)/p.length*100);
+}
+const anterior={};
+function atributo(icone,nome,g,r,ok,pop,sub,pct){
+  return '<div class="attr'+(ok?' ok':'')+'"><div class="attr-top">'+svg(icone)+'<span>'+esc(nome)+'</span>'+(ok?'<span class="selo'+(pop?' pop':'')+'">Completo</span>':'')+'</div>'+
+    '<div class="attr-num"><b>'+g+'</b>'+(r!==null?'<span>/ '+r+'</span>':'<span>créditos</span>')+'</div>'+
+    (pct!==null?'<div class="bar"><i style="width:'+pct+'%"></i></div>':'')+
+    '<div class="attr-sub">'+sub+'</div></div>';
+}
+function renderTopo(){
+  const a=ARQ[arquetipo()], k=arquetipo(), p=progresso();
+  let attrs='';
+  FRENTES.forEach(f=>{
+    const g=gasto(f), r=requerido(f), ok=g===r, ab=creditos(f.id);
+    const pop=ok&&!anterior[f.id]; anterior[f.id]=ok;
+    attrs+=atributo(f.id,f.titulo.split(' · ')[1],g,r,ok,pop,ab?'Total '+orc(f)+' menos '+ab+' abonados pela KR3':'Total de '+orc(f)+' pontos',Math.min(100,Math.round(g/Math.max(1,r)*100)));
+  });
+  const cr=creditosTotal();
+  if(CFG.lider){
+    const ok=cr>=MIN_KR3_LIDER, pop=ok&&!anterior.kr3; anterior.kr3=ok;
+    attrs+=atributo('kr3','Entregas em cliente',cr,MIN_KR3_LIDER,ok,pop,'Obrigatória · mínimo de '+MIN_KR3_LIDER+' pontos',Math.min(100,Math.round(cr/MIN_KR3_LIDER*100)));
+  } else {
+    attrs+=atributo('kr3','Entregas em cliente',cr,null,false,false,cr?'Abonam KR1: '+creditos('kr1')+' · KR2: '+creditos('kr2'):'Opcional · abate pontos da KR1 ou da KR2',null);
+  }
+  $('f-topo').innerHTML=
+    '<div class="topo"><div class="arq">'+svg(k)+'<div><small>Arquétipo</small><b>'+esc(a[0])+'</b><span>'+esc(a[1])+'</span></div></div>'+
+    '<div class="prog"><div class="row"><span>Progresso da ficha</span><span>'+p+'%</span></div><div class="bar"><i style="width:'+p+'%"></i></div>'+
+    '<div class="attr-sub">'+(p===100?'Pronta para o backup e o envio ao líder.':'Gaste os pontos, preencha os detalhes e informe o seu nome.')+'</div></div></div>'+
+    '<div class="attrs">'+attrs+'</div>';
+}
+function cartao(it,f){
+  const n=q(it.id), val=f?it.custo:it.credito, t=tier(val);
+  const podeMais = f ? (n<it.max && it.custo<=requerido(f)-gasto(f)) : n<it.max;
+  const slots=Array.from({length:it.max},(_,k)=>'<span class="slot'+(k<n?' on':'')+'"></span>').join('');
+  const el=document.createElement('div'); el.className='item tier-'+t+(n>0?' picked':'');
+  el.innerHTML =
+    '<div class="cost"><b>'+val+'</b><small>'+(f||CFG.lider?'PTS':'CRÉD.')+'</small></div>'+
+    '<div class="info"><h4>'+esc(it.nome)+' <span class="tier">'+TIER_ROTULO[t]+'</span></h4><p class="d">'+esc(it.desc)+'</p>'+
+    '<div class="slots" role="img" aria-label="'+n+' de '+it.max+' espaços usados">'+slots+'<em>'+n+'/'+it.max+'</em></div></div>'+
+    '<div class="step"><button type="button" data-a="-" data-id="'+it.id+'" aria-label="Remover '+esc(it.nome)+'"'+(n===0?' disabled':'')+'>−</button>'+
+    '<output aria-live="polite">'+n+'</output>'+
+    '<button type="button" data-a="+" data-id="'+it.id+'" aria-label="Adicionar '+esc(it.nome)+'"'+(podeMais?'':' disabled')+'>+</button></div>'+
+    (n>0?'<div class="units">'+blocosUnidades(it)+'</div>':'');
+  return el;
+}
+function renderCols(){
+  const cols=$('f-cols'); cols.innerHTML='';
+  FRENTES.forEach(f=>{
+    const g=gasto(f), req=requerido(f), resta=req-g, ab=creditos(f.id);
+    const col=document.createElement('div'); col.className='col';
+    const st = g===0?['zero','Nada gasto']:resta===0?['ok','Completo']:['low','Faltam '+plural(resta,'ponto','pontos')];
+    col.innerHTML =
+      '<div class="col-head"><h3>'+svg(f.id)+esc(f.titulo)+'</h3><span class="status '+st[0]+'">'+st[1]+'</span></div>'+
+      '<div class="hint">'+(ab?'Total de '+orc(f)+' pontos, abatidos em '+ab+' pela KR3. ':'Total de '+orc(f)+' pontos. ')+'Gaste todos.</div>'+
+      '<div class="items"></div>';
+    cols.appendChild(col);
+    const box=col.querySelector('.items');
+    f.itens.forEach(it=>box.appendChild(cartao(it,f)));
+  });
+}
+function renderKr3(){
+  const n=KR3.itens.reduce((t,i)=>t+q(i.id),0), cr=creditosTotal();
+  const box=$('f-kr3');
+  let st, hint;
+  if(CFG.lider){
+    const ok=cr>=MIN_KR3_LIDER;
+    st=[ok?'ok':'low', ok?'Completa':'Obrigatória'];
+    hint='A KR3 é obrigatória para o líder e não substitui pontos da KR1 nem da KR2. Some ao menos '+MIN_KR3_LIDER+' pontos ('+cr+' até agora) e preencha todos os campos.';
+  } else {
+    const livres=cr-creditos('kr1')-creditos('kr2');
+    st=n>0?['ok','Escolhida']:['zero','Opcional'];
+    hint='A KR3 é opcional. Se escolher, preencha todos os campos e marque se cada entrega abate pontos da KR1 ou da KR2. Cada crédito abate 1 ponto. Máximo de '+teto(FRENTES[0])+' créditos na KR1 e '+teto(FRENTES[1])+' na KR2.'+(livres>0?' <strong class="faltou">Falta marcar o abono de '+plural(livres,'crédito','créditos')+'.</strong>':'');
+  }
+  box.innerHTML='<div class="col-head"><h3>'+svg('kr3')+esc(KR3.titulo)+'</h3><span class="status '+st[0]+'">'+st[1]+'</span></div><div class="hint">'+hint+'</div><div class="items"></div>';
+  const itens=box.querySelector('.items');
+  KR3.itens.forEach(it=>itens.appendChild(cartao(it,null)));
+}
+function renderResumo(){
+  const partes = FRENTES.concat([KR3]).map(f=>{
+    const kr3=f===KR3;
+    const linhas = f.itens.filter(i=>q(i.id)>0).map(i=>{
+      let us='';
+      for(let k=0;k<q(i.id);k++){
+        const d=descUnidade(i,k);
+        us += '<li>'+esc(tituloUnidade(i,k))+': '+(d?esc(d):'<span class="faltou">preencher detalhes</span>')+(regUnidade(i,k)?' <span class="dt">· '+esc(regUnidade(i,k))+'</span>':'')+'</li>';
+      }
+      const pts = kr3 ? q(i.id)*i.credito+(CFG.lider?' pts':' créd.') : q(i.id)*i.custo+' pts';
+      return '<li><strong>'+q(i.id)+'× '+esc(i.nome)+'</strong> ('+pts+')<ul>'+us+'</ul></li>';
+    }).join('');
+    const cab = kr3 ? esc(f.titulo)+' · '+creditosTotal()+(CFG.lider?'/mínimo '+MIN_KR3_LIDER+' pontos':' créditos') : esc(f.titulo)+' · '+gasto(f)+'/'+requerido(f);
+    return '<div><h4>'+cab+'</h4>'+(linhas?'<ul class="res">'+linhas+'</ul>':'<span class="hint">'+(kr3&&!CFG.lider?'Não escolhida (opcional).':'Nenhum item escolhido ainda.')+'</span>')+'</div>';
+  });
+  $('f-sumgrid').innerHTML = partes.join('');
+  $('f-texto').value = montarTexto();
+  renderHist();
+}
+/* Código da ficha (versão 3): dados em base64 para o líder consolidar; terminador ~ */
+function objFicha(comHist,histPar){
+  const q2={}, d={}, dt={};
+  TODOS.forEach(it=>{
+    if(q(it.id)>0){
+      q2[it.id]=q(it.id);
+      d[it.id]=Array.from({length:q(it.id)},(_,i)=>it.campos.map(c=>valor(it.id,i,c.k).slice(0,80)));
+      dt[it.id]=Array.from({length:q(it.id)},(_,i)=>{ const u=(estado.det[it.id]||[])[i]||{}; return [u._c||'',u._a||'']; });
+    }
+  });
+  const obj={v:4,l:CFG.lider?1:0,n:(estado.nome||'').trim(),t:(estado.tema||'').trim(),o:(estado.objetivo||'').trim(),j:estado.diario.map(x=>[x.d,x.t]),q:q2,d:d,dt:dt};
+  if(comHist) obj.h=histPar||estado.hist;
+  return obj;
+}
+const codificar = obj => 'OKR27:'+btoa(unescape(encodeURIComponent(JSON.stringify(obj))))+'~';
+function codigo(comHist,histPar){ return codificar(objFicha(comHist,histPar)); }
+function nomeBackup(){
+  const slug=(estado.nome||'').trim().normalize('NFD').replace(/[̀-ͯ]/g,'').replace(/[^A-Za-z0-9]+/g,'-').replace(/^-|-$/g,'')||'SemNome';
+  return 'Backup-OKR-2027-'+(CFG.lider?'Lider-':'')+slug+'.json';
+}
+function baixarArquivo(nome,texto){
+  const blob=new Blob([texto],{type:'application/json'});
+  const a=document.createElement('a'); a.href=URL.createObjectURL(blob); a.download=nome; document.body.appendChild(a); a.click();
+  setTimeout(()=>{ URL.revokeObjectURL(a.href); a.remove(); },4000);
+}
+/* arquivo de backup -> objeto da ficha (ou null) */
+function lerBackup(texto){
+  try{
+    const j=JSON.parse(texto);
+    const o=j && j.formato==='okr27-backup' ? j.ficha : null;
+    return (o && typeof o==='object' && o.q && typeof o.q==='object') ? o : null;
+  }catch(e){ return null; }
+}
+function montarTexto(){
+  const L = ['FICHA DE OKRs 2027'+(CFG.lider?' (LÍDER)':''),'Nome: '+(estado.nome||'(não informado)'),'Área: '+(estado.tema||'(não informada)'),''];
+  if((estado.objetivo||'').trim()) L.push('Objetivo para 2027: '+estado.objetivo.trim(),'');
+  if(estado.diario.length){ L.push('Diário do personagem:'); estado.diario.forEach(x=>L.push('  - '+fmtD(x.d)+': '+x.t)); L.push(''); }
+  FRENTES.concat([KR3]).forEach(f=>{
+    const kr3=f===KR3;
+    if(kr3) L.push(CFG.lider ? f.titulo+' — '+creditosTotal()+' pontos (mínimo '+MIN_KR3_LIDER+'; não abona KR1 nem KR2) (obrigatória)' : f.titulo+' — '+creditosTotal()+' créditos (KR1: '+creditos('kr1')+', KR2: '+creditos('kr2')+') (opcional)');
+    else { const g=gasto(f), r=requerido(f); L.push(f.titulo+' — '+g+'/'+r+' pontos'+(creditos(f.id)?' ('+orc(f)+' menos '+creditos(f.id)+' abonados pela KR3)':'')+(g===r?' (completo)':' (INCOMPLETO)')); }
+    const its=f.itens.filter(i=>q(i.id)>0);
+    if(!its.length) L.push('  - nenhum item');
+    its.forEach(i=>{
+      L.push('  - '+q(i.id)+'x '+i.nome+' ('+(kr3?q(i.id)*i.credito+(CFG.lider?' pts':' créditos'):q(i.id)*i.custo+' pts')+')');
+      for(let k=0;k<q(i.id);k++) L.push('      '+tituloUnidade(i,k)+': '+(descUnidade(i,k)||'(sem detalhes)')+(regUnidade(i,k)?' ['+regUnidade(i,k)+']':''));
+    });
+    L.push('');
+  });
+  L.push('Código da ficha (para o painel do líder):');
+  L.push(codigo(false));
+  return L.join('\n').trim();
+}
+function renderDiario(){
+  const el=document.getElementById('f-diario'); if(!el) return;
+  el.innerHTML = estado.diario.length ? '<ol class="dia-lista">'+estado.diario.map((x,i)=>'<li><div class="dia-data"><b>'+esc(x.d.slice(8,10))+'</b><small>'+esc(MESES[+x.d.slice(5,7)-1]||'')+'</small></div><p>'+esc(x.t)+'</p><button type="button" class="btn ghost mini" data-del="'+i+'" aria-label="Remover anotação de '+esc(fmtD(x.d))+'">Remover</button></li>').join('')+'</ol>' : '<p class="hint">Nenhuma anotação ainda.</p>';
+}
+function atualizar(){ garantirDatas(); renderDiario(); renderTopo(); renderCols(); renderKr3(); renderResumo(); salvar(); }
+
+/* Pendências que impedem o PDF e avisos que só alertam */
+function bloqueios(){
+  const b=[];
+  if(!(estado.nome||'').trim()) b.push('Escreva o seu nome.');
+  const n3=KR3.itens.reduce((t,i)=>t+q(i.id),0);
+  if(CFG.lider && creditosTotal()<MIN_KR3_LIDER) b.push('A KR3 é obrigatória: some ao menos '+MIN_KR3_LIDER+' pontos em entregas.');
+  if(n3>0){
+    if(faltando(KR3.itens)>0) b.push(CFG.lider?'Preencha todos os campos das entregas da KR3.':'Preencha todos os campos das entregas da KR3, inclusive a qual KR cada uma abona.');
+  }
+  return b;
+}
+function avisos(){
+  const a=[];
+  if(!FRENTES.every(f=>gasto(f)===requerido(f))) a.push('ainda há pontos sem gastar');
+  const n=faltando(FRENTES.flatMap(f=>f.itens)); if(n) a.push(plural(n,'campo sem preencher','campos sem preencher'));
+  return a.length?' Atenção: '+a.join(' e ')+'.':'';
+}
+
+/* ===== PDF ===== */
+function iniciarFicha(opts){
+  CFG = opts;
+  try { const s = JSON.parse(localStorage.getItem(CFG.key)||'null'); if(s && typeof s==='object' && s.qtd && s.det) estado = Object.assign(estado, s); } catch(e){}
+  if(!Array.isArray(estado.hist)) estado.hist=[];
+  if(!Array.isArray(estado.diario)) estado.diario=[];
+  if(typeof estado.objetivo!=='string') estado.objetivo='';
+  $(CFG.root).innerHTML =
+    '<div class="sheet"><i class="corner tl"></i><i class="corner tr"></i><i class="corner bl"></i><i class="corner br"></i>'+
+      '<div class="sheet-head"><span class="kick">Ficha de personagem · Ciclo 2027'+(CFG.lider?' · Líder':'')+'</span><h3>'+esc(CFG.titulo)+'</h3>'+
+        '<label class="f" for="f-nome">Personagem<input type="text" id="f-nome" autocomplete="off" placeholder="Seu nome"></label>'+
+        '<label class="f" for="f-tema">Especialidade<input type="text" id="f-tema" autocomplete="off" placeholder="Ex.: Governança de Dados"></label>'+
+        '<label class="f obj" for="f-obj">Meu objetivo para 2027 · a história inicial do personagem<textarea id="f-obj" maxlength="600" rows="3" placeholder="O que você quer conquistar em 2027 e por quê? Ex.: virar referência em Databricks, então vou priorizar duas certificações de alto nível do fornecedor."></textarea></label></div>'+
+      '<div id="f-topo"></div>'+
+      '<div class="cols" id="f-cols"></div>'+
+      '<div class="kr3" id="f-kr3"></div>'+
+      '<div class="summary"><h4 class="reg">Registro do personagem</h4><div class="sumgrid" id="f-sumgrid"></div><div class="diario"><h4 class="reg">Diário do personagem</h4><p class="hint">Registre ao longo do ano o que mudou e por que, ligando cada anotação aos pontos que você distribuiu. Ex.: "Troquei a certificação de Databricks pela da AWS porque o cliente mudou de nuvem."</p><div id="f-diario"></div>'+
+        '<div class="novo"><label for="f-dia-txt">Nova anotação <small>(a data de hoje é registrada automaticamente)</small></label><textarea id="f-dia-txt" maxlength="400" rows="3" placeholder="O que mudou ou o que você concluiu, e por quê"></textarea><div class="novo-acoes"><button type="button" class="btn" id="f-dia-add">Adicionar ao diário</button></div></div></div><div id="f-hist" class="hist"></div>'+
+        '<p id="f-salvo" class="hint"></p><div class="actions"><button type="button" class="btn" id="f-backup">Fazer backup</button>'+
+        '<button type="button" class="btn ghost" id="f-imp">Importar backup</button><input type="file" id="f-arq" accept="application/json,.json" hidden>'+
+        '<button type="button" class="btn ghost" id="f-copiar">Copiar resumo</button>'+
+        (CFG.extra?'<button type="button" class="btn ghost" id="f-extra">'+esc(CFG.extra.rotulo)+'</button>':'')+
+        '<button type="button" class="btn ghost" id="f-limpar">Zerar ficha</button>'+
+        '<span id="f-msg" role="status"></span></div><div id="f-conf" class="conf" hidden></div>'+
+        '<details class="od"><summary>Como funciona o backup</summary><ol>'+
+        '<li>A ficha é guardada automaticamente neste navegador, neste computador.</li>'+
+        '<li><b>Fazer backup</b> baixa um arquivo <code>.json</code> com a ficha, as datas e o histórico. Guarde-o onde quiser, por exemplo no OneDrive.</li>'+
+        '<li>Para enviar ao líder, mande esse arquivo. Para voltar a editar em outro computador, use <b>Importar backup</b>.</li>'+
+        '</ol></details>'+
+        '<details class="fb"><summary>Ver o texto do resumo</summary><textarea id="f-texto" readonly aria-label="Resumo da ficha para copiar"></textarea></details></div>'+
+    '</div>';
+  const nome=$('f-nome'), tema=$('f-tema'), msg=$('f-msg'), texto=$('f-texto');
+  const obj=$('f-obj'); nome.value=estado.nome; tema.value=estado.tema; obj.value=estado.objetivo;
+  nome.addEventListener('input',()=>{estado.nome=nome.value;renderTopo();renderResumo();salvar();});
+  tema.addEventListener('input',()=>{estado.tema=tema.value;renderResumo();salvar();});
+  obj.addEventListener('input',()=>{ estado.objetivo=obj.value; renderResumo(); salvar(); });
+  $('f-dia-add').addEventListener('click',()=>{
+    const t=$('f-dia-txt').value.trim(); if(!t){ msg.textContent='Escreva a anotação antes de adicionar ao diário.'; $('f-dia-txt').focus(); return; }
+    estado.diario.push({d:hoje27(),t:t.slice(0,400)});
+    $('f-dia-txt').value=''; msg.textContent='Anotação adicionada ao diário.';
+    renderDiario(); renderResumo(); salvar();
+  });
+  $('f-diario').addEventListener('click',e=>{
+    const b=e.target.closest('button[data-del]'); if(!b) return;
+    estado.diario.splice(+b.dataset.del,1); renderDiario(); renderResumo(); salvar();
+  });
+
+  const raiz=$(CFG.root);
+  raiz.addEventListener('click',e=>{
+    const b=e.target.closest('button[data-id]'); if(!b) return;
+    const id=b.dataset.id, it=itemDe(id), f=frenteDe(id), n=q(id);
+    if(b.dataset.a==='+'){
+      const cabe = f ? (n<it.max && it.custo<=requerido(f)-gasto(f)) : n<it.max;
+      if(cabe) estado.qtd[id]=n+1;
+    }
+    if(b.dataset.a==='-' && n>0) estado.qtd[id]=n-1;
+    sincronizar(id);
+    atualizar();
+    const foco=raiz.querySelector('button[data-id="'+id+'"][data-a="'+b.dataset.a+'"]:not(:disabled)')||raiz.querySelector('button[data-id="'+id+'"]:not(:disabled)');
+    if(foco) foco.focus();
+  });
+  raiz.addEventListener('input',e=>{
+    const t=e.target; if(!t.dataset || t.dataset.k===undefined) return;
+    const a=estado.det[t.dataset.id]; if(!a) return;
+    const u=(a[+t.dataset.i]||(a[+t.dataset.i]={})); if(t.dataset.k==='p' && t.type==='month' && !/^2027-(0[1-9]|1[0-2])$/.test(t.value)){ t.value=''; } if(t.dataset.k==='_c'){ u._c=/^2027-\d{2}-\d{2}$/.test(t.value)?t.value:hoje27(); if(t.value!==u._c) t.value=u._c; } else { u[t.dataset.k]=t.value; if(!u._c) u._c=hoje27(); u._a=hoje27(); }
+    if(t.dataset.k==='a'){ const fid=t.id; atualizar(); const x=$(fid); if(x) x.focus(); }
+    else { renderTopo(); renderResumo(); salvar(); }
+  });
+  $('f-copiar').addEventListener('click',async()=>{
+    try{ await navigator.clipboard.writeText(texto.value); msg.textContent='Resumo copiado.'+avisos(); }
+    catch(e){ texto.closest('details').open=true; texto.focus(); texto.select(); msg.textContent='Não foi possível copiar sozinho. O texto está selecionado: use Ctrl+C.'+avisos(); }
+  });
+  $('f-limpar').addEventListener('click',()=>{
+    estado={nome:'',tema:'',objetivo:'',diario:[],qtd:{},det:{},base:null,hist:[]}; nome.value=''; tema.value=''; obj.value=''; msg.textContent='Ficha zerada.'; atualizar();
+  });
+  if(CFG.extra) $('f-extra').addEventListener('click',()=>{ msg.textContent=CFG.extra.fn(codigo(true,histPrevisto()))||''; });
+
+  const vazia=()=>!Object.keys(estado.qtd).length && !(estado.nome||'').trim() && !(estado.tema||'').trim() && !estado.hist.length;
+  const conf=$('f-conf');
+  function concluirImport(o){
+    aplicarImport(o); nome.value=estado.nome; tema.value=estado.tema; obj.value=estado.objetivo; conf.hidden=true; conf.innerHTML='';
+    atualizar();
+    msg.textContent='Ficha importada, com '+plural(estado.hist.length,'versão','versões')+' no histórico. Altere o que precisar e faça um novo backup para registrar a nova versão.';
+  }
+  $('f-backup').addEventListener('click',()=>{
+    if(!(estado.nome||'').trim()){ msg.textContent='Escreva o seu nome para nomear o backup.'; nome.focus(); return; }
+    try{
+      const hp=histPrevisto(), nova=hp.length>estado.hist.length;
+      baixarArquivo(nomeBackup(), JSON.stringify({formato:'okr27-backup',v:1,criadoEm:agoraISO(),ficha:objFicha(true,hp)},null,1));
+      registrarVersao(hp);
+      msg.textContent='Backup baixado: '+nomeBackup()+(nova?' (versão '+hp.length+' registrada)':'')+'.'+(CFG.lider?'':' Envie esse arquivo ao seu líder.')+avisos();
+    }catch(e){ msg.textContent='Não foi possível gerar o backup. Use "Copiar resumo" como alternativa.'; }
+  });
+  $('f-imp').addEventListener('click',()=>$('f-arq').click());
+  $('f-arq').addEventListener('change',async e=>{
+    const f=e.target.files&&e.target.files[0]; e.target.value=''; if(!f) return;
+    let o=null;
+    try{ o=lerBackup(await f.text()); }catch(x){ o=null; }
+    if(!o){ msg.textContent='Este arquivo não é um backup desta ficha. Escolha um arquivo .json gerado por "Fazer backup".'; return; }
+    if(!!o.l!==!!CFG.lider){ msg.textContent=o.l?'Este backup é de uma ficha de líder. Importe-o na ficha do líder.':'Este backup é de uma ficha do time. Importe-o na ficha do time.'; return; }
+    if(vazia()){ concluirImport(o); return; }
+    conf.hidden=false;
+    conf.innerHTML='<p>Importar este backup substitui a ficha que está na tela. Substituir?</p><div class="actions"><button type="button" class="btn" id="f-conf-sim">Substituir</button><button type="button" class="btn ghost" id="f-conf-nao">Cancelar</button></div>';
+    $('f-conf-sim').addEventListener('click',()=>concluirImport(o));
+    $('f-conf-nao').addEventListener('click',()=>{ conf.hidden=true; conf.innerHTML=''; msg.textContent='Importação cancelada.'; });
+  });
+  atualizar();
+}
+
+/* ===== Cálculo e blocos de leitura de uma ficha (usados no painel e na Mesa) ===== */
+function calcular(o){
+  const r = { nome:String(o.n||'').trim()||'(sem nome)', area:String(o.t||'').trim(), lider:!!o.l,
+    pts:{}, req:{}, cred:{kr1:0,kr2:0}, itens:[], kr3n:0, kr3pts:0, faltaKr3:false, desconhecidos:0, versaoAntiga:!(o.v>=3), hist:Array.isArray(o.h)?o.h:[], atual:'', obj:String(o.o||''), diario:(Array.isArray(o.j)?o.j:[]).map(x=>({d:String((x&&x[0])||''),t:String((x&&x[1])||'')})) };
+  FRENTES.forEach(f=>{ r.pts[f.id]=0; });
+  Object.keys(o.q).forEach(id=>{
+    const n = Math.max(0, Math.floor(Number(o.q[id])||0));
+    if(!n) return;
+    const it = itemDe(id);
+    if(!it){ r.desconhecidos++; return; }
+    const fr = frenteDe(id), eKr3 = !fr;
+    const det = [];
+    for(let u=0;u<n;u++){
+      const arr = (o.d && Array.isArray(o.d[id]) && Array.isArray(o.d[id][u])) ? o.d[id][u] : null;
+      let txt='';
+      if(arr){
+        const vals = it.campos.map((c,ci)=>String(arr[ci]||'').trim().slice(0,80));
+        if(eKr3){
+          const a = vals[it.campos.findIndex(c=>c.k==='a')];
+          if(!r.lider && (a==='kr1'||a==='kr2')) r.cred[a]+=it.credito;
+          if(it.campos.some((c,ci)=>!vals[ci] && !(r.lider && c.k==='a'))) r.faltaKr3=true;
+        }
+        txt = it.campos.map((c,ci)=>(!vals[ci]||(r.lider&&c.k==='a'))?'':(c.k==='a'?'abona '+vals[ci].toUpperCase():fmtV(c,vals[ci]))).filter(Boolean).join(' · ');
+      } else {
+        txt = (u===0 && o.k && o.k[id]) ? String(o.k[id]).slice(0,90) : '';
+        if(eKr3) r.faltaKr3=true;
+      }
+      det.push(txt);
+    }
+    if(fr) r.pts[fr.id]+=n*it.custo; else { r.kr3n+=n; r.kr3pts+=n*it.credito; }
+    const dts=(o.dt&&o.dt[id])||[]; dts.forEach(p=>{ (p||[]).forEach(x=>{ if(x&&String(x)>r.atual) r.atual=String(x); }); });
+    r.itens.push({id, n, nome:it.nome, un:it.un, det, dt:Array.from({length:n},(_,u)=>{ const p=dts[u]||[]; return p[0]?(p[1]&&p[1]!==p[0]?fmtD(p[0])+' (editado em '+fmtD(p[1])+')':fmtD(p[0])):''; })});
+  });
+  if(r.hist.length){ const t=r.hist[r.hist.length-1].t||''; r.atual=t.slice(0,10)>r.atual?t.slice(0,10):r.atual; r.atualT=t; }
+  FRENTES.forEach(f=>{ r.req[f.id]=(r.lider?f.orcLider:f.orcamento)-r.cred[f.id]; });
+  r.excede = FRENTES.some(f=>r.pts[f.id]>r.req[f.id]);
+  r.completo = !r.excede && FRENTES.every(f=>r.pts[f.id]===r.req[f.id]) && !r.faltaKr3 && (!r.lider || r.kr3pts>=MIN_KR3_LIDER);
+  return r;
+}
+const situacao = r => r.excede?'Excede':r.completo?'Completa':'Incompleta';
+function histCel(f){
+  if(!f.hist.length) return '';
+  return '<details class="vers"><summary>Histórico ('+f.hist.length+' '+(f.hist.length>1?'versões':'versão')+')</summary>'+f.hist.map((v,i)=>({v:v,i:i})).reverse().map(x=>'<div class="ver"><b>Versão '+(x.i+1)+' · '+esc(fmtT(x.v.t))+'</b><ul>'+(x.v.a||[]).map(l=>'<li>'+esc(l)+'</li>').join('')+'</ul></div>').join('')+'</details>';
+}
+function histObj(f){
+  if(!f.obj&&!f.diario.length) return '';
+  return '<details class="vers"><summary>Objetivo e diário'+(f.diario.length?' ('+f.diario.length+')':'')+'</summary>'+(f.obj?'<p><b>Objetivo 2027:</b> '+esc(f.obj)+'</p>':'')+(f.diario.length?'<ul>'+f.diario.map(x=>'<li><b>'+esc(fmtD(x.d))+'</b> '+esc(x.t)+'</li>').join('')+'</ul>':'')+'</details>';
+}
+
+/* ===== Mesa da campanha: a ficha do líder (mestre) e as fichas dos liderados, com anotações só do líder ===== */
+const KEY_MESA = 'mesa-okr-2027-v1';           // fichas importadas + anotações privadas (só neste navegador)
+const KEY_FICHA = 'ficha-lider-okr-2027-v3';    // a ficha do líder, editada aqui mesmo (mesma chave de antes)
+const msgM = $('mesa-msg'), area = $('mesa');
+let mesa = { fichas:{}, notas:{}, chg:{} };
+try{
+  const s = JSON.parse(localStorage.getItem(KEY_MESA)||'null');
+  if(s && typeof s==='object') mesa = Object.assign(mesa, s);
+}catch(e){}
+['fichas','notas','chg'].forEach(k=>{ if(!mesa[k]||typeof mesa[k]!=='object') mesa[k]={}; });
+let aviso = '';
+function salvarMesa(){
+  try{ localStorage.setItem(KEY_MESA, JSON.stringify(mesa)); return true; }
+  catch(e){ aviso='Este navegador não está guardando a Mesa (modo privado ou bloqueio). Faça o backup da campanha.'; return false; }
+}
+const chave = n => String(n||'').trim().toLowerCase()||'(sem nome)';
+const slug = n => (String(n||'').trim().normalize('NFD').replace(/[̀-ͯ]/g,'').replace(/[^A-Za-z0-9]+/g,'-').replace(/^-|-$/g,'')||'SemNome');
+const ultima = o => { const h=Array.isArray(o&&o.h)?o.h:[]; return h.length?String(h[h.length-1].t||''):''; };
+const aviar = t => { msgM.textContent = t; };
+
+/* arquétipo de uma ficha importada (reaproveita a regra da ficha, sem mexer no estado real) */
+function arqDe(o){
+  const se=estado, sc=CFG;
+  estado = Object.assign({}, se, { qtd:o.q }); CFG = { lider:!!o.l };
+  try{ return arquetipo(); } finally { estado=se; CFG=sc; }
+}
+
+
+/* o que mudou entre a ficha guardada e a nova: as versões do histórico que ainda não estavam lá */
+function novidades(antes,novo){
+  const hn = Array.isArray(antes.h)?antes.h.length:0;
+  const linhas = (Array.isArray(novo.h)?novo.h:[]).slice(hn).flatMap(v=>v.a||[]);
+  if(linhas.length) return linhas;
+  return JSON.stringify(antes)===JSON.stringify(novo) ? [] : ['Ficha atualizada (sem versão nova no histórico)'];
+}
+
+/* coloca uma ficha na mesa; devolve um texto curto para o aviso */
+function adicionar(o){
+  const nome = String(o.n||'').trim()||'(sem nome)';
+  if(o.l) return nome+': é uma ficha de líder. A sua ficha é feita aqui na Mesa (use Importar backup nela)';
+  const antes = mesa.fichas[chave(nome)];
+  let linhas;
+  if(antes){
+    const hl=x=>Array.isArray(x.h)?x.h.length:0;
+    if(ultima(antes) > ultima(o) || (ultima(antes)===ultima(o) && hl(antes)>hl(o))) return nome+': backup mais antigo que o da Mesa, ignorado';
+    linhas = novidades(antes,o);
+    if(!linhas.length) return nome+': sem mudanças';
+  } else linhas = ['Ficha nova na Mesa'];
+  const k = chave(nome);
+  mesa.fichas[k]=o;
+  mesa.chg[k] = { em:agoraISO(), linhas };
+  return nome+(antes?': atualizada ('+linhas.length+' '+(linhas.length>1?'mudanças':'mudança')+')':': nova na Mesa');
+}
+
+/* ---------- cartões ---------- */
+function itensHtml(f){
+  if(!f.itens.length) return '<p class="mut">Nenhum item escolhido.</p>';
+  return '<ul class="its">'+f.itens.map(i=>'<li><b>'+i.n+'× '+esc(i.nome)+'</b><ul>'+i.det.map((d,u)=>'<li>'+esc(i.un+(i.n>1?' '+(u+1):''))+': '+(d?esc(d):'<span class="warn">sem detalhes</span>')+(i.dt[u]?' <span class="dt">· '+esc(i.dt[u])+'</span>':'')+'</li>').join('')+'</ul></li>').join('')+'</ul>';
+}
+function notasHtml(k){
+  const ns = mesa.notas[k]||[];
+  return '<section class="notas" aria-label="Anotações do mestre, só você vê">'+
+    '<h4><span class="lock" aria-hidden="true">&#128274;</span> Anotações do mestre <small>só você vê · nunca vão na ficha exportada</small></h4>'+
+    (ns.length?'<ul class="nl">'+ns.slice().map((n,i)=>({n:n,i:i})).reverse().map(x=>'<li><div><b>'+esc(fmtT(x.n.d))+'</b><p>'+esc(x.n.t)+'</p></div><button type="button" class="btn ghost mini" data-nota-del="'+esc(k)+'" data-i="'+x.i+'" aria-label="Apagar anotação">Apagar</button></li>').join('')+'</ul>':'<p class="mut">Nenhuma anotação ainda.</p>')+
+    '<label class="f" for="nt-'+esc(k)+'">Nova anotação<textarea id="nt-'+esc(k)+'" rows="3" maxlength="1500" placeholder="Combinados, percepções, pontos para a próxima conversa..."></textarea></label>'+
+    '<div class="acoes"><button type="button" class="btn" data-nota-add="'+esc(k)+'">Adicionar anotação</button></div></section>';
+}
+const recolhidos = new Set();   // só em memória: ao abrir a página, tudo vem expandido
+function aplicarTg(art,k,rec){
+  art.classList.toggle('recolhido',rec);
+  const b=art.querySelector('[data-tg]'); if(b){ b.textContent=rec?'Expandir':'Recolher'; b.setAttribute('aria-expanded',rec?'false':'true'); }
+  if(rec) recolhidos.add(k); else recolhidos.delete(k);
+}
+function cartaoPj(o,k){
+  const f = calcular(o), arq = arqDe(o), a = ARQ[arq];
+  const sit = f.excede?'<span class="pill bad">Excede</span>':f.completo?'<span class="pill ok">Completa</span>':'<span class="pill low">Incompleta</span>';
+  const kr3 = f.lider ? f.kr3pts+' pts (mín. '+MIN_KR3_LIDER+')' : (f.kr3n ? f.kr3n+' entr. · '+(f.cred.kr1+f.cred.kr2)+' créd.' : 'não escolheu');
+  const barras = FRENTES.map(fr=>{ const p=Math.min(100,Math.round(f.pts[fr.id]/Math.max(1,f.req[fr.id])*100)); return '<div class="pb"><span>'+esc(fr.titulo.split(' · ')[0])+' <b>'+f.pts[fr.id]+'/'+f.req[fr.id]+'</b></span><div class="bar"><i style="width:'+p+'%"></i></div></div>'; }).join('')+
+    '<div class="pb"><span>KR3 <b>'+kr3+'</b></span></div>';
+  const ch = mesa.chg[k];
+  const mud = ch ? '<details class="vers" open><summary>Última importação · '+esc(fmtT(ch.em))+'</summary><ul>'+ch.linhas.map(l=>'<li>'+esc(l)+'</li>').join('')+'</ul></details>' : '';
+  const rec = recolhidos.has(k);
+  return '<article class="pj'+(rec?' recolhido':'')+'" id="pj-'+esc(k)+'">'+
+    '<header class="pj-top"><div class="arq">'+svg(arq)+'<div><small>'+'Personagem'+' · '+esc(a[0])+'</small><b>'+esc(f.nome)+'</b><span>'+esc(f.area||'sem especialidade')+'</span></div></div>'+
+    '<div class="pj-sit"><span class="pj-sit-l">'+sit+'<button type="button" class="btn ghost mini" data-tg="'+esc(k)+'" aria-expanded="'+(rec?'false':'true')+'" aria-controls="pc-'+esc(k)+'">'+(rec?'Expandir':'Recolher')+'</button></span><span class="dt">'+(f.atualT?'Atualizada em '+esc(fmtT(f.atualT)):f.atual?'Atualizada em '+esc(fmtD(f.atual)):'sem data')+'</span></div></header>'+
+    '<div class="pbs">'+barras+'</div>'+
+    '<div class="pj-corpo" id="pc-'+esc(k)+'">'+
+    mud+
+    (f.obj?'<div class="pj-obj"><h4 class="reg">Objetivo para 2027</h4><p>'+esc(f.obj)+'</p></div>':'')+
+    '<details class="vers"><summary>Itens escolhidos ('+f.itens.length+')</summary>'+itensHtml(f)+'</details>'+
+    (f.diario.length?'<details class="vers"><summary>Diário do personagem ('+f.diario.length+')</summary><ul class="its">'+f.diario.slice().reverse().map(x=>'<li><b>'+esc(fmtD(x.d))+'</b> '+esc(x.t)+'</li>').join('')+'</ul></details>':'')+
+    histCel(f)+
+    notasHtml(k)+
+    '<div class="acoes fim"><button type="button" class="btn" data-exp="'+esc(k)+'">Exportar ficha para o liderado</button>'+
+    '<button type="button" class="btn ghost" data-rem="'+esc(k)+'">Remover da Mesa</button></div>'+
+    '</div></article>';
+}
+/* ---------- consolidado do time ---------- */
+function fichaViva(){
+  const nome=String(estado.nome||'').trim(), tem=Object.keys(estado.qtd||{}).some(id=>estado.qtd[id]>0);
+  if(!nome&&!tem) return null;
+  const sc=CFG; CFG={lider:true};
+  try{ return objFicha(true); } finally { CFG=sc; }
+}
+let consFichas=[];
+function renderConsolidado(){
+  const todas=[]; const eu=fichaViva(); if(eu) todas.push(eu);
+  Object.keys(mesa.fichas).forEach(k=>todas.push(mesa.fichas[k]));
+  consFichas = todas.map(o=>calcular(o)).sort((a,b)=>(b.lider-a.lider)||a.nome.localeCompare(b.nome,'pt-BR'));
+  $('csv').disabled = consFichas.length===0;
+  const alvo=$('cons-corpo');
+  if(!consFichas.length){ alvo.innerHTML='<p class="empty">Nenhuma ficha ainda. Preencha a sua ficha ou importe os backups do time.</p>'; return; }
+  const f0=consFichas;
+  const soma=fn=>f0.reduce((t,f)=>t+f.itens.filter(fn).reduce((s,i)=>s+i.n,0),0);
+  let h='<div class="stats">'+
+    '<div class="stat"><b>'+f0.length+'</b><span>fichas</span></div>'+
+    '<div class="stat"><b>'+f0.filter(f=>f.completo).length+'</b><span>completas</span></div>'+
+    '<div class="stat"><b>'+soma(i=>/^cert/.test(i.id))+'</b><span>certificações</span></div>'+
+    '<div class="stat"><b>'+soma(i=>i.id==='apres')+'</b><span>apresentações elaboradas</span></div>'+
+    '<div class="stat"><b>'+soma(i=>/^ent/.test(i.id))+'</b><span>entregas da KR3</span></div></div>';
+  h+='<div class="tablewrap"><table><caption><strong>Por pessoa</strong> · pontos gastos / pontos exigidos depois do abono da KR3</caption><thead><tr><th>Nome</th><th>Área</th><th>Perfil</th>'+
+    FRENTES.map(f=>'<th>'+esc(f.titulo.split(' ')[0])+'</th>').join('')+'<th>KR3</th><th>Situação</th><th>Atualizada em</th><th>Itens escolhidos</th></tr></thead><tbody>';
+  f0.forEach(f=>{
+    const sit=f.excede?'<span class="pill bad">Excede</span>':f.completo?'<span class="pill ok">Completa</span>':'<span class="pill low">Incompleta</span>';
+    const itens=f.itens.length?'<ul style="margin:0;padding-left:1.1em">'+f.itens.map(i=>'<li><strong>'+i.n+'× '+esc(i.nome)+'</strong><ul style="margin:2px 0 6px;padding-left:1.1em;color:var(--muted);font-size:.9rem">'+i.det.map((d,u)=>'<li>'+esc(i.un+(i.n>1?' '+(u+1):''))+': '+(d?esc(d):'<span style="color:var(--warn)">sem detalhes</span>')+(i.dt[u]?' <span class="dt">· '+esc(i.dt[u])+'</span>':'')+'</li>').join('')+'</ul></li>').join('')+'</ul>':'<span style="color:var(--muted)">nenhum</span>';
+    const kr3=f.lider?(f.kr3pts>=MIN_KR3_LIDER?f.kr3n+' · '+f.kr3pts+' pts':'<span style="color:var(--warn)">'+f.kr3pts+' pts (mínimo '+MIN_KR3_LIDER+')</span>'):(f.kr3n?f.kr3n+' · '+(f.cred.kr1+f.cred.kr2)+' créd.<br><span style="color:var(--muted);font-size:.85rem">KR1 '+f.cred.kr1+' · KR2 '+f.cred.kr2+'</span>':'<span style="color:var(--muted)">não escolheu</span>');
+    h+='<tr><td>'+esc(f.nome)+'</td><td>'+esc(f.area||'-')+'</td><td>'+(f.lider?'Líder':'Time')+'</td>'+
+      FRENTES.map(fr=>'<td class="num">'+f.pts[fr.id]+'/'+f.req[fr.id]+'</td>').join('')+'<td>'+kr3+'</td><td>'+sit+'</td><td>'+(f.atualT?esc(fmtT(f.atualT)):f.atual?esc(fmtD(f.atual)):'<span style="color:var(--muted)">sem data</span>')+'</td><td>'+itens+'</td></tr>';
+  });
+  h+='</tbody></table></div><div class="tablewrap"><table><caption><strong>Total por item</strong></caption><thead><tr><th>Item</th><th>Pessoas</th><th>Unidades</th></tr></thead><tbody>';
+  TODOS.forEach(i=>{
+    const pessoas=f0.filter(f=>f.itens.some(x=>x.id===i.id)).length;
+    const un=f0.reduce((t,f)=>t+f.itens.filter(x=>x.id===i.id).reduce((s,x)=>s+x.n,0),0);
+    h+='<tr><td>'+esc(i.nome)+'</td><td class="num">'+pessoas+'</td><td class="num">'+un+'</td></tr>';
+  });
+  alvo.innerHTML=h+'</tbody></table></div>';
+}
+const csvCel=v=>'"'+String(v).replace(/"/g,'""')+'"';
+$('csv').addEventListener('click',()=>{
+  if(!consFichas.length) return;
+  const cab=['Nome','Área','Perfil',...FRENTES.flatMap(f=>[f.titulo.split(' ')[0]+' pontos',f.titulo.split(' ')[0]+' exigidos']),'KR3 (créditos ou pontos)','Situação',...TODOS.map(i=>i.nome),'Detalhes'];
+  const linhas=consFichas.map(f=>[
+    f.nome,f.area,f.lider?'Líder':'Time',...FRENTES.flatMap(fr=>[f.pts[fr.id],f.req[fr.id]]),(f.lider?f.kr3pts:f.cred.kr1+f.cred.kr2),situacao(f),
+    ...TODOS.map(i=>{const x=f.itens.find(y=>y.id===i.id);return x?x.n:0;}),
+    f.itens.map(i=>i.nome+' - '+i.det.map((d,u)=>(i.n>1?(u+1)+') ':'')+(d||'sem detalhes')).join(' / ')).join(' | ')
+  ]);
+  const txt='﻿'+[cab,...linhas].map(l=>l.map(csvCel).join(';')).join('\r\n');
+  const blob=new Blob([txt],{type:'text/csv;charset=utf-8'}); const a=document.createElement('a');
+  a.href=URL.createObjectURL(blob); a.download='Consolidado-OKR-2027.csv'; document.body.appendChild(a); a.click(); setTimeout(()=>{ URL.revokeObjectURL(a.href); a.remove(); },4000);
+  aviar('CSV do consolidado salvo.');
+});
+$('cons-tg').addEventListener('click',()=>{
+  const c=$('cons-corpo'), rec=!c.hidden; c.hidden=rec;
+  $('cons-tg').textContent=rec?'Expandir consolidado':'Recolher consolidado'; $('cons-tg').setAttribute('aria-expanded',rec?'false':'true');
+});
+/* a ficha do líder muda o consolidado: recalcula depois de qualquer clique ou digitação nela */
+['input','click','change'].forEach(ev=>$('ficha-root').addEventListener(ev,()=>setTimeout(renderConsolidado,0)));
+
+function renderizar(){
+  const outros = Object.keys(mesa.fichas).map(k=>({k:k,o:mesa.fichas[k]})).sort((a,b)=>String(a.o.n||'').localeCompare(String(b.o.n||''),'pt-BR'));
+  const h = outros.length ? outros.map(x=>cartaoPj(x.o,x.k)).join('') : '<p class="empty">Nenhum liderado na Mesa. Use <b>Importar fichas</b> e escolha os backups (<code>.json</code>) que o time enviou.</p>';
+  const foco = document.activeElement && document.activeElement.id;
+  const rasc = {}; area.querySelectorAll('textarea[id^="nt-"]').forEach(t=>{ rasc[t.id]=t.value; });
+  area.innerHTML = h;
+  renderConsolidado();
+  Object.keys(rasc).forEach(id=>{ const t=document.getElementById(id); if(t) t.value=rasc[id]; });
+  $('mesa-cont').textContent = outros.length ? outros.length+' liderado(s) na Mesa' : 'Nenhum liderado na Mesa';
+}
+
+/* ---------- ações ---------- */
+function exportar(k){
+  const o = mesa.fichas[k];
+  if(!o) return;
+  const nome = 'Backup-OKR-2027-'+(o.l?'Lider-':'')+slug(o.n)+'.json';
+  baixarArquivo(nome, JSON.stringify({ formato:'okr27-backup', v:1, criadoEm:new Date().toISOString(), ficha:o }, null, 1));
+  aviar('Ficha exportada como '+nome+'. O arquivo leva só a ficha: as suas anotações ficam fora. O liderado usa Importar backup na ficha dele.');
+}
+let removendo = null;
+area.addEventListener('click',e=>{
+  const b = e.target.closest('button'); if(!b) return;
+  if(removendo && b.dataset.rem!==removendo){ removendo=null; renderizar(); }
+  if(b.dataset.tg!==undefined){ const art=b.closest('.pj'); aplicarTg(art,b.dataset.tg,!art.classList.contains('recolhido')); return; }
+  if(b.dataset.exp) return exportar(b.dataset.exp);
+  if(b.dataset.notaAdd!==undefined){
+    const k=b.dataset.notaAdd, t=document.getElementById('nt-'+k), txt=t?t.value.trim():'';
+    if(!txt){ aviar('Escreva a anotação antes de adicionar.'); return; }
+    (mesa.notas[k]=mesa.notas[k]||[]).push({ d:agoraISO(), t:txt });
+    salvarMesa(); renderizar(); aviar(aviso||'Anotação guardada. Só você vê.'); aviso=''; return;
+  }
+  if(b.dataset.notaDel!==undefined){
+    const k=b.dataset.notaDel, i=+b.dataset.i;
+    if(mesa.notas[k]){ mesa.notas[k].splice(i,1); if(!mesa.notas[k].length) delete mesa.notas[k]; }
+    salvarMesa(); renderizar(); aviar('Anotação apagada.'); return;
+  }
+  if(b.dataset.rem!==undefined){
+    const k=b.dataset.rem;
+    if(removendo!==k){ removendo=k; b.textContent='Confirmar remoção (apaga também as anotações)'; aviar('Clique de novo para remover. As anotações desta pessoa também serão apagadas.'); return; }
+    removendo=null;
+    delete mesa.fichas[k];
+    delete mesa.notas[k]; delete mesa.chg[k];
+    salvarMesa(); renderizar(); aviar('Removido da Mesa.'); return;
+  }
+});
+
+/* importar backups de fichas (vários de uma vez) */
+$('imp-btn').addEventListener('click',()=>$('imp-arq').click());
+$('imp-arq').addEventListener('change',async e=>{
+  const arqs=Array.from(e.target.files||[]); e.target.value=''; if(!arqs.length) return;
+  const res=[], ruim=[]; let camp=false;
+  for(const f of arqs){
+    try{
+      const txt = await f.text();
+      const o = lerBackup(txt);
+      if(o) res.push(adicionar(o));
+      else { let j=null; try{ j=JSON.parse(txt); }catch(x){} if(j&&j.formato==='okr27-campanha') camp=true; else ruim.push(f.name); }
+    }catch(x){ ruim.push(f.name); }
+  }
+  salvarMesa(); renderizar();
+  aviar((res.length?res.join('. ')+'.':'')+(camp?' Esse arquivo é um backup da campanha: use Carregar backup da campanha.':'')+(ruim.length?' Ignorados (não são backups de ficha): '+ruim.join(', ')+'.':'')+(aviso?' '+aviso:''));
+  aviso='';
+});
+
+/* backup e restauração da campanha inteira (inclui a ficha do líder) */
+function lerFichaSalva(){ try{ const f=JSON.parse(localStorage.getItem(KEY_FICHA)||'null'); return (f&&f.qtd&&(String(f.nome||'').trim()||Object.keys(f.qtd).some(id=>f.qtd[id]>0)))?f:null; }catch(e){ return null; } }
+$('camp-bk').addEventListener('click',()=>{
+  const pacote = { formato:'okr27-campanha', v:1, criadoEm:new Date().toISOString(), ficha:lerFichaSalva(), fichas:mesa.fichas, notas:mesa.notas, chg:mesa.chg };
+  baixarArquivo('Backup-Campanha-OKR-2027.json', JSON.stringify(pacote,null,1));
+  aviar('Backup da campanha salvo. Ele contém as suas anotações privadas: guarde só para você e não envie ao time.');
+});
+let pendente = null;
+$('camp-load').addEventListener('click',()=>$('camp-arq').click());
+function aplicarCampanha(p){
+  mesa = { fichas:p.fichas||{}, notas:p.notas||{}, chg:p.chg||{} };
+  let fichaTrocada=false;
+  if(p.ficha && typeof p.ficha==='object' && p.ficha.qtd){ try{ localStorage.setItem(KEY_FICHA, JSON.stringify(p.ficha)); fichaTrocada=true; }catch(e){} }
+  salvarMesa(); renderizar();
+  aviar('Campanha restaurada: '+(fichaTrocada?'a sua ficha, ':'')+Object.keys(mesa.fichas).length+' liderado(s) e '+Object.keys(mesa.notas).reduce((t,k)=>t+mesa.notas[k].length,0)+' anotação(ões).'+(aviso?' '+aviso:'')); aviso='';
+  if(fichaTrocada){ abrirFicha(); renderConsolidado(); }
+}
+$('camp-arq').addEventListener('change',async e=>{
+  const f=(e.target.files||[])[0]; e.target.value=''; if(!f) return;
+  let p=null; try{ p=JSON.parse(await f.text()); }catch(x){}
+  if(!p || p.formato!=='okr27-campanha' || typeof p.fichas!=='object'){
+    aviar(lerBackup(typeof p==='object'?JSON.stringify(p):'')?'Esse é o backup de uma ficha, não da campanha. Use Importar fichas.':'Esse arquivo não é um backup da campanha.'); return;
+  }
+  const tem = lerFichaSalva() || Object.keys(mesa.fichas).length || Object.keys(mesa.notas).length;
+  if(!tem){ aplicarCampanha(p); return; }
+  pendente=p; $('camp-conf').hidden=false; aviar('');
+});
+$('camp-sim').addEventListener('click',()=>{ if(pendente) aplicarCampanha(pendente); pendente=null; $('camp-conf').hidden=true; });
+$('camp-nao').addEventListener('click',()=>{ pendente=null; $('camp-conf').hidden=true; aviar('Restauração cancelada. A Mesa continua como estava.'); });
+
+/* início: a ficha do líder vive aqui; depois, os cartões dos liderados */
+function abrirFicha(){
+  estado = { nome:'', tema:'', objetivo:'', diario:[], qtd:{}, det:{}, base:null, hist:[] };
+  iniciarFicha({ root:'ficha-root', lider:true, key:KEY_FICHA, titulo:'Ficha do líder · OKRs 2027', arquivo:'Ficha-Lider-OKR-2027-' });
+}
+abrirFicha();
+renderizar();
+
+$('tg-abrir').addEventListener('click',()=>area.querySelectorAll('.pj').forEach(a=>aplicarTg(a,a.querySelector('[data-tg]').dataset.tg,false)));
+$('tg-fechar').addEventListener('click',()=>area.querySelectorAll('.pj').forEach(a=>aplicarTg(a,a.querySelector('[data-tg]').dataset.tg,true)));
+$('ficha-tg').addEventListener('click',()=>{
+  const raiz=$('ficha-root'), rec=!raiz.hidden;
+  raiz.hidden=rec; $('ficha-tg').textContent=rec?'Expandir minha ficha':'Recolher minha ficha'; $('ficha-tg').setAttribute('aria-expanded',rec?'false':'true');
+});
+
+</script>
+</body>
+</html>

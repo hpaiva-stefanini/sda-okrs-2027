@@ -1,0 +1,89 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Mesa da campanha · OKRs 2027</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=IBM+Plex+Sans:wght@400;500;600&family=Oxanium:wght@500;700;800&display=swap" rel="stylesheet">
+<style>
+{{CSS}}
+</style>
+</head>
+<body>
+
+<header class="top">
+  <div class="wrap">
+    <span class="tag">SDA · Delivery · Uso do líder</span>
+    <h1>Mesa da campanha</h1>
+    <p>A sua ficha e as fichas do time, como numa campanha de RPG em que o mestre também joga. As anotações são só suas.</p>
+    <nav class="jump" aria-label="Navegação">
+      <a href="../">&larr; Painel do líder</a>
+      <a href="#minha-ficha">Sua ficha</a>
+      <a href="#mesa-ferr">Importar e backup</a>
+      <a href="#mesa-fichas">Liderados</a>
+      <a href="#consolidado">Consolidado</a>
+    </nav>
+  </div>
+</header>
+
+<main class="wrap">
+
+<section id="minha-ficha">
+  <span class="tag">Mestre</span>
+  <div class="cab"><h2>Sua ficha de líder</h2><button type="button" class="btn ghost" id="ficha-tg" aria-expanded="true" aria-controls="ficha-root">Recolher minha ficha</button></div>
+  <p class="lead">Os totais são 8 pontos na KR1 e 6 na KR2. A KR3 é obrigatória, vale no mínimo 3 pontos e não substitui pontos das outras duas frentes. Esta é a única ficha do líder: ela é feita e guardada só aqui.</p>
+  <div id="ficha-root"></div>
+</section>
+
+<section id="mesa-ferr">
+  <span class="tag">Mesa</span>
+  <h2>Importar e guardar</h2>
+  <p class="lead">Tudo fica só neste navegador. Para não perder nada (por exemplo, ao formatar a máquina), faça o <b>backup da campanha</b>. Ele leva as fichas e as suas anotações privadas.</p>
+  <div class="barra">
+    <button type="button" class="btn" id="imp-btn">Importar fichas (.json)</button>
+    <button type="button" class="btn ghost" id="camp-bk">Backup da campanha</button>
+    <button type="button" class="btn ghost" id="camp-load">Carregar backup da campanha</button>
+    <input type="file" id="imp-arq" accept=".json,application/json" multiple hidden>
+    <input type="file" id="camp-arq" accept=".json,application/json" hidden>
+  </div>
+  <div class="conf" id="camp-conf" hidden>
+    <p><b>Substituir a Mesa atual?</b> As fichas e as anotações que estão aqui serão trocadas pelas do backup.</p>
+    <div class="barra"><button type="button" class="btn" id="camp-sim">Substituir</button><button type="button" class="btn ghost" id="camp-nao">Cancelar</button></div>
+  </div>
+  <p class="mut" id="mesa-cont"></p>
+  <p id="mesa-msg" role="status" aria-live="polite"></p>
+  <details class="od"><summary>Como funciona</summary>
+    <ol>
+      <li><b>Importar fichas:</b> escolha os backups do time. Se a pessoa já está na Mesa, a ficha é atualizada e o cartão mostra o que mudou desde a versão anterior. Um backup mais antigo que o da Mesa é ignorado.</li>
+      <li><b>Sua ficha:</b> é preenchida no topo desta página, com backup e importação próprios. O backup da campanha também leva a sua ficha.</li>
+      <li><b>Anotações do mestre:</b> ficam em cada cartão e só aparecem aqui. Elas não entram na ficha exportada nem no backup que o time envia.</li>
+      <li><b>Exportar ficha:</b> gera o backup da pessoa, sem anotações, para ela importar na ficha dela.</li>
+      <li><b>Backup da campanha:</b> um arquivo com tudo, inclusive as anotações. Não envie ao time.</li>
+    </ol>
+  </details>
+</section>
+
+<section id="mesa-fichas">
+  <div class="cab"><h2>Liderados</h2><div class="barra" style="margin:0"><button type="button" class="btn ghost" id="tg-abrir">Expandir todos</button><button type="button" class="btn ghost" id="tg-fechar">Recolher todos</button></div></div>
+  <div id="mesa" aria-live="polite"></div>
+</section>
+
+<section id="consolidado">
+  <div class="cab"><h2>Consolidado do time</h2><div class="barra" style="margin:0"><button type="button" class="btn ghost" id="cons-tg" aria-expanded="true" aria-controls="cons-corpo">Recolher consolidado</button><button type="button" class="btn ghost" id="csv" disabled>Exportar CSV</button></div></div>
+  <p class="mut">Soma a sua ficha e as dos liderados que estão na Mesa. Atualiza sozinho quando você importa uma ficha ou mexe na sua.</p>
+  <div id="cons-corpo" aria-live="polite"></div>
+</section>
+
+</main>
+
+<footer>
+  <div class="wrap">Esta página não envia dados a ninguém: o que você importa e escreve é processado no seu navegador e guardado só nele.</div>
+</footer>
+
+<script>
+{{SCRIPT}}
+</script>
+</body>
+</html>

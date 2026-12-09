@@ -1,0 +1,485 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Painel do Líder Técnico</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=IBM+Plex+Sans:wght@400;500;600&family=Oxanium:wght@500;700;800&display=swap" rel="stylesheet">
+<style>
+/* Layout: coluna única de leitura para o texto; a ficha usa duas colunas (KR1 | KR2) a partir de 900px. */
+:root{
+  --bg:#f2f4f8; --surface:#ffffff; --ink:#14213d; --muted:#5a6479; --line:#d9dee8;
+  --accent:#0b6e6e; --accent-ink:#ffffff; --gold:#b7791f; --gold-soft:#fbf1dc;
+  --good:#18794e; --warn:#b45309; --bad:#b42318; --accent-soft:#dff1f0;
+  --display:'Oxanium','Segoe UI',system-ui,sans-serif; --body:'IBM Plex Sans','Segoe UI',system-ui,sans-serif;
+}
+@media (prefers-color-scheme:dark){
+  :root:not([data-theme="light"]){
+    --bg:#0e1424; --surface:#172036; --ink:#e8ecf5; --muted:#9aa5bd; --line:#2a3550;
+    --accent:#4fd1c5; --accent-ink:#06201f; --gold:#f2c261; --gold-soft:#2b2412; --accent-soft:#12303a;
+    --good:#4ade80; --warn:#fbbf24; --bad:#f87171; color-scheme:dark;
+  }
+}
+:root[data-theme="dark"]{
+  --bg:#0e1424; --surface:#172036; --ink:#e8ecf5; --muted:#9aa5bd; --line:#2a3550;
+  --accent:#4fd1c5; --accent-ink:#06201f; --gold:#f2c261; --gold-soft:#2b2412; --accent-soft:#12303a;
+  --good:#4ade80; --warn:#fbbf24; --bad:#f87171; color-scheme:dark;
+}
+*{box-sizing:border-box}
+html{scroll-behavior:smooth}
+body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.6 var(--body);-webkit-font-smoothing:antialiased}
+h1,h2,h3{font-family:var(--display);line-height:1.15;margin:0;text-wrap:balance}
+h2{font-size:clamp(1.5rem,3vw,2rem);font-weight:700}
+h3{font-size:1.15rem;font-weight:700}
+p{margin:0 0 .8em}
+a{color:var(--accent)}
+.wrap{max-width:1080px;margin:0 auto;padding:0 20px}
+.read{max-width:720px}
+section{padding:56px 0 8px}
+.tag{font:600 .75rem/1 var(--display);letter-spacing:.12em;text-transform:uppercase;color:var(--accent)}
+.lead{font-size:1.1rem;color:var(--muted);max-width:62ch}
+header.top{background:var(--ink);color:#f4f6fb;padding:40px 0 36px}
+:root[data-theme="dark"] header.top{background:#0a0f1c}
+@media (prefers-color-scheme:dark){:root:not([data-theme="light"]) header.top{background:#0a0f1c}}
+header.top h1{font-size:clamp(2rem,5vw,3.2rem);font-weight:800;margin:10px 0 12px}
+header.top p{color:#c6cee0;max-width:60ch;margin:0}
+header.top .tag{color:#7be0d6}
+nav.jump{display:flex;flex-wrap:wrap;gap:8px;margin-top:22px}
+nav.jump a{color:#f4f6fb;text-decoration:none;border:1px solid #3c4a6b;border-radius:999px;padding:6px 14px;font-size:.9rem}
+nav.jump a:hover,nav.jump a:focus-visible{background:#7be0d6;color:#06201f;border-color:#7be0d6;outline:none}
+.grid{display:grid;gap:16px;margin-top:24px;grid-template-columns:repeat(auto-fill,minmax(300px,1fr))}
+.card{background:var(--surface);border:1px solid var(--line);border-radius:10px;padding:20px;min-width:0}
+.card .cap{font:600 .75rem/1 var(--display);letter-spacing:.1em;color:var(--muted);text-transform:uppercase;margin-bottom:8px}
+.card ul{margin:8px 0 0;padding-left:1.1em}
+.card li{margin-bottom:4px}
+.card.you{border-color:var(--accent);box-shadow:inset 4px 0 0 var(--accent)}
+.tablewrap{overflow-x:auto;margin-top:20px;border:1px solid var(--line);border-radius:10px;background:var(--surface)}
+table{border-collapse:collapse;width:100%;min-width:560px}
+th,td{text-align:left;padding:10px 14px;border-bottom:1px solid var(--line);vertical-align:top;font-size:.95rem}
+th{font:600 .75rem/1.2 var(--display);letter-spacing:.08em;text-transform:uppercase;color:var(--muted);background:color-mix(in srgb,var(--surface) 70%,var(--bg))}
+tr:last-child td{border-bottom:0}
+td.num{font-variant-numeric:tabular-nums;white-space:nowrap;font-family:var(--display);font-weight:700}
+caption{text-align:left;padding:12px 14px 0;caption-side:top;color:var(--muted);font-size:.9rem}
+.krs{display:grid;gap:16px;grid-template-columns:repeat(auto-fit,minmax(240px,1fr));margin-top:24px}
+.kr{background:var(--surface);border:1px solid var(--line);border-radius:10px;padding:20px;min-width:0}
+.kr .n{font:800 2rem/1 var(--display);color:var(--accent)}
+.kr.off{opacity:.8;border-style:dashed}
+.callout{border-left:4px solid var(--gold);background:var(--gold-soft);padding:14px 18px;border-radius:0 8px 8px 0;margin:24px 0}
+.callout strong{font-family:var(--display)}
+.steps{counter-reset:s;list-style:none;padding:0;margin:20px 0 0;display:grid;gap:10px;grid-template-columns:repeat(auto-fit,minmax(220px,1fr))}
+.steps li{counter-increment:s;background:var(--surface);border:1px solid var(--line);border-radius:10px;padding:14px 16px 14px 56px;position:relative}
+.steps li::before{content:counter(s);position:absolute;left:14px;top:12px;width:30px;height:30px;border-radius:8px;background:var(--accent);color:var(--accent-ink);font:800 1rem/30px var(--display);text-align:center}
+
+.sheet{margin-top:28px;background:var(--surface);border:2px solid var(--ink);border-radius:14px;overflow:hidden}
+:root[data-theme="dark"] .sheet{border-color:var(--accent)}
+@media (prefers-color-scheme:dark){:root:not([data-theme="light"]) .sheet{border-color:var(--accent)}}
+.sheet-head{background:var(--ink);color:#f4f6fb;padding:20px 24px;display:grid;gap:16px;grid-template-columns:repeat(auto-fit,minmax(220px,1fr));align-items:end}
+:root[data-theme="dark"] .sheet-head{background:#0a0f1c}
+@media (prefers-color-scheme:dark){:root:not([data-theme="light"]) .sheet-head{background:#0a0f1c}}
+.sheet-head h3{font-size:1.4rem;grid-column:1/-1;color:#7be0d6;letter-spacing:.06em;text-transform:uppercase}
+label.f{display:flex;flex-direction:column;gap:4px;font:600 .75rem/1 var(--display);letter-spacing:.1em;text-transform:uppercase;color:#aab4cc}
+input[type=text]{font:400 1rem var(--body);padding:9px 12px;border-radius:6px;border:1px solid var(--line);background:var(--surface);color:var(--ink);width:100%}
+.sheet-head input{background:#0f1830;color:#f4f6fb;border-color:#3c4a6b}
+input:focus-visible,button:focus-visible,textarea:focus-visible{outline:3px solid var(--accent);outline-offset:2px}
+.sheet-head input:focus-visible{outline-color:#7be0d6}
+.cols{display:grid;grid-template-columns:1fr;gap:0}
+@media (min-width:900px){.cols{grid-template-columns:1fr 1fr}.cols .col+.col{border-left:1px solid var(--line)}}
+.col{padding:24px;min-width:0}
+.col-head{display:flex;justify-content:space-between;align-items:baseline;gap:12px;flex-wrap:wrap}
+.status{font:700 .8rem/1 var(--display);letter-spacing:.06em;text-transform:uppercase;padding:6px 10px;border-radius:999px;border:1px solid currentColor}
+.status.ok{color:var(--good)} .status.low{color:var(--warn)} .status.zero{color:var(--muted)}
+.pips{display:flex;gap:5px;margin:14px 0 4px;flex-wrap:wrap}
+.pip{width:26px;height:26px;border-radius:6px;border:2px solid var(--line);background:transparent;transition:background .15s,border-color .15s}
+.pip.on{background:var(--gold);border-color:var(--gold)}
+.pip.full{background:var(--good);border-color:var(--good)}
+.count{font:700 1rem var(--display);font-variant-numeric:tabular-nums}
+.hint{color:var(--muted);font-size:.9rem}
+.items{display:flex;flex-direction:column;gap:10px;margin-top:16px}
+.item{border:1px solid var(--line);border-radius:10px;padding:12px 14px;display:grid;grid-template-columns:auto 1fr auto;gap:4px 12px;align-items:center}
+.item.picked{border-color:var(--accent);background:var(--accent-soft)}
+.cost{font:800 1.25rem/1 var(--display);color:var(--gold);background:var(--gold-soft);border-radius:8px;padding:10px 0;width:52px;text-align:center;font-variant-numeric:tabular-nums}
+.cost small{display:block;font:600 .6rem/1 var(--display);letter-spacing:.08em;margin-top:3px;color:var(--muted)}
+.item h4{margin:0;font:700 1rem/1.3 var(--body)}
+.item p.d{margin:2px 0 0;font-size:.85rem;color:var(--muted)}
+.step{display:flex;align-items:center;gap:8px}
+.step button{width:36px;height:36px;border-radius:8px;border:1px solid var(--line);background:var(--surface);color:var(--ink);font:700 1.2rem var(--display);cursor:pointer}
+.step button:hover:not(:disabled){background:var(--accent);color:var(--accent-ink);border-color:var(--accent)}
+.step button:disabled{opacity:.35;cursor:not-allowed}
+.step output{min-width:1.4em;text-align:center;font:700 1.1rem var(--display);font-variant-numeric:tabular-nums}
+.note{grid-column:1/-1}
+.note input{font-size:.9rem;padding:7px 10px}
+.summary{padding:24px;border-top:1px solid var(--line);background:color-mix(in srgb,var(--surface) 80%,var(--bg))}
+.sumgrid{display:grid;gap:20px;grid-template-columns:repeat(auto-fit,minmax(260px,1fr))}
+.sumgrid h4{margin:0 0 6px;font:700 .8rem var(--display);letter-spacing:.1em;text-transform:uppercase;color:var(--muted)}
+.sumgrid ul{margin:0;padding-left:1.1em}
+.actions{display:flex;gap:10px;flex-wrap:wrap;margin-top:18px;align-items:center}
+button.btn{font:700 .95rem var(--display);letter-spacing:.04em;padding:11px 20px;border-radius:8px;border:2px solid var(--accent);background:var(--accent);color:var(--accent-ink);cursor:pointer}
+button.btn.ghost{background:transparent;color:var(--accent)}
+button.btn:hover:not(:disabled){filter:brightness(1.08)}
+button.btn:disabled{opacity:.5;cursor:not-allowed}
+#msg,#f-msg{font-size:.9rem;color:var(--muted)}
+details.fb{margin-top:16px}
+details.fb summary{cursor:pointer;color:var(--muted);font-size:.9rem}
+textarea{width:100%;min-height:200px;font:400 .85rem/1.5 ui-monospace,Consolas,monospace;padding:12px;border:1px solid var(--line);border-radius:8px;background:var(--surface);color:var(--ink);margin-top:10px;resize:vertical}
+.units{grid-column:1/-1;display:grid;gap:10px;margin-top:6px}
+.unit{border-top:1px dashed var(--line);padding-top:10px}
+.unit h5{margin:0 0 8px;font:700 .75rem var(--display);letter-spacing:.08em;text-transform:uppercase;color:var(--accent)}
+.unit .fields{display:grid;gap:8px 10px;grid-template-columns:repeat(auto-fit,minmax(170px,1fr))}
+.unit label{font-size:.75rem;color:var(--muted);display:flex;flex-direction:column;gap:3px;min-width:0}
+.unit input,.unit select{font-size:.9rem;padding:7px 10px}
+select{font:400 1rem var(--body);padding:9px 12px;border-radius:6px;border:1px solid var(--line);background:var(--surface);color:var(--ink);width:100%}
+select:focus-visible{outline:3px solid var(--accent);outline-offset:2px}
+ul.res{margin:0;padding-left:1.1em}
+ul.res ul{margin:2px 0 8px;padding-left:1.1em;color:var(--muted);font-size:.9rem}
+.faltou{color:var(--warn)}
+footer{padding:48px 0 64px;color:var(--muted);font-size:.9rem}
+@media (max-width:520px){.item{grid-template-columns:auto 1fr}.item .step{grid-column:1/-1;justify-content:flex-end}.pip{width:22px;height:22px}}
+@media (prefers-reduced-motion:reduce){*{transition:none!important;scroll-behavior:auto!important}}
+
+
+#f-print-view{display:none}
+#f-print-view.on{display:block;position:fixed;inset:0;z-index:99999;background:#fff;color:#111;overflow:auto;font:14px/1.5 system-ui,Segoe UI,Arial,sans-serif}
+.p-bar{position:sticky;top:0;display:flex;gap:10px;align-items:center;flex-wrap:wrap;padding:10px 16px;background:#eef2f7;border-bottom:1px solid #cbd5e1}
+.p-bar span{font-size:.85rem;color:#334155}
+.p-doc{max-width:860px;margin:0 auto;padding:18px 24px 40px;-webkit-print-color-adjust:exact;print-color-adjust:exact}
+.p-head{display:flex;justify-content:space-between;align-items:center;gap:16px;background:#14213d;color:#fff;border-radius:10px;padding:16px 20px;border-bottom:4px solid #0b6e6e}
+.p-head small{font-size:.68rem;letter-spacing:.14em;color:#4fd1c5}.p-head h1{margin:2px 0;font-size:1.55rem;color:#fff;letter-spacing:.01em}.p-who{margin:0;color:#dbe4f3}
+.p-arq{display:flex;align-items:center;gap:10px;text-align:left;border:1px solid #4fd1c5;border-radius:8px;padding:8px 12px;max-width:260px}
+.p-arq svg{width:34px;height:34px;stroke:#4fd1c5;fill:none;stroke-width:1.7;flex:none}.p-arq small{display:block;color:#4fd1c5}.p-arq b{display:block;color:#fff}.p-arq span{font-size:.78rem;color:#c3cde0}
+.p-prog{margin:12px 0 4px;font-size:.8rem;color:#475569}
+.p-bar2{height:7px;background:#e2e8f0;border-radius:4px;overflow:hidden;margin:4px 0}.p-bar2 u{display:block;height:100%;background:#0b6e6e}
+.p-attrs{display:grid;grid-template-columns:repeat(3,1fr);gap:10px;margin:10px 0 6px}
+.p-attr{border:1px solid #cbd5e1;border-top:3px solid #0b6e6e;border-radius:8px;padding:9px 11px;background:#f8fafc}.p-attr.ok{border-top-color:#18794e;background:#eefaf3}
+.p-attr small{display:block;font-size:.68rem;letter-spacing:.08em;text-transform:uppercase;color:#475569}.p-attr b{font-size:1.7rem;color:#14213d;line-height:1.1}.p-attr b i{font-size:.9rem;font-style:normal;color:#64748b;font-weight:500}.p-attr em{font-style:normal;font-size:.72rem;color:#64748b}
+.p-sec{margin-top:16px;break-inside:avoid-page}.p-doc h3{font-size:1rem;margin:0 0 8px;color:#14213d;border-bottom:2px solid #0b6e6e;padding-bottom:3px}
+.p-flag{font-size:.65rem;border:1px solid #b7791f;color:#b7791f;border-radius:10px;padding:1px 7px;margin-left:6px;vertical-align:middle}
+.p-card{display:flex;gap:12px;border:1px solid #cbd5e1;border-left:4px solid #b7791f;border-radius:8px;padding:8px 12px;margin:0 0 8px;break-inside:avoid;background:#fff}
+.p-card.t-prata{border-left-color:#94a3b8}.p-card.t-bronze{border-left-color:#b4793f}.p-card.t-ouro{border-left-color:#d4a017}
+.p-cost{flex:none;width:46px;text-align:center;background:#14213d;color:#fff;border-radius:6px;padding:4px 0;align-self:flex-start}.p-cost b{display:block;font-size:1.25rem;line-height:1.1}.p-cost small{font-size:.58rem;letter-spacing:.08em;color:#4fd1c5}
+.p-info h4{margin:0 0 3px;font-size:.92rem}.p-tier{font-size:.68rem;font-weight:500;color:#64748b;margin-left:4px}.p-info ul{margin:2px 0 0;padding-left:1.1em;font-size:.84rem}
+.p-mut{color:#64748b;font-weight:400}.p-ver{margin:6px 0}.p-ver ul{margin:2px 0 4px;padding-left:1.2em;font-size:.82rem}
+.p-cod{margin-top:22px;font:8.5px/1.3 monospace;word-break:break-all;color:#64748b}.p-foot{font-size:.72rem;color:#94a3b8;margin:4px 0 0}
+@media print{
+  body.imprimindo>*:not(#f-print-view){display:none!important}
+  #f-print-view.on{position:static;overflow:visible}
+  .p-bar{display:none}.p-doc{max-width:none;padding:0}
+}
+.od{margin-top:12px;font-size:.9rem}.od summary{cursor:pointer;color:var(--accent)}.od ol{margin:8px 0;padding-left:1.3em}.od code{background:var(--accent-soft);padding:1px 6px;border-radius:4px;word-break:break-all}
+.sheet-head .obj{grid-column:1/-1}
+.sheet-head textarea{background:#0f1830;color:#f4f6fb;border:1px solid #3c4a6b;border-radius:8px;min-height:84px;font:400 .95rem/1.5 var(--body);text-transform:none;letter-spacing:0;padding:10px 12px;resize:vertical}
+.sheet-head textarea:focus-visible{outline-color:#7be0d6}
+.diario{margin:16px 0}
+.dia-lista{list-style:none;margin:10px 0;padding:0;display:grid;gap:8px}
+.dia-lista li{display:flex;gap:12px;align-items:flex-start;border:1px solid var(--line);border-left:4px solid var(--accent);border-radius:8px;padding:10px 12px;background:var(--surface)}
+.dia-data{flex:none;width:46px;text-align:center;background:var(--ink);color:#fff;border-radius:6px;padding:4px 0}
+.dia-data b{display:block;font:700 1.15rem/1.1 var(--display)}.dia-data small{font:600 .6rem/1 var(--display);letter-spacing:.1em;text-transform:uppercase;color:#7be0d6}
+.dia-lista p{flex:1;margin:2px 0 0;white-space:pre-wrap;overflow-wrap:anywhere}
+.btn.mini{padding:2px 8px;font-size:.75rem;flex:none}
+.diario .novo{display:grid;gap:6px;margin-top:12px}
+.diario .novo label{font:600 .75rem/1.2 var(--display);letter-spacing:.08em;text-transform:uppercase;color:var(--muted)}
+.diario .novo label small{text-transform:none;letter-spacing:0;font:400 .78rem/1.2 var(--body)}
+.diario .novo textarea{width:100%;min-height:84px;font:400 .95rem/1.5 var(--body);resize:vertical}
+.diario .novo-acoes{display:flex;justify-content:flex-end}
+.datafield input{font:inherit}
+.hist{margin-top:18px}.hist .reg{margin:0 0 6px;font-size:.95rem}
+.hist .alt,.hist .ver ul,.vers .ver ul{margin:4px 0 8px;padding-left:1.2em;font-size:.9rem}
+.hist .vers,.vers{margin-top:8px;font-size:.9rem}.vers summary{cursor:pointer;color:var(--accent,#0f766e)}
+.vers .ver{margin:8px 0 0}.dt{font-size:.78rem;color:var(--muted);font-weight:400}
+.conf{margin-top:12px;padding:12px 14px;border:1px solid var(--line,#cbd5e1);border-radius:8px}.conf p{margin:0 0 8px}
+
+.kr3{padding:24px;border-top:1px solid var(--line)}
+.kr3 .items{display:grid;grid-template-columns:repeat(auto-fit,minmax(320px,1fr))}
+.kr3 .hint strong{font-weight:700}
+.kr.opt{border-style:dashed}
+.pill{display:inline-block;font:700 .75rem/1 var(--display);letter-spacing:.06em;text-transform:uppercase;padding:5px 9px;border-radius:999px;border:1px solid currentColor;white-space:nowrap}
+.pill.ok{color:var(--good)} .pill.low{color:var(--warn)} .pill.bad{color:var(--bad)}
+.stats{display:grid;gap:12px;grid-template-columns:repeat(auto-fit,minmax(150px,1fr));margin-top:24px}
+.stat{background:var(--surface);border:1px solid var(--line);border-radius:10px;padding:14px 16px}
+.stat b{display:block;font:800 1.8rem/1 var(--display);font-variant-numeric:tabular-nums}
+.stat span{font-size:.85rem;color:var(--muted)}
+.empty{color:var(--muted);padding:20px 14px}
+code{font-family:ui-monospace,Consolas,monospace;font-size:.9em}
+#entrada{min-height:180px;margin-top:0}
+
+/* ===== Identidade visual da ficha ===== */
+:root{--ouro:#b7791f;--prata:#64748b;--bronze:#a8552b}
+@media (prefers-color-scheme:dark){:root:not([data-theme="light"]){--ouro:#f2c261;--prata:#a3b1c6;--bronze:#e08a5b}}
+:root[data-theme="dark"]{--ouro:#f2c261;--prata:#a3b1c6;--bronze:#e08a5b}
+.sheet{position:relative}
+.corner{position:absolute;width:18px;height:18px;border:3px solid var(--gold);pointer-events:none;z-index:2}
+.corner.tl{top:8px;left:8px;border-right:0;border-bottom:0;border-top-left-radius:4px}
+.corner.tr{top:8px;right:8px;border-left:0;border-bottom:0;border-top-right-radius:4px}
+.corner.bl{bottom:8px;left:8px;border-right:0;border-top:0;border-bottom-left-radius:4px}
+.corner.br{bottom:8px;right:8px;border-left:0;border-top:0;border-bottom-right-radius:4px}
+.sheet-head{background-image:linear-gradient(rgba(255,255,255,.05) 1px,transparent 1px),linear-gradient(90deg,rgba(255,255,255,.05) 1px,transparent 1px);background-size:22px 22px;padding-top:26px}
+.sheet-head .kick{grid-column:1/-1;font:600 .7rem/1 var(--display);letter-spacing:.2em;text-transform:uppercase;color:#aab4cc}
+.sheet-head h3{margin-top:-6px;text-transform:none}
+.ic{display:inline-block;width:1.1em;height:1.1em;flex:none}
+.topo{display:grid;gap:16px;padding:22px 24px 0;grid-template-columns:1fr}
+@media (min-width:760px){.topo{grid-template-columns:1fr 1fr;align-items:center}}
+.arq{display:flex;gap:14px;align-items:center}
+.arq .ic{width:46px;height:46px;padding:10px;border-radius:12px;background:var(--accent-soft);color:var(--accent)}
+.arq small{display:block;font:600 .65rem/1 var(--display);letter-spacing:.14em;text-transform:uppercase;color:var(--muted);margin-bottom:4px}
+.arq b{display:block;font:800 1.2rem/1.1 var(--display)}
+.arq span{font-size:.85rem;color:var(--muted)}
+.prog .row{display:flex;justify-content:space-between;font:700 .8rem var(--display);letter-spacing:.06em;text-transform:uppercase;margin-bottom:6px}
+.bar{height:10px;border-radius:999px;background:var(--line);overflow:hidden}
+.bar i{display:block;height:100%;background:linear-gradient(90deg,var(--accent),var(--gold));border-radius:999px;transition:width .3s}
+.attrs{display:grid;gap:12px;padding:20px 24px 24px;grid-template-columns:repeat(auto-fit,minmax(210px,1fr))}
+.attr{border:1px solid var(--line);border-radius:12px;padding:14px 16px;background:var(--surface);min-width:0}
+.attr-top{display:flex;align-items:center;gap:8px;font:700 .72rem var(--display);letter-spacing:.1em;text-transform:uppercase;color:var(--muted)}
+.attr-top .ic{width:20px;height:20px;color:var(--accent)}
+.attr-num{display:flex;align-items:baseline;gap:6px;margin:6px 0 8px}
+.attr-num b{font:800 2.7rem/1 var(--display);font-variant-numeric:tabular-nums}
+.attr-num span{font:600 1rem var(--display);color:var(--muted)}
+.attr-sub{font-size:.8rem;color:var(--muted);margin-top:8px}
+.attr.ok{border-color:var(--good)}
+.attr.ok .bar i{background:var(--good)}
+.attr.ok .attr-num b{color:var(--good)}
+.selo{margin-left:auto;font:700 .62rem/1 var(--display);letter-spacing:.08em;color:var(--good);border:1px solid var(--good);border-radius:999px;padding:4px 8px}
+.selo.pop{animation:pop .5s ease-out}
+@keyframes pop{0%{transform:scale(.6);opacity:0}60%{transform:scale(1.15);opacity:1}100%{transform:scale(1);opacity:1}}
+.cols{border-top:1px solid var(--line)}
+.col-head h3 .ic{width:20px;height:20px;vertical-align:-3px;margin-right:8px;color:var(--accent)}
+.tier-ouro{--tc:var(--ouro)}
+.tier-prata{--tc:var(--prata)}
+.tier-bronze{--tc:var(--bronze)}
+.item{border-left:5px solid var(--tc,var(--line))}
+.item.picked{border-color:var(--accent);border-left-color:var(--tc)}
+.cost{color:var(--tc);background:color-mix(in srgb,var(--tc) 13%,var(--surface))}
+.cost b{font:800 1.3rem/1 var(--display)}
+.item .info{min-width:0}
+.item h4 .tier{font:700 .58rem/1 var(--display);letter-spacing:.1em;text-transform:uppercase;color:var(--tc);border:1px solid var(--tc);border-radius:4px;padding:2px 5px;margin-left:6px;vertical-align:middle;white-space:nowrap}
+.slots{display:flex;gap:5px;align-items:center;margin-top:8px}
+.slot{width:16px;height:16px;border-radius:4px;border:2px dashed var(--line);transition:background .15s}
+.slot.on{border:2px solid var(--tc);background:var(--tc)}
+.slots em{font:600 .75rem var(--display);font-style:normal;color:var(--muted);margin-left:4px}
+h4.reg{margin:0 0 14px;font:700 .8rem var(--display);letter-spacing:.14em;text-transform:uppercase;color:var(--accent)}
+@media (prefers-reduced-motion:reduce){.selo.pop{animation:none}}
+
+.fab{position:fixed;right:0;top:50%;transform:translateY(-50%);z-index:900;display:flex;align-items:center;gap:0;max-width:52px;overflow:hidden;white-space:nowrap;
+  background:var(--accent);color:var(--accent-ink);border:2px solid var(--accent);border-right:0;border-radius:14px 0 0 14px;padding:12px 14px;cursor:pointer;
+  font:700 .95rem var(--display);letter-spacing:.04em;text-decoration:none;box-shadow:-4px 4px 18px rgba(0,0,0,.28);transition:max-width .25s ease,gap .25s ease}
+.fab .ic{width:22px;height:22px;flex:none}
+.fab span{opacity:0;transition:opacity .2s ease .05s}
+.fab:hover,.fab:focus-visible{max-width:260px;gap:10px;outline:none}
+.fab:hover span,.fab:focus-visible span{opacity:1}
+.fab:focus-visible{box-shadow:0 0 0 3px var(--gold),-4px 4px 18px rgba(0,0,0,.28)}
+@media (hover:none){.fab{max-width:260px;gap:10px;padding:12px 12px}.fab span{opacity:1}}
+@media (prefers-reduced-motion:reduce){.fab,.fab span{transition:none}}
+.fmodal{position:fixed;inset:0;z-index:1000;background:rgba(6,10,20,.66);display:flex;align-items:stretch;justify-content:center;padding:max(10px,2vh) 10px}
+.fmodal[hidden]{display:none}
+.fmodal-box{display:flex;flex-direction:column;width:min(1100px,100%);background:var(--bg);border:1px solid var(--line);border-radius:14px;overflow:hidden;box-shadow:0 20px 60px rgba(0,0,0,.45)}
+.fmodal-bar{display:flex;align-items:center;justify-content:space-between;gap:12px;padding:10px 16px;background:var(--ink);color:#f4f6fb;flex:none}
+.fmodal-bar b{font:700 1rem var(--display);letter-spacing:.06em;text-transform:uppercase}
+.fmodal-body{overflow:auto;padding:16px;flex:1}
+.abrir-ficha{margin:8px 0 0}
+a.btn{display:inline-block;font:700 .95rem var(--display);letter-spacing:.04em;padding:11px 20px;border-radius:8px;border:2px solid var(--accent);background:var(--accent);color:var(--accent-ink);text-decoration:none}
+a.btn:hover{filter:brightness(1.08)}a.btn:focus-visible{outline:3px solid var(--gold);outline-offset:2px}
+
+</style>
+</head>
+<body>
+
+<header class="top">
+  <div class="wrap">
+    <span class="tag">SDA · Delivery · Uso do líder</span>
+    <h1>Painel do Líder Técnico</h1>
+    <p>O Playbook em resumo, as suas metas e a calibragem dos pontos. A sua ficha, as fichas do time e o consolidado ficam na Mesa da campanha.</p>
+    <nav class="jump" aria-label="Seções">
+      <a href="#playbook">Playbook</a>
+      <a href="#metas">Suas metas</a>
+      <a href="#conduzir">Conduzir os OKRs</a>
+      <a href="#pontos">Calibragem de pontos</a>
+      <a href="campanha/">Mesa da campanha</a>
+    </nav>
+  </div>
+</header>
+
+<main class="wrap">
+
+<section id="playbook">
+  <span class="tag">Parte 1</span>
+  <h2>O Playbook em resumo</h2>
+  <p class="lead">Guia da Diretoria de Operações/Delivery para liderar pessoas, entregar valor ao cliente e gerir a operação. O Gerente de Serviços é a sua referência para orientação e decisões de sua alçada.</p>
+  <div class="grid">
+    <article class="card">
+      <div class="cap">Capítulo 1</div>
+      <h3>O papel do Líder Técnico</h3>
+      <ul>
+        <li>Nova identidade: o valor passa a aparecer na confiança e na autonomia da equipe.</li>
+        <li>Estrutura: dois Gerentes de Serviços sob o Diretor de Operações. Cada um tem um Coordenador de Operações e vários Líderes Técnicos.</li>
+        <li>Líderes respondem ao Gerente de Serviços. O Coordenador facilita, sem subordinação.</li>
+        <li>Comitê de Líderes mensal, de preferência presencial em São Paulo, com indicadores, trocas e direcionamentos.</li>
+      </ul>
+    </article>
+    <article class="card">
+      <div class="cap">Capítulo 2</div>
+      <h3>Cliente e qualidade das entregas</h3>
+      <ul>
+        <li>Relacionamento próximo, inclusive em crises, com o Gerente de Serviços informado desde o início.</li>
+        <li>Status report na cadência acordada, mínimo de uma reunião por mês, com desvios, planos de ação, responsáveis e prazos.</li>
+        <li>Conhecer os planos futuros do cliente e levar oportunidades ao Gerente de Serviços.</li>
+        <li>Documentar e divulgar ao menos 2 entregas relevantes por ano.</li>
+        <li>NPS por contrato, com plano de ação quando abaixo de 83,33. Pedir feedback do cliente sobre cada profissional e registrar no Diário.</li>
+      </ul>
+    </article>
+    <article class="card">
+      <div class="cap">Capítulo 3</div>
+      <h3>Liderança de equipe e cultura</h3>
+      <ul>
+        <li>Construir identidade de equipe e manter o pertencimento à SDA e ao Grupo Stefanini.</li>
+        <li>Tech Talks com pauta, cadência, apresentadores variados e registro.</li>
+        <li>Trocas entre times, sem rivalidade nem retenção de informação.</li>
+        <li>Engajar a equipe em All Hands, pesquisas de clima e Ciclo de Performance.</li>
+        <li>eNPS da equipe ≥ 60, com plano de correção quando abaixo.</li>
+      </ul>
+    </article>
+    <article class="card you">
+      <div class="cap">Capítulo 4 · base dos OKRs</div>
+      <h3>Abordagem tecnológica</h3>
+      <ul>
+        <li>O líder é o primeiro a obter certificações e badges aderentes à estratégia, e prepara o caminho para o time.</li>
+        <li>Aproximar a equipe dos parceiros de tecnologia e participar de comunidades (ex.: DAMA Brasil).</li>
+        <li>Desenvolver metodologias e aceleradores que virem padrão corporativo, como no caso da Brahma, para reduzir a dependência de poucas pessoas.</li>
+        <li>Sustentar a capacidade de entrega, quantitativa e qualitativa (matriz de competências).</li>
+      </ul>
+    </article>
+    <article class="card you">
+      <div class="cap">Capítulos 5 a 9</div>
+      <h3>Jornada do colaborador</h3>
+      <ul>
+        <li><strong>Recrutamento:</strong> detalhar o perfil da vaga, estimular indicações, entrevistar com método, acompanhar o cliente e o onboarding.</li>
+        <li><strong>Mentoria:</strong> OKRs, acompanhamento mensal, feedback com método, formação de sucessores.</li>
+        <li><strong>Gestão laboral:</strong> ponto e banco de horas, 7pace, férias e Diário do Colaborador.</li>
+        <li><strong>Movimentação:</strong> reconhecimento financeiro, troca entre líderes, remanejamento.</li>
+        <li><strong>Fim de ciclo:</strong> desligamentos e continuidade da operação.</li>
+      </ul>
+    </article>
+    <article class="card">
+      <div class="cap">Capítulos 10 a 12</div>
+      <h3>Resultados, vendas e exemplo</h3>
+      <ul>
+        <li>Taxa de alocação ≥ 90% e margem bruta ≥ 50%, acompanhadas com o Gerente de Serviços.</li>
+        <li>Apoio eventual a Comercial e Pré-vendas, como força-tarefa acionada sempre pelo Gerente de Serviços.</li>
+        <li>Liderar pelo exemplo: o que você cobra do time, pratique de forma visível.</li>
+      </ul>
+    </article>
+  </div>
+</section>
+
+<section id="metas">
+  <span class="tag">Parte 2</span>
+  <h2>As metas do líder</h2>
+  <p class="lead">Indicadores do Apêndice B, apresentados no Comitê de Líderes. Os critérios de apuração estão nos quadros 5W2H de cada seção.</p>
+  <div class="tablewrap">
+    <table>
+      <thead><tr><th>Indicador</th><th>Meta</th><th>Seção</th></tr></thead>
+      <tbody>
+        <tr><td>Status report</td><td>Cadência acordada com o cliente; sem acordo, ao menos 1 reunião por mês</td><td class="num">2.3</td></tr>
+        <tr><td>Documentação de entregas relevantes</td><td>Ao menos 2 entregas documentadas e divulgadas por ano</td><td class="num">2.5.1</td></tr>
+        <tr><td>NPS do cliente (atuação técnica)</td><td>≥ 83,33 em cada contrato</td><td class="num">2.7</td></tr>
+        <tr><td>eNPS da equipe</td><td>≥ 60 ao longo do ano</td><td class="num">3.6</td></tr>
+        <tr><td>Perfis mapeados pela equipe</td><td>Ao menos 10 novos perfis por mês</td><td class="num">5.2</td></tr>
+        <tr><td>Cumprimento de OKRs do time</td><td>≥ 70% em cada trimestre</td><td class="num">6.3</td></tr>
+        <tr><td>Reuniões de feedback</td><td>Ao menos 3 por liderado por ano, incluindo 1 no Ciclo de Performance</td><td class="num">6.5.3</td></tr>
+        <tr><td>Validação de ponto no prazo</td><td>100% dentro do prazo da SDA</td><td class="num">7.1</td></tr>
+        <tr><td>Saldo de banco de horas</td><td>Entre −10 h e +10 h por pessoa</td><td class="num">7.1</td></tr>
+        <tr><td>Apontamento de horas no prazo (7pace)</td><td>100% até o primeiro dia útil do mês seguinte</td><td class="num">7.2.1</td></tr>
+        <tr><td>Planejamento de férias</td><td>Ao menos 80% usufruindo em até 6 meses após o período aquisitivo</td><td class="num">7.3.2</td></tr>
+        <tr><td>Taxa de alocação (horas)</td><td>≥ 90%</td><td class="num">10</td></tr>
+        <tr><td>Margem bruta</td><td>≥ 50%</td><td class="num">10</td></tr>
+      </tbody>
+    </table>
+  </div>
+</section>
+
+<section id="conduzir">
+  <span class="tag">Parte 3</span>
+  <h2>Como conduzir os OKRs de desenvolvimento</h2>
+  <div class="read">
+    <ul>
+      <li><strong>Construção (início do ano).</strong> Alinhe ao Plano Tático da Diretoria de Operações, divulgado no início do ano fiscal. Combine com cada pessoa temas, quantidade, prazos, evidências e apoio necessário.</li>
+      <li><strong>Frentes.</strong> KR1 Autocapacitação, KR2 Disseminação, KR3 Entregas em cliente. A KR3 precisa servir a uma necessidade real e pode alimentar a KR2 e a documentação de entregas relevantes.</li>
+      <li><strong>Medição.</strong> Todo KR vale por um número ou por sim ou não, com o critério de conclusão definido de início.</li>
+      <li><strong>Acompanhamento mensal (obrigatório).</strong> Confira evidências, impedimentos e próximos passos. Registre no Diário do Colaborador a data, o KR e as evidências, diferenciando avanço parcial, conclusão e atraso.</li>
+      <li><strong>Meta do time.</strong> Cumprir ao menos 70% dos OKRs previstos em cada trimestre. Conte uma unidade por OKR previsto no trimestre. Sem unidades previstas, não apure percentual. Defina no planejamento anual quais OKRs vencem em cada trimestre.</li>
+      <li><strong>Revisão.</strong> Alinhe mudanças com o Gerente de Serviços e com a pessoa, registrando justificativa, data, compromisso anterior e novo critério. Nunca altere meta retroativamente para ocultar não cumprimento.</li>
+      <li><strong>Abaixo do esperado.</strong> Registre o esperado, o observado e os impedimentos. Combine apoio, ações e prazos de recuperação.</li>
+    </ul>
+    <div class="callout"><strong>Dica de uso da ficha.</strong> Peça que cada pessoa indique, na conversa mensal, em qual trimestre cada item vence. A ficha não pede isso, para não complicar o preenchimento.</div>
+  </div>
+</section>
+
+<section id="pontos">
+  <span class="tag">Parte 4</span>
+  <h2>Calibragem de pontos</h2>
+  <p class="lead">O sistema de pontos é uma proposta nossa, não vem do Playbook. Cada total fecha a conta com itens de 1 ponto, então qualquer total é alcançável.</p>
+  <div class="tablewrap">
+    <table>
+      <caption><strong>KR1 Autocapacitação</strong> · total de 10 pontos para o time e 8 para o líder · referência: 1 ponto ≈ 20 h de dedicação</caption>
+      <thead><tr><th>Item</th><th>Pontos</th><th>Limite por pessoa</th><th>Critério</th></tr></thead>
+      <tbody>
+        <tr><td>Certificação de alto nível</td><td class="num">4</td><td class="num">2</td><td>Prova de nível profissional ou expert, na faixa de US$ 200 ou mais, com preparo longo</td></tr>
+        <tr><td>Certificação de fornecedor estratégico</td><td class="num">2</td><td class="num">4</td><td>Fornecedor que a SDA considera estratégico, em nível de entrada ou intermediário</td></tr>
+        <tr><td>Certificação estratégica para a área</td><td class="num">1</td><td class="num">4</td><td>Importante para o futuro da área (por exemplo, IA), mesmo sem ser de um fornecedor estratégico</td></tr>
+        <tr><td>Trilha ou badge com comprovante</td><td class="num">1</td><td class="num">4</td><td>Carga horária concluída, com evidência</td></tr>
+        <tr><td>Laboratório com resultado demonstrável</td><td class="num">1</td><td class="num">3</td><td>Critério de validação definido antes de começar</td></tr>
+        <tr><td>Artefato de software documentado</td><td class="num">3</td><td class="num">1</td><td>Acelerador reutilizável, com documentação, orientação de uso e validação</td></tr>
+      </tbody>
+    </table>
+  </div>
+  <div class="tablewrap">
+    <table>
+      <caption><strong>KR2 Disseminação</strong> · total de 8 pontos para o time e 6 para o líder · referência: 1 ponto ≈ 6 h de preparo</caption>
+      <thead><tr><th>Item</th><th>Pontos</th><th>Limite por pessoa</th><th>Critério</th></tr></thead>
+      <tbody>
+        <tr><td>Apresentação elaborada</td><td class="num">3</td><td class="num">2</td><td>Tech Talk, Templo Jedi, Academia Jedi ou palestra, com material preparado e espaço para perguntas</td></tr>
+        <tr><td>Vídeo com apoio do Marketing</td><td class="num">2</td><td class="num">2</td><td>Roteiro, gravação e publicação em parceria com o Marketing</td></tr>
+        <tr><td>Palavra do Especialista</td><td class="num">2</td><td class="num">3</td><td>Artigo publicado na SDA News</td></tr>
+        <tr><td>Wiki ou material de treinamento</td><td class="num">1</td><td class="num">4</td><td>Conteúdo reutilizável publicado no repositório da equipe</td></tr>
+      </tbody>
+    </table>
+  </div>
+  <div class="tablewrap">
+    <table>
+      <caption><strong>KR3 Entregas em cliente</strong> · líder: obrigatória, mínimo de 3 pontos, sem abono · time: opcional, cada entrega gera créditos que abatem pontos da KR1 ou da KR2</caption>
+      <thead><tr><th>Item</th><th>Créditos ou pontos</th><th>Limite por pessoa</th><th>Critério</th></tr></thead>
+      <tbody>
+        <tr><td>Entrega em cliente de alto impacto</td><td class="num">3</td><td class="num">1</td><td>Resultado mensurável e evidência validada, com impacto relevante na operação do cliente</td></tr>
+        <tr><td>Entrega em cliente com resultado mensurável</td><td class="num">2</td><td class="num">2</td><td>Resultado demonstrável, com evidência de conclusão combinada com o líder</td></tr>
+      </tbody>
+    </table>
+  </div>
+  <div class="read" style="margin-top:24px">
+    <h3>A lógica</h3>
+    <p>Cada valor combina esforço em horas, custo e aderência à estratégia. Nas certificações, o fornecedor estratégico pesa mais que o tema isolado, porque reforça a parceria da SDA. No KR2, falar ao vivo exige mais preparo e exposição que escrever, e escrever para um canal oficial exige mais que organizar material de consulta.</p>
+    <h3>Como a KR3 funciona</h3>
+    <p><strong>Para o time.</strong> Os totais são 10 pontos na KR1 e 8 na KR2. A KR3 (seção 6.2.3 do Playbook) é opcional. Cada entrega gera créditos, e a pessoa marca se ela abate a KR1 ou a KR2. Cada crédito reduz em 1 ponto o que ela precisa gastar naquela frente. O abono máximo é de 5 créditos na KR1 e de 4 na KR2, para que nenhuma frente fique abaixo da metade.</p>
+    <p><strong>Para o líder.</strong> Os totais são 8 pontos na KR1 e 6 na KR2, como na proposta original. A KR3 é obrigatória, vale no mínimo 3 pontos (uma entrega de alto impacto, ou duas entregas com resultado mensurável) e não substitui pontos da KR1 nem da KR2.</p>
+    <p>Quem escolhe a KR3 precisa preencher todos os campos, e a ficha só gera PDF assim.</p>
+    <p>As horas de referência (20 h e 6 h por ponto), os totais e os créditos são estimativas. Se você mudar um valor, as duas páginas precisam ser republicadas e as fichas já preenchidas devem ser refeitas.</p>
+  </div>
+</section>
+
+<section id="minha-ficha">
+  <span class="tag">Parte 5</span>
+  <h2>Sua ficha de líder</h2>
+  <p class="lead">A sua ficha, as fichas do time e o consolidado ficam na Mesa da campanha. Lá você preenche a sua ficha (8 pontos na KR1, 6 na KR2 e KR3 obrigatória, com no mínimo 3 pontos), importa os backups do time, escreve anotações só suas, exporta o CSV e faz o backup de tudo. Para não existir mais de uma ficha sua, ela não é feita neste painel.</p>
+  <p class="abrir-ficha"><a class="btn" href="campanha/">Ir para a Mesa da campanha</a></p>
+</section>
+
+</main>
+
+<footer>
+  <div class="wrap">Fonte: Playbook de Liderança Técnica SDA, versão 1. Este painel não envia dados a ninguém: o que você cola é processado no seu navegador e guardado só nele.</div>
+</footer>
+
+<a class="fab" href="campanha/" aria-label="Ir para a Mesa da campanha"><svg class="ic" viewBox="0 0 24 24" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="9"/><circle cx="12" cy="12" r="5"/><circle cx="12" cy="12" r="1"/></svg><span>Mesa da campanha</span></a>
+<script>
+/* painel sem script: tudo o que muda de estado fica na Mesa da campanha */
+</script>
+</body>
+</html>

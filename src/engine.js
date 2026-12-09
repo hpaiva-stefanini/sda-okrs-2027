@@ -62,6 +62,8 @@ const hoje = () => { const d=new Date(); return d.getFullYear()+'-'+pad2(d.getMo
 const hoje27 = () => '2027-'+hoje().slice(5);
 const em2027 = d => (/^\d{4}-\d{2}-\d{2}$/.test(d||'') ? '2027-'+d.slice(5) : hoje27());
 const agoraISO = () => { const d=new Date(); return hoje()+'T'+pad2(d.getHours())+':'+pad2(d.getMinutes()); };
+/* carimbo para nomes de arquivo: 2026-12-09_14-30 (sem dois-pontos, que o Windows não aceita) */
+const carimbo = () => agoraISO().replace('T','_').replace(':','-');
 const fmtD = iso => iso ? iso.slice(8,10)+'/'+iso.slice(5,7) : '';
 const fmtT = iso => iso ? iso.slice(8,10)+'/'+iso.slice(5,7)+'/'+iso.slice(0,4)+' '+iso.slice(11,16) : '';
 /* Quando a unidade foi registrada e, se for outro dia, quando foi alterada */
@@ -409,7 +411,7 @@ const codificar = obj => 'OKR27:'+btoa(unescape(encodeURIComponent(JSON.stringif
 function codigo(comHist,histPar){ return codificar(objFicha(comHist,histPar)); }
 function nomeBackup(){
   const slug=(estado.nome||'').trim().normalize('NFD').replace(/[̀-ͯ]/g,'').replace(/[^A-Za-z0-9]+/g,'-').replace(/^-|-$/g,'')||'SemNome';
-  return 'Backup-OKR-2027-'+(CFG.lider?'Lider-':'')+slug+'.json';
+  return 'Backup-OKR-2027-'+(CFG.lider?'Lider-':'')+slug+'-'+carimbo()+'.json';
 }
 function baixarArquivo(nome,texto){
   const blob=new Blob([texto],{type:'application/json'});
@@ -583,10 +585,10 @@ function iniciarFicha(opts){
   $('f-backup').addEventListener('click',()=>{
     if(!(estado.nome||'').trim()){ msg.textContent='Escreva o seu nome para nomear o backup.'; nome.focus(); return; }
     try{
-      const hp=histPrevisto(), nova=hp.length>estado.hist.length;
-      baixarArquivo(nomeBackup(), JSON.stringify({formato:'okr27-backup',v:1,criadoEm:agoraISO(),ficha:objFicha(true,hp)},null,1));
+      const hp=histPrevisto(), nova=hp.length>estado.hist.length, nomeArq=nomeBackup();
+      baixarArquivo(nomeArq, JSON.stringify({formato:'okr27-backup',v:1,criadoEm:agoraISO(),ficha:objFicha(true,hp)},null,1));
       registrarVersao(hp);
-      msg.textContent='Backup baixado: '+nomeBackup()+(nova?' (versão '+hp.length+' registrada)':'')+'.'+(CFG.lider?'':' Envie esse arquivo ao seu líder.')+avisos();
+      msg.textContent='Backup baixado: '+nomeArq+(nova?' (versão '+hp.length+' registrada)':'')+'.'+(CFG.lider?'':' Envie esse arquivo ao seu líder.')+avisos();
     }catch(e){ msg.textContent='Não foi possível gerar o backup. Use "Copiar resumo" como alternativa.'; }
   });
   $('f-imp').addEventListener('click',()=>$('f-arq').click());

@@ -177,7 +177,7 @@ function renderizar(){
 function exportar(k){
   const o = mesa.fichas[k];
   if(!o) return;
-  const nome = 'Backup-OKR-2027-'+(o.l?'Lider-':'')+slug(o.n)+'.json';
+  const nome = 'Backup-OKR-2027-'+(o.l?'Lider-':'')+slug(o.n)+'-'+carimbo()+'.json';
   baixarArquivo(nome, JSON.stringify({ formato:'okr27-backup', v:1, criadoEm:new Date().toISOString(), ficha:o }, null, 1));
   aviar('Ficha exportada como '+nome+'. O arquivo leva só a ficha: as suas anotações ficam fora. O liderado usa Importar backup na ficha dele.');
 }
@@ -230,7 +230,7 @@ $('imp-arq').addEventListener('change',async e=>{
 function lerFichaSalva(){ try{ const f=JSON.parse(localStorage.getItem(KEY_FICHA)||'null'); return (f&&f.qtd&&(String(f.nome||'').trim()||Object.keys(f.qtd).some(id=>f.qtd[id]>0)))?f:null; }catch(e){ return null; } }
 $('camp-bk').addEventListener('click',()=>{
   const pacote = { formato:'okr27-campanha', v:1, criadoEm:new Date().toISOString(), ficha:lerFichaSalva(), fichas:mesa.fichas, notas:mesa.notas, chg:mesa.chg };
-  baixarArquivo('Backup-Campanha-OKR-2027.json', JSON.stringify(pacote,null,1));
+  baixarArquivo('Backup-Campanha-OKR-2027-'+carimbo()+'.json', JSON.stringify(pacote,null,1));
   aviar('Backup da campanha salvo. Ele contém as suas anotações privadas: guarde só para você e não envie ao time.');
 });
 let pendente = null;

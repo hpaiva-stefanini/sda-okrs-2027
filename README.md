@@ -19,7 +19,7 @@ Cada item escolhido na ficha (cada unidade, como "Certificação 1") tem a sua l
 
 ## Como os dados funcionam
 - A ficha é salva automaticamente no navegador (localStorage). Trocar de navegador ou de computador não leva a ficha junto.
-- **Fazer backup** baixa um arquivo `.json` (ficha, datas e histórico). **Importar backup** restaura esse arquivo.
+- **Fazer backup** baixa um arquivo `.json` (ficha, datas e histórico) com nome, data e hora, por exemplo `Backup-OKR-2027-Ana-Souza-2027-03-10_14-30.json`, para cada backup ficar único. **Importar backup** restaura esse arquivo.
 - O líder importa os backups do time na Mesa da campanha, onde também está o consolidado.
 
 ## Mesa da campanha (só o líder)

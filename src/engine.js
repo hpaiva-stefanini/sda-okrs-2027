@@ -222,9 +222,9 @@ function blocoKrs(it,i){
     '<ol class="krl">'+ks.map((k,n)=>
       '<li class="kr-li'+(k.c?' feita':'')+'"><span class="kn">'+(n+1)+'</span>'+
       '<input type="text" class="krt" id="'+pre+k.i+'-t" maxlength="140" data-kru="'+it.id+'|'+i+'|'+k.i+'" data-krf="t" placeholder="'+esc(EX_KR[n]||'Descreva a etapa e a meta')+'" aria-label="KR '+(n+1)+' de '+esc(tituloUnidade(it,i))+'" value="'+esc(k.t||'')+'" autocomplete="off">'+
-      '<input type="date" class="krp" id="'+pre+k.i+'-p" min="2027-01-01" max="2027-12-31" data-kru="'+it.id+'|'+i+'|'+k.i+'" data-krf="p" aria-label="Prazo da KR '+(n+1)+'" value="'+esc(prazoKr(k.p))+'">'+
+      '<div class="kr-extra"><input type="date" class="krp" id="'+pre+k.i+'-p" min="2027-01-01" max="2027-12-31" data-kru="'+it.id+'|'+i+'|'+k.i+'" data-krf="p" aria-label="Prazo da KR '+(n+1)+'" value="'+esc(prazoKr(k.p))+'">'+
       '<label class="krc"><input type="checkbox" id="'+pre+k.i+'-c" data-kru="'+it.id+'|'+i+'|'+k.i+'" data-krf="c"'+(k.c?' checked':'')+'> Concluída</label>'+
-      '<button type="button" class="btn ghost mini" data-kra="del" data-kru="'+it.id+'|'+i+'|'+k.i+'" aria-label="Remover a KR '+(n+1)+'">Remover</button></li>').join('')+'</ol>'+
+      '<button type="button" class="btn ghost mini" data-kra="del" data-kru="'+it.id+'|'+i+'|'+k.i+'" aria-label="Remover a KR '+(n+1)+'">Remover</button></div></li>').join('')+'</ol>'+
     '<button type="button" class="btn ghost mini" data-kra="add" data-kru="'+it.id+'|'+i+'|"'+(ks.length>=MAX_KRS?' disabled':'')+'>+ Adicionar KR</button></div>';
 }
 function blocosUnidades(it){

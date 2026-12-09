@@ -177,12 +177,15 @@ footer{padding:48px 0 64px;color:var(--muted);font-size:.9rem}
 .krs-item .krprog{font:500 .72rem var(--body);letter-spacing:0;text-transform:none;color:var(--muted);margin-left:6px}
 .krhint{margin:0 0 8px;font-size:.8rem;color:var(--muted)}
 .krl{list-style:none;margin:0 0 8px;padding:0;display:grid;gap:8px}
-.kr-li{display:grid;grid-template-columns:26px minmax(160px,1fr) 150px auto auto;gap:8px;align-items:center}
+.kr-li{display:grid;grid-template-columns:26px minmax(0,1fr);gap:6px 8px;align-items:start}
 .kr-li .kn{display:inline-grid;place-items:center;width:24px;height:24px;border-radius:50%;background:var(--accent-soft);color:var(--accent);font:700 .75rem var(--display)}
 .kr-li input.krt,.kr-li input.krp{font-size:.9rem;padding:7px 10px;width:100%;min-width:0}
+.kr-li .kn{margin-top:4px}
+.kr-extra{grid-column:2;display:flex;flex-wrap:wrap;gap:8px 12px;align-items:center}
+.kr-extra .krp{width:auto;flex:0 1 170px}
+.kr-li .krc input{width:auto;margin:0}
 .kr-li .krc{display:flex;flex-direction:row;align-items:center;gap:5px;font-size:.8rem;color:var(--muted);white-space:nowrap}
 .kr-li.feita input.krt{text-decoration:line-through;opacity:.75}.kr-li.feita .kn{background:var(--good);color:#fff}
-@media (max-width:760px){.kr-li{grid-template-columns:26px 1fr}.kr-li .krp,.kr-li .krc,.kr-li button{grid-column:2}}
 .krres{margin:2px 0 4px;padding-left:1.2em;list-style:none;font-size:.88rem;color:var(--muted)}.krres li.feita{text-decoration:line-through;opacity:.8}
 .diario{margin:16px 0}
 .dia-lista{list-style:none;margin:10px 0;padding:0;display:grid;gap:8px}

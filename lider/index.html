@@ -172,6 +172,18 @@ footer{padding:48px 0 64px;color:var(--muted);font-size:.9rem}
 .sheet-head .obj{grid-column:1/-1}
 .sheet-head textarea{background:#0f1830;color:#f4f6fb;border:1px solid #3c4a6b;border-radius:8px;min-height:84px;font:400 .95rem/1.5 var(--body);text-transform:none;letter-spacing:0;padding:10px 12px;resize:vertical}
 .sheet-head textarea:focus-visible{outline-color:#7be0d6}
+.krs-item{margin-top:12px;padding:10px 12px;border:1px solid var(--line);border-radius:10px;background:var(--surface)}
+.krs-item h6{margin:0 0 6px;font:700 .75rem var(--display);letter-spacing:.08em;text-transform:uppercase;color:var(--ink)}
+.krs-item .krprog{font:500 .72rem var(--body);letter-spacing:0;text-transform:none;color:var(--muted);margin-left:6px}
+.krhint{margin:0 0 8px;font-size:.8rem;color:var(--muted)}
+.krl{list-style:none;margin:0 0 8px;padding:0;display:grid;gap:8px}
+.kr-li{display:grid;grid-template-columns:26px minmax(160px,1fr) 150px auto auto;gap:8px;align-items:center}
+.kr-li .kn{display:inline-grid;place-items:center;width:24px;height:24px;border-radius:50%;background:var(--accent-soft);color:var(--accent);font:700 .75rem var(--display)}
+.kr-li input.krt,.kr-li input.krp{font-size:.9rem;padding:7px 10px;width:100%;min-width:0}
+.kr-li .krc{display:flex;flex-direction:row;align-items:center;gap:5px;font-size:.8rem;color:var(--muted);white-space:nowrap}
+.kr-li.feita input.krt{text-decoration:line-through;opacity:.75}.kr-li.feita .kn{background:var(--good);color:#fff}
+@media (max-width:760px){.kr-li{grid-template-columns:26px 1fr}.kr-li .krp,.kr-li .krc,.kr-li button{grid-column:2}}
+.krres{margin:2px 0 4px;padding-left:1.2em;list-style:none;font-size:.88rem;color:var(--muted)}.krres li.feita{text-decoration:line-through;opacity:.8}
 .diario{margin:16px 0}
 .dia-lista{list-style:none;margin:10px 0;padding:0;display:grid;gap:8px}
 .dia-lista li{display:flex;gap:12px;align-items:flex-start;border:1px solid var(--line);border-left:4px solid var(--accent);border-radius:8px;padding:10px 12px;background:var(--surface)}

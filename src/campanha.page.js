@@ -55,8 +55,13 @@ function adicionar(o){
 /* ---------- cartões ---------- */
 function itensHtml(f){
   if(!f.itens.length) return '<p class="mut">Nenhum item escolhido.</p>';
-  return '<ul class="its">'+f.itens.map(i=>'<li><b>'+i.n+'× '+esc(i.nome)+'</b><ul>'+i.det.map((d,u)=>'<li>'+esc(i.un+(i.n>1?' '+(u+1):''))+': '+(d?esc(d):'<span class="warn">sem detalhes</span>')+(i.dt[u]?' <span class="dt">· '+esc(i.dt[u])+'</span>':'')+'</li>').join('')+'</ul></li>').join('')+'</ul>';
+  return '<ul class="its">'+f.itens.map(i=>'<li><b>'+i.n+'× '+esc(i.nome)+'</b><ul>'+i.det.map((d,u)=>'<li>'+esc(i.un+(i.n>1?' '+(u+1):''))+': '+(d?esc(d):'<span class="warn">sem detalhes</span>')+(i.dt[u]?' <span class="dt">· '+esc(i.dt[u])+'</span>':'')+krsHtml(i.krs[u])+'</li>').join('')+'</ul></li>').join('')+'</ul>';
 }
+function krsHtml(l){
+  if(!l||!l.length) return '<ul class="krres"><li><span class="warn">sem KRs cadastradas</span></li></ul>';
+  return '<ul class="krres">'+l.map(k=>'<li class="'+(k.c?'feita':'')+'">'+(k.c?'&#10003; ':'&#9675; ')+esc(k.t)+(k.p?' <span class="dt">· prazo '+esc(fmtD(k.p))+'</span>':'')+'</li>').join('')+'</ul>';
+}
+const krProg = f => f.krTot ? f.krOk+'/'+f.krTot+' KRs concluídas' : 'sem KRs cadastradas';
 function notasHtml(k){
   const ns = mesa.notas[k]||[];
   return '<section class="notas" aria-label="Anotações do mestre, só você vê">'+
@@ -87,7 +92,7 @@ function cartaoPj(o,k){
     '<div class="pj-corpo" id="pc-'+esc(k)+'">'+
     mud+
     (f.obj?'<div class="pj-obj"><h4 class="reg">Objetivo para 2027</h4><p>'+esc(f.obj)+'</p></div>':'')+
-    '<details class="vers"><summary>Itens escolhidos ('+f.itens.length+')</summary>'+itensHtml(f)+'</details>'+
+    '<details class="vers"><summary>Itens escolhidos ('+f.itens.length+') · '+krProg(f)+'</summary>'+itensHtml(f)+'</details>'+
     (f.diario.length?'<details class="vers"><summary>Diário do personagem ('+f.diario.length+')</summary><ul class="its">'+f.diario.slice().reverse().map(x=>'<li><b>'+esc(fmtD(x.d))+'</b> '+esc(x.t)+'</li>').join('')+'</ul></details>':'')+
     histCel(f)+
     notasHtml(k)+
@@ -117,15 +122,16 @@ function renderConsolidado(){
     '<div class="stat"><b>'+f0.filter(f=>f.completo).length+'</b><span>completas</span></div>'+
     '<div class="stat"><b>'+soma(i=>/^cert/.test(i.id))+'</b><span>certificações</span></div>'+
     '<div class="stat"><b>'+soma(i=>i.id==='apres')+'</b><span>apresentações elaboradas</span></div>'+
-    '<div class="stat"><b>'+soma(i=>/^ent/.test(i.id))+'</b><span>entregas da KR3</span></div></div>';
+    '<div class="stat"><b>'+soma(i=>/^ent/.test(i.id))+'</b><span>entregas da KR3</span></div>'+
+    '<div class="stat"><b>'+f0.reduce((t,f)=>t+f.krOk,0)+'/'+f0.reduce((t,f)=>t+f.krTot,0)+'</b><span>KRs dos itens concluídas</span></div></div>';
   h+='<div class="tablewrap"><table><caption><strong>Por pessoa</strong> · pontos gastos / pontos exigidos depois do abono da KR3</caption><thead><tr><th>Nome</th><th>Área</th><th>Perfil</th>'+
-    FRENTES.map(f=>'<th>'+esc(f.titulo.split(' ')[0])+'</th>').join('')+'<th>KR3</th><th>Situação</th><th>Atualizada em</th><th>Itens escolhidos</th></tr></thead><tbody>';
+    FRENTES.map(f=>'<th>'+esc(f.titulo.split(' ')[0])+'</th>').join('')+'<th>KR3</th><th>Situação</th><th>KRs</th><th>Atualizada em</th><th>Itens escolhidos</th></tr></thead><tbody>';
   f0.forEach(f=>{
     const sit=f.excede?'<span class="pill bad">Excede</span>':f.completo?'<span class="pill ok">Completa</span>':'<span class="pill low">Incompleta</span>';
-    const itens=f.itens.length?'<ul style="margin:0;padding-left:1.1em">'+f.itens.map(i=>'<li><strong>'+i.n+'× '+esc(i.nome)+'</strong><ul style="margin:2px 0 6px;padding-left:1.1em;color:var(--muted);font-size:.9rem">'+i.det.map((d,u)=>'<li>'+esc(i.un+(i.n>1?' '+(u+1):''))+': '+(d?esc(d):'<span style="color:var(--warn)">sem detalhes</span>')+(i.dt[u]?' <span class="dt">· '+esc(i.dt[u])+'</span>':'')+'</li>').join('')+'</ul></li>').join('')+'</ul>':'<span style="color:var(--muted)">nenhum</span>';
+    const itens=f.itens.length?'<ul style="margin:0;padding-left:1.1em">'+f.itens.map(i=>'<li><strong>'+i.n+'× '+esc(i.nome)+'</strong><ul style="margin:2px 0 6px;padding-left:1.1em;color:var(--muted);font-size:.9rem">'+i.det.map((d,u)=>'<li>'+esc(i.un+(i.n>1?' '+(u+1):''))+': '+(d?esc(d):'<span style="color:var(--warn)">sem detalhes</span>')+(i.dt[u]?' <span class="dt">· '+esc(i.dt[u])+'</span>':'')+krsHtml(i.krs[u])+'</li>').join('')+'</ul></li>').join('')+'</ul>':'<span style="color:var(--muted)">nenhum</span>';
     const kr3=f.lider?(f.kr3pts>=MIN_KR3_LIDER?f.kr3n+' · '+f.kr3pts+' pts':'<span style="color:var(--warn)">'+f.kr3pts+' pts (mínimo '+MIN_KR3_LIDER+')</span>'):(f.kr3n?f.kr3n+' · '+(f.cred.kr1+f.cred.kr2)+' créd.<br><span style="color:var(--muted);font-size:.85rem">KR1 '+f.cred.kr1+' · KR2 '+f.cred.kr2+'</span>':'<span style="color:var(--muted)">não escolheu</span>');
     h+='<tr><td>'+esc(f.nome)+'</td><td>'+esc(f.area||'-')+'</td><td>'+(f.lider?'Líder':'Time')+'</td>'+
-      FRENTES.map(fr=>'<td class="num">'+f.pts[fr.id]+'/'+f.req[fr.id]+'</td>').join('')+'<td>'+kr3+'</td><td>'+sit+'</td><td>'+(f.atualT?esc(fmtT(f.atualT)):f.atual?esc(fmtD(f.atual)):'<span style="color:var(--muted)">sem data</span>')+'</td><td>'+itens+'</td></tr>';
+      FRENTES.map(fr=>'<td class="num">'+f.pts[fr.id]+'/'+f.req[fr.id]+'</td>').join('')+'<td>'+kr3+'</td><td>'+sit+'</td><td>'+(f.krTot?f.krOk+'/'+f.krTot+(f.semKr?'<br><span class="warn">'+f.semKr+' item(ns) sem KR</span>':''):'<span class="warn">nenhuma</span>')+'</td><td>'+(f.atualT?esc(fmtT(f.atualT)):f.atual?esc(fmtD(f.atual)):'<span style="color:var(--muted)">sem data</span>')+'</td><td>'+itens+'</td></tr>';
   });
   h+='</tbody></table></div><div class="tablewrap"><table><caption><strong>Total por item</strong></caption><thead><tr><th>Item</th><th>Pessoas</th><th>Unidades</th></tr></thead><tbody>';
   TODOS.forEach(i=>{
@@ -138,11 +144,11 @@ function renderConsolidado(){
 const csvCel=v=>'"'+String(v).replace(/"/g,'""')+'"';
 $('csv').addEventListener('click',()=>{
   if(!consFichas.length) return;
-  const cab=['Nome','Área','Perfil',...FRENTES.flatMap(f=>[f.titulo.split(' ')[0]+' pontos',f.titulo.split(' ')[0]+' exigidos']),'KR3 (créditos ou pontos)','Situação',...TODOS.map(i=>i.nome),'Detalhes'];
+  const cab=['Nome','Área','Perfil',...FRENTES.flatMap(f=>[f.titulo.split(' ')[0]+' pontos',f.titulo.split(' ')[0]+' exigidos']),'KR3 (créditos ou pontos)','Situação','KRs concluídas','KRs cadastradas','Itens sem KR',...TODOS.map(i=>i.nome),'Detalhes'];
   const linhas=consFichas.map(f=>[
-    f.nome,f.area,f.lider?'Líder':'Time',...FRENTES.flatMap(fr=>[f.pts[fr.id],f.req[fr.id]]),(f.lider?f.kr3pts:f.cred.kr1+f.cred.kr2),situacao(f),
+    f.nome,f.area,f.lider?'Líder':'Time',...FRENTES.flatMap(fr=>[f.pts[fr.id],f.req[fr.id]]),(f.lider?f.kr3pts:f.cred.kr1+f.cred.kr2),situacao(f),f.krOk,f.krTot,f.semKr,
     ...TODOS.map(i=>{const x=f.itens.find(y=>y.id===i.id);return x?x.n:0;}),
-    f.itens.map(i=>i.nome+' - '+i.det.map((d,u)=>(i.n>1?(u+1)+') ':'')+(d||'sem detalhes')).join(' / ')).join(' | ')
+    f.itens.map(i=>i.nome+' - '+i.det.map((d,u)=>(i.n>1?(u+1)+') ':'')+(d||'sem detalhes')+' {KRs: '+((i.krs[u]||[]).map(krTxt).join('; ')||'nenhuma')+'}').join(' / ')).join(' | ')
   ]);
   const txt='﻿'+[cab,...linhas].map(l=>l.map(csvCel).join(';')).join('\r\n');
   const blob=new Blob([txt],{type:'text/csv;charset=utf-8'}); const a=document.createElement('a');

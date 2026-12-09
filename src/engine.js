@@ -74,6 +74,20 @@ const plural = (n,s,p) => n+' '+(n===1?s:p);
 function esc(s){return String(s).replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));}
 const itemDe = id => TODOS.find(i=>i.id===id);
 const frenteDe = id => FRENTES.find(f=>f.itens.some(i=>i.id===id));
+/* KRs do item: as etapas de cada unidade escolhida. Guardadas em det[id][i]._k = [{i:id, t:texto, p:prazo 2027, c:concluída}] */
+const MAX_KRS = 12;
+const novoIdKr = () => Math.random().toString(36).slice(2,8);
+const krVazia = () => ({i:novoIdKr(), t:'', p:'', c:0});
+const krsDe = (id,i) => { const u=(estado.det[id]||[])[i]; return (u&&Array.isArray(u._k))?u._k:[]; };
+const krsPreench = (id,i) => krsDe(id,i).filter(k=>String(k.t||'').trim());
+const krsEm = (st,id,i) => ((st.det&&st.det[id]&&st.det[id][i]&&st.det[id][i]._k)||[]).filter(k=>String(k.t||'').trim()).map(k=>({i:k.i,t:String(k.t).trim(),p:k.p||'',c:k.c?1:0}));
+const prazoKr = p => /^2027-\d\d-\d\d$/.test(p||'') ? p : '';
+function semKrs(lista){
+  let n=0;
+  (lista||TODOS).forEach(it=>{ for(let i=0;i<q(it.id);i++) if(!krsPreench(it.id,i).length) n++; });
+  return n;
+}
+const txtKr = k => (k.c?'[x] ':'[ ] ')+k.t+(k.p?' (prazo '+fmtD(k.p)+')':'');
 function salvar(){
   let ok=true;
   try{ localStorage.setItem(CFG.key, JSON.stringify(estado)); }catch(e){ ok=false; }
@@ -82,10 +96,10 @@ function salvar(){
 }
 
 /* Mantém uma entrada de detalhes por unidade escolhida; descarta as das unidades removidas */
-function garantirDatas(){ Object.keys(estado.det).forEach(id=>{ (estado.det[id]||[]).forEach(u=>{ if(!u) return; u._c=em2027(u._c); if(u._a) u._a=em2027(u._a); }); }); }
+function garantirDatas(){ Object.keys(estado.det).forEach(id=>{ (estado.det[id]||[]).forEach(u=>{ if(!u) return; u._c=em2027(u._c); if(u._a) u._a=em2027(u._a); if(!Array.isArray(u._k)||!u._k.length) u._k=[krVazia()]; u._k.forEach(k=>{ if(!k.i) k.i=novoIdKr(); }); }); }); }
 function sincronizar(id){
   const n=q(id); const a=estado.det[id]||(estado.det[id]=[]);
-  while(a.length<n) a.push({_c:hoje27()});
+  while(a.length<n) a.push({_c:hoje27(), _k:[krVazia()]});
   a.length=n;
   if(n===0){ delete estado.det[id]; delete estado.qtd[id]; }
 }
@@ -115,6 +129,17 @@ function descEm(st,it,i){
   return (t||'(sem detalhes)')+(u._c?' · data '+fmtD(u._c):'');
 }
 const resumoTxt = s => { s=String(s||'').replace(/\s+/g,' ').trim(); return s.length>110?s.slice(0,107)+'...':s; };
+function difKrs(L,rot,a,b){
+  const ma=new Map(a.map(k=>[k.i,k])), mb=new Map(b.map(k=>[k.i,k]));
+  b.forEach(k=>{
+    const o=ma.get(k.i);
+    if(!o){ L.push('KR adicionada em '+rot+': '+k.t+(k.p?' (prazo '+fmtD(k.p)+')':'')); return; }
+    if(o.t!==k.t) L.push('KR alterada em '+rot+': '+o.t+' → '+k.t);
+    if((o.p||'')!==(k.p||'')) L.push('Prazo da KR em '+rot+' ('+k.t+'): '+(o.p?fmtD(o.p):'sem prazo')+' → '+(k.p?fmtD(k.p):'sem prazo'));
+    if(!!o.c!==!!k.c) L.push((k.c?'KR concluída':'KR reaberta')+' em '+rot+': '+k.t);
+  });
+  a.forEach(k=>{ if(!mb.has(k.i)) L.push('KR removida de '+rot+': '+k.t); });
+}
 function dif(base,atual){
   base=base||VAZIO; const L=[];
   [['nome','Nome'],['tema','Especialidade']].forEach(p=>{
@@ -133,9 +158,9 @@ function dif(base,atual){
     const nb=base.qtd[it.id]||0, na=atual.qtd[it.id]||0;
     for(let i=0;i<Math.max(nb,na);i++){
       const rot=it.un+' '+(i+1)+' ('+it.nome+')';
-      if(i>=nb) L.push('Adicionado: '+rot+' · '+descEm(atual,it,i));
-      else if(i>=na) L.push('Removido: '+rot+' · '+descEm(base,it,i));
-      else { const a=descEm(base,it,i), b=descEm(atual,it,i); if(a!==b) L.push('Alterado: '+rot+': '+a+' → '+b); }
+      if(i>=nb){ const ks=krsEm(atual,it.id,i); L.push('Adicionado: '+rot+' · '+descEm(atual,it,i)+(ks.length?' · KRs: '+ks.map(k=>k.t).join('; '):'')); }
+      else if(i>=na){ const ks=krsEm(base,it.id,i); L.push('Removido: '+rot+' · '+descEm(base,it,i)+(ks.length?' · KRs: '+ks.map(k=>k.t).join('; '):'')); }
+      else { const a=descEm(base,it,i), b=descEm(atual,it,i); if(a!==b) L.push('Alterado: '+rot+': '+a+' → '+b); difKrs(L,rot,krsEm(base,it.id,i),krsEm(atual,it.id,i)); }
     }
   });
   return L;
@@ -177,6 +202,8 @@ function aplicarImport(o){
       const u={}; it.campos.forEach((c,ci)=>{ u[c.k]=String(arr[ci]||'').slice(0,80); });
       const dt=(o.dt&&o.dt[id]&&o.dt[id][i])||[];
       if(dt[0]) u._c=String(dt[0]); if(dt[1]) u._a=String(dt[1]);
+      const kl=(o.kr&&Array.isArray(o.kr[id])&&Array.isArray(o.kr[id][i]))?o.kr[id][i]:[];
+      u._k=kl.slice(0,MAX_KRS).map(x=>({i:String((x&&x[0])||novoIdKr()),t:String((x&&x[1])||'').slice(0,140),p:prazoKr(x&&x[2]),c:(x&&x[3])?1:0})).filter(k=>k.t.trim());
       return u;
     });
   });
@@ -186,6 +213,20 @@ function aplicarImport(o){
 
 /* ===== Render ===== */
 const $ = id => document.getElementById(id);
+const EX_KR = ['Ex.: concluir o curso preparatório','Ex.: fazer 3 simulados com pelo menos 80%','Ex.: agendar a prova','Ex.: fazer a prova e passar com pelo menos 70%'];
+function blocoKrs(it,i){
+  const ks=krsDe(it.id,i), ok=ks.filter(k=>k.c&&String(k.t||'').trim()).length, tot=krsPreench(it.id,i).length;
+  const pre='kr-'+it.id+'-'+i+'-';
+  return '<div class="krs-item"><h6>KRs do item <span class="krprog">'+(tot?ok+'/'+tot+' concluídas':'cadastre ao menos uma')+'</span></h6>'+
+    (i===0?'<p class="krhint">As KRs são as etapas para chegar lá. Ex. numa certificação: estudar, fazer simulados com uma meta de %, agendar a prova e fazer a prova com uma meta de %.</p>':'')+
+    '<ol class="krl">'+ks.map((k,n)=>
+      '<li class="kr-li'+(k.c?' feita':'')+'"><span class="kn">'+(n+1)+'</span>'+
+      '<input type="text" class="krt" id="'+pre+k.i+'-t" maxlength="140" data-kru="'+it.id+'|'+i+'|'+k.i+'" data-krf="t" placeholder="'+esc(EX_KR[n]||'Descreva a etapa e a meta')+'" aria-label="KR '+(n+1)+' de '+esc(tituloUnidade(it,i))+'" value="'+esc(k.t||'')+'" autocomplete="off">'+
+      '<input type="date" class="krp" id="'+pre+k.i+'-p" min="2027-01-01" max="2027-12-31" data-kru="'+it.id+'|'+i+'|'+k.i+'" data-krf="p" aria-label="Prazo da KR '+(n+1)+'" value="'+esc(prazoKr(k.p))+'">'+
+      '<label class="krc"><input type="checkbox" id="'+pre+k.i+'-c" data-kru="'+it.id+'|'+i+'|'+k.i+'" data-krf="c"'+(k.c?' checked':'')+'> Concluída</label>'+
+      '<button type="button" class="btn ghost mini" data-kra="del" data-kru="'+it.id+'|'+i+'|'+k.i+'" aria-label="Remover a KR '+(n+1)+'">Remover</button></li>').join('')+'</ol>'+
+    '<button type="button" class="btn ghost mini" data-kra="add" data-kru="'+it.id+'|'+i+'|"'+(ks.length>=MAX_KRS?' disabled':'')+'>+ Adicionar KR</button></div>';
+}
 function blocosUnidades(it){
   let h='';
   for(let i=0;i<q(it.id);i++){
@@ -204,7 +245,7 @@ function blocosUnidades(it){
           ctl = c.mes ? '<input type="month" '+attrs+' min="2027-01" max="2027-12" value="'+esc(/^2027-\d{2}$/.test(v)?v:'')+'">' : '<input type="text" '+attrs+' maxlength="80" placeholder="'+esc(c.ph||'')+'" value="'+esc(v)+'" autocomplete="off">';
         }
         return '<label for="'+fid+'">'+esc(c.l)+ctl+'</label>';
-      }).join('')+'<label for="d-'+it.id+'-'+i+'-_c" class="datafield">Data do item<input type="date" min="2027-01-01" max="2027-12-31" id="d-'+it.id+'-'+i+'-_c" data-id="'+it.id+'" data-i="'+i+'" data-k="_c" value="'+esc(((estado.det[it.id]||[])[i]||{})._c||hoje27())+'"></label></div></div>';
+      }).join('')+'<label for="d-'+it.id+'-'+i+'-_c" class="datafield">Data do item<input type="date" min="2027-01-01" max="2027-12-31" id="d-'+it.id+'-'+i+'-_c" data-id="'+it.id+'" data-i="'+i+'" data-k="_c" value="'+esc(((estado.det[it.id]||[])[i]||{})._c||hoje27())+'"></label></div>'+blocoKrs(it,i)+'</div>';
   }
   return h;
 }
@@ -244,8 +285,8 @@ function arquetipo(){
 /* Progresso da ficha: pontos gastos, campos preenchidos, nome e, para o líder, o mínimo da KR3 */
 function progresso(){
   const p=FRENTES.map(f=>Math.min(1,gasto(f)/Math.max(1,requerido(f))));
-  const tot=TODOS.reduce((t,it)=>t+q(it.id)*camposAtivos(it).length,0);
-  p.push(tot?(tot-faltando())/tot:0);
+  const tot=TODOS.reduce((t,it)=>t+q(it.id)*(camposAtivos(it).length+1),0);
+  p.push(tot?(tot-faltando()-semKrs())/tot:0);
   p.push((estado.nome||'').trim()?1:0);
   if(CFG.lider) p.push(Math.min(1,creditosTotal()/MIN_KR3_LIDER));
   return Math.round(p.reduce((a,b)=>a+b,0)/p.length*100);
@@ -325,6 +366,11 @@ function renderKr3(){
   const itens=box.querySelector('.items');
   KR3.itens.forEach(it=>itens.appendChild(cartao(it,null)));
 }
+function krResumo(it,k){
+  const ks=krsPreench(it.id,k);
+  if(!ks.length) return '<ul class="krres"><li><span class="faltou">cadastrar as KRs do item</span></li></ul>';
+  return '<ul class="krres">'+ks.map(x=>'<li class="'+(x.c?'feita':'')+'">'+(x.c?'&#10003; ':'&#9675; ')+esc(x.t)+(x.p?' <span class="dt">· prazo '+esc(fmtD(x.p))+'</span>':'')+'</li>').join('')+'</ul>';
+}
 function renderResumo(){
   const partes = FRENTES.concat([KR3]).map(f=>{
     const kr3=f===KR3;
@@ -332,7 +378,7 @@ function renderResumo(){
       let us='';
       for(let k=0;k<q(i.id);k++){
         const d=descUnidade(i,k);
-        us += '<li>'+esc(tituloUnidade(i,k))+': '+(d?esc(d):'<span class="faltou">preencher detalhes</span>')+(regUnidade(i,k)?' <span class="dt">· '+esc(regUnidade(i,k))+'</span>':'')+'</li>';
+        us += '<li>'+esc(tituloUnidade(i,k))+': '+(d?esc(d):'<span class="faltou">preencher detalhes</span>')+(regUnidade(i,k)?' <span class="dt">· '+esc(regUnidade(i,k))+'</span>':'')+krResumo(i,k)+'</li>';
       }
       const pts = kr3 ? q(i.id)*i.credito+(CFG.lider?' pts':' créd.') : q(i.id)*i.custo+' pts';
       return '<li><strong>'+q(i.id)+'× '+esc(i.nome)+'</strong> ('+pts+')<ul>'+us+'</ul></li>';
@@ -346,15 +392,16 @@ function renderResumo(){
 }
 /* Código da ficha (versão 3): dados em base64 para o líder consolidar; terminador ~ */
 function objFicha(comHist,histPar){
-  const q2={}, d={}, dt={};
+  const q2={}, d={}, dt={}, kr={};
   TODOS.forEach(it=>{
     if(q(it.id)>0){
       q2[it.id]=q(it.id);
       d[it.id]=Array.from({length:q(it.id)},(_,i)=>it.campos.map(c=>valor(it.id,i,c.k).slice(0,80)));
       dt[it.id]=Array.from({length:q(it.id)},(_,i)=>{ const u=(estado.det[it.id]||[])[i]||{}; return [u._c||'',u._a||'']; });
+      kr[it.id]=Array.from({length:q(it.id)},(_,i)=>krsPreench(it.id,i).slice(0,MAX_KRS).map(k=>[k.i,String(k.t).trim().slice(0,140),prazoKr(k.p),k.c?1:0]));
     }
   });
-  const obj={v:4,l:CFG.lider?1:0,n:(estado.nome||'').trim(),t:(estado.tema||'').trim(),o:(estado.objetivo||'').trim(),j:estado.diario.map(x=>[x.d,x.t]),q:q2,d:d,dt:dt};
+  const obj={v:4,l:CFG.lider?1:0,n:(estado.nome||'').trim(),t:(estado.tema||'').trim(),o:(estado.objetivo||'').trim(),j:estado.diario.map(x=>[x.d,x.t]),q:q2,d:d,dt:dt,kr:kr};
   if(comHist) obj.h=histPar||estado.hist;
   return obj;
 }
@@ -389,7 +436,11 @@ function montarTexto(){
     if(!its.length) L.push('  - nenhum item');
     its.forEach(i=>{
       L.push('  - '+q(i.id)+'x '+i.nome+' ('+(kr3?q(i.id)*i.credito+(CFG.lider?' pts':' créditos'):q(i.id)*i.custo+' pts')+')');
-      for(let k=0;k<q(i.id);k++) L.push('      '+tituloUnidade(i,k)+': '+(descUnidade(i,k)||'(sem detalhes)')+(regUnidade(i,k)?' ['+regUnidade(i,k)+']':''));
+      for(let k=0;k<q(i.id);k++){
+        L.push('      '+tituloUnidade(i,k)+': '+(descUnidade(i,k)||'(sem detalhes)')+(regUnidade(i,k)?' ['+regUnidade(i,k)+']':''));
+        const ks=krsPreench(i.id,k);
+        if(!ks.length) L.push('          KRs: (nenhuma cadastrada)'); else ks.forEach(x=>L.push('          KR '+txtKr(x)));
+      }
     });
     L.push('');
   });
@@ -418,6 +469,7 @@ function avisos(){
   const a=[];
   if(!FRENTES.every(f=>gasto(f)===requerido(f))) a.push('ainda há pontos sem gastar');
   const n=faltando(FRENTES.flatMap(f=>f.itens)); if(n) a.push(plural(n,'campo sem preencher','campos sem preencher'));
+  const nk=semKrs(); if(nk) a.push(plural(nk,'item sem KRs','itens sem KRs'));
   return a.length?' Atenção: '+a.join(' e ')+'.':'';
 }
 
@@ -482,6 +534,29 @@ function iniciarFicha(opts){
     const foco=raiz.querySelector('button[data-id="'+id+'"][data-a="'+b.dataset.a+'"]:not(:disabled)')||raiz.querySelector('button[data-id="'+id+'"]:not(:disabled)');
     if(foco) foco.focus();
   });
+  /* KRs do item: adicionar e remover */
+  raiz.addEventListener('click',e=>{
+    const b=e.target.closest('button[data-kra]'); if(!b) return;
+    const [id,i,kid]=b.dataset.kru.split('|'), u=(estado.det[id]||[])[+i]; if(!u) return;
+    if(!Array.isArray(u._k)) u._k=[];
+    let foco=null;
+    if(b.dataset.kra==='add'){ if(u._k.length>=MAX_KRS) return; const k=krVazia(); u._k.push(k); foco='kr-'+id+'-'+i+'-'+k.i+'-t'; }
+    else { u._k=u._k.filter(k=>k.i!==kid); if(!u._k.length){ const k=krVazia(); u._k.push(k); foco='kr-'+id+'-'+i+'-'+k.i+'-t'; } }
+    u._a=hoje27(); atualizar();
+    const x=foco?$(foco):raiz.querySelector('[data-kra="add"][data-kru^="'+id+'|'+i+'|"]'); if(x) x.focus();
+  });
+  /* KRs do item: texto, prazo e conclusão */
+  const editarKr=e=>{
+    const t=e.target; if(!t.dataset || t.dataset.krf===undefined) return;
+    const [id,i,kid]=t.dataset.kru.split('|'), u=(estado.det[id]||[])[+i]; if(!u||!Array.isArray(u._k)) return;
+    const k=u._k.find(x=>x.i===kid); if(!k) return;
+    if(t.dataset.krf==='t') k.t=t.value.slice(0,140);
+    else if(t.dataset.krf==='p'){ k.p=prazoKr(t.value); if(t.value!==k.p) t.value=k.p; }
+    else { k.c=t.checked?1:0; const li=t.closest('li'); if(li) li.classList.toggle('feita',!!k.c); const pg=t.closest('.krs-item'); if(pg){ const ok=u._k.filter(x=>x.c&&String(x.t||'').trim()).length, tot=u._k.filter(x=>String(x.t||'').trim()).length; pg.querySelector('.krprog').textContent=tot?ok+'/'+tot+' concluídas':'cadastre ao menos uma'; } }
+    if(!u._c) u._c=hoje27(); u._a=hoje27();
+    renderTopo(); renderResumo(); salvar();
+  };
+  raiz.addEventListener('input',editarKr); raiz.addEventListener('change',editarKr);
   raiz.addEventListener('input',e=>{
     const t=e.target; if(!t.dataset || t.dataset.k===undefined) return;
     const a=estado.det[t.dataset.id]; if(!a) return;

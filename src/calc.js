@@ -1,7 +1,9 @@
 /* ===== Cálculo e blocos de leitura de uma ficha (usados no painel e na Mesa) ===== */
+const krsDoObj = (o,id,u) => { const l=(o.kr&&Array.isArray(o.kr[id])&&Array.isArray(o.kr[id][u]))?o.kr[id][u]:[]; return l.map(x=>({t:String((x&&x[1])||'').trim(),p:/^2027-\d\d-\d\d$/.test((x&&x[2])||'')?x[2]:'',c:(x&&x[3])?1:0})).filter(k=>k.t); };
+const krTxt = k => (k.c?'[x] ':'[ ] ')+k.t+(k.p?' (prazo '+fmtD(k.p)+')':'');
 function calcular(o){
   const r = { nome:String(o.n||'').trim()||'(sem nome)', area:String(o.t||'').trim(), lider:!!o.l,
-    pts:{}, req:{}, cred:{kr1:0,kr2:0}, itens:[], kr3n:0, kr3pts:0, faltaKr3:false, desconhecidos:0, versaoAntiga:!(o.v>=3), hist:Array.isArray(o.h)?o.h:[], atual:'', obj:String(o.o||''), diario:(Array.isArray(o.j)?o.j:[]).map(x=>({d:String((x&&x[0])||''),t:String((x&&x[1])||'')})) };
+    krTot:0, krOk:0, semKr:0, pts:{}, req:{}, cred:{kr1:0,kr2:0}, itens:[], kr3n:0, kr3pts:0, faltaKr3:false, desconhecidos:0, versaoAntiga:!(o.v>=3), hist:Array.isArray(o.h)?o.h:[], atual:'', obj:String(o.o||''), diario:(Array.isArray(o.j)?o.j:[]).map(x=>({d:String((x&&x[0])||''),t:String((x&&x[1])||'')})) };
   FRENTES.forEach(f=>{ r.pts[f.id]=0; });
   Object.keys(o.q).forEach(id=>{
     const n = Math.max(0, Math.floor(Number(o.q[id])||0));
@@ -29,7 +31,9 @@ function calcular(o){
     }
     if(fr) r.pts[fr.id]+=n*it.custo; else { r.kr3n+=n; r.kr3pts+=n*it.credito; }
     const dts=(o.dt&&o.dt[id])||[]; dts.forEach(p=>{ (p||[]).forEach(x=>{ if(x&&String(x)>r.atual) r.atual=String(x); }); });
-    r.itens.push({id, n, nome:it.nome, un:it.un, det, dt:Array.from({length:n},(_,u)=>{ const p=dts[u]||[]; return p[0]?(p[1]&&p[1]!==p[0]?fmtD(p[0])+' (editado em '+fmtD(p[1])+')':fmtD(p[0])):''; })});
+    const krs=Array.from({length:n},(_,u)=>krsDoObj(o,id,u));
+    krs.forEach(l=>{ r.krTot+=l.length; r.krOk+=l.filter(k=>k.c).length; if(!l.length) r.semKr++; });
+    r.itens.push({id, n, nome:it.nome, un:it.un, det, krs, dt:Array.from({length:n},(_,u)=>{ const p=dts[u]||[]; return p[0]?(p[1]&&p[1]!==p[0]?fmtD(p[0])+' (editado em '+fmtD(p[1])+')':fmtD(p[0])):''; })});
   });
   if(r.hist.length){ const t=r.hist[r.hist.length-1].t||''; r.atual=t.slice(0,10)>r.atual?t.slice(0,10):r.atual; r.atualT=t; }
   FRENTES.forEach(f=>{ r.req[f.id]=(r.lider?f.orcLider:f.orcamento)-r.cred[f.id]; });

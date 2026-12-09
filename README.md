@@ -14,6 +14,9 @@ Três páginas estáticas, sem servidor e sem dependências externas:
 Atenção: o endereço do painel do líder é público para quem tiver o link. O painel não guarda dados do time:
 ele só lê os arquivos que você carregar, dentro do seu navegador.
 
+## KRs do item
+Cada item escolhido na ficha (cada unidade, como "Certificação 1") tem a sua lista de KRs: as etapas para chegar lá. Cada KR tem descrição (com a meta), prazo opcional em 2027 e a marca de concluída. É preciso cadastrar ao menos uma; sem isso o item aparece como pendente (aviso, sem bloquear). As KRs entram no backup, no histórico (adicionada, alterada, concluída, removida), na Mesa, no consolidado e no CSV. Marcar uma KR como concluída não muda os pontos.
+
 ## Como os dados funcionam
 - A ficha é salva automaticamente no navegador (localStorage). Trocar de navegador ou de computador não leva a ficha junto.
 - **Fazer backup** baixa um arquivo `.json` (ficha, datas e histórico). **Importar backup** restaura esse arquivo.

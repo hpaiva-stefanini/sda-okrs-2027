@@ -2,7 +2,7 @@ const fs=require('fs'), path=require('path');
 const R=p=>fs.readFileSync(path.join(__dirname,p),'utf8').replace(/\r\n/g,'\n');
 const svg0=n=>'<svg class="ic" viewBox="0 0 24 24" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="9"/><circle cx="12" cy="12" r="5"/><circle cx="12" cy="12" r="1"/></svg>';
 const engine=R('engine.js');
-const FAV='<link rel="icon" type="image/png" href="data:image/png;base64,'+fs.readFileSync(path.join(__dirname,'favicon.png')).toString('base64')+'">';
+const FAV='<link rel="icon" type="image/svg+xml" href="data:image/svg+xml;base64,'+fs.readFileSync(path.join(__dirname,'favicon.svg')).toString('base64')+'">\n<link rel="icon" type="image/png" sizes="128x128" href="data:image/png;base64,'+fs.readFileSync(path.join(__dirname,'favicon.png')).toString('base64')+'">';
 const comIcone=h=>h.replace('</title>',()=>'</title>\n'+FAV);
 let css=R('shared.css').replace('#msg{','#msg,#f-msg{');
 css+=`

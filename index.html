@@ -173,7 +173,7 @@ footer{padding:48px 0 64px;color:var(--muted);font-size:.9rem}
 .diario{margin:16px 0}
 .dia-lista{list-style:none;margin:10px 0;padding:0;display:grid;gap:8px}
 .dia-lista li{display:flex;gap:12px;align-items:flex-start;border:1px solid var(--line);border-left:4px solid var(--accent);border-radius:8px;padding:10px 12px;background:var(--surface)}
-.dia-data{flex:none;width:46px;text-align:center;background:var(--ink);color:#fff;border-radius:6px;padding:4px 0}
+.dia-data{flex:none;width:46px;text-align:center;background:#14213d;color:#fff;border-radius:6px;padding:4px 0}
 .dia-data b{display:block;font:700 1.15rem/1.1 var(--display)}.dia-data small{font:600 .6rem/1 var(--display);letter-spacing:.1em;text-transform:uppercase;color:#7be0d6}
 .dia-lista p{flex:1;margin:2px 0 0;white-space:pre-wrap;overflow-wrap:anywhere}
 .btn.mini{padding:2px 8px;font-size:.75rem;flex:none}
@@ -272,8 +272,9 @@ h4.reg{margin:0 0 14px;font:700 .8rem var(--display);letter-spacing:.14em;text-t
 .fmodal{position:fixed;inset:0;z-index:1000;background:rgba(6,10,20,.66);display:flex;align-items:stretch;justify-content:center;padding:max(10px,2vh) 10px}
 .fmodal[hidden]{display:none}
 .fmodal-box{display:flex;flex-direction:column;width:min(1100px,100%);background:var(--bg);border:1px solid var(--line);border-radius:14px;overflow:hidden;box-shadow:0 20px 60px rgba(0,0,0,.45)}
-.fmodal-bar{display:flex;align-items:center;justify-content:space-between;gap:12px;padding:10px 16px;background:var(--ink);color:#f4f6fb;flex:none}
-.fmodal-bar b{font:700 1rem var(--display);letter-spacing:.06em;text-transform:uppercase}
+.fmodal-bar{display:flex;align-items:center;justify-content:space-between;gap:12px;padding:10px 16px;background:#0a0f1c;color:#f4f6fb;border-bottom:2px solid #4fd1c5;flex:none}
+.fmodal-bar b{font:700 1rem var(--display);letter-spacing:.06em;text-transform:uppercase;color:#f4f6fb}
+.fmodal-bar .btn.ghost{background:transparent;color:#7be0d6;border-color:#7be0d6}.fmodal-bar .btn.ghost:hover{background:#7be0d6;color:#06201f}
 .fmodal-body{overflow:auto;padding:16px;flex:1}
 .abrir-ficha{margin:8px 0 0}
 a.btn{display:inline-block;font:700 .95rem var(--display);letter-spacing:.04em;padding:11px 20px;border-radius:8px;border:2px solid var(--accent);background:var(--accent);color:var(--accent-ink);text-decoration:none}
@@ -462,14 +463,6 @@ a.btn:hover{filter:brightness(1.08)}a.btn:focus-visible{outline:3px solid var(--
   <div class="wrap">Fonte: Playbook de Liderança Técnica SDA, versão 1. Os pontos e totais desta página são uma proposta para 2027. A ficha fica salva só neste navegador e não é enviada para ninguém: você entrega o PDF ao seu líder.</div>
 </footer>
 
-
-<button type="button" class="fab" id="fab-ficha" data-abrir-ficha aria-haspopup="dialog" aria-label="Abrir minha ficha"><svg class="ic" viewBox="0 0 24 24" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="9"/><circle cx="12" cy="12" r="5"/><circle cx="12" cy="12" r="1"/></svg><span>Minha ficha</span></button>
-<div class="fmodal" id="ficha-modal" role="dialog" aria-modal="true" aria-labelledby="ficha-modal-t" hidden>
-  <div class="fmodal-box">
-    <div class="fmodal-bar"><b id="ficha-modal-t">Minha ficha · OKRs 2027</b><button type="button" class="btn ghost" id="ficha-fechar" style="color:#f4f6fb;border-color:#7be0d6">Fechar</button></div>
-    <div class="fmodal-body" id="ficha-corpo"><div id="ficha-root"></div></div>
-  </div>
-</div>
 <script>
 /* ===== Configuração compartilhada: orçamentos, pontos, limites e campos ===== */
 const CAMPO_FORN = {k:'f', l:'Fornecedor', ph:'Ex.: IBM, Databricks, Microsoft'};

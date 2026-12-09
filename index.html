@@ -959,11 +959,26 @@ function baixarArquivo(nome,texto){
 }
 /* arquivo de backup -> objeto da ficha (ou null) */
 function lerBackup(texto){
+  texto=String(texto||'').replace(/^\uFEFF/,'').trim();   // tira o BOM que o Notepad e o PowerShell gravam
   try{
     const j=JSON.parse(texto);
-    const o=j && j.formato==='okr27-backup' ? j.ficha : null;
-    return (o && typeof o==='object' && o.q && typeof o.q==='object') ? o : null;
-  }catch(e){ return null; }
+    const o=(j && j.formato==='okr27-backup') ? j.ficha : (j && j.ficha && j.ficha.q) ? j.ficha : (j && j.q && typeof j.q==='object') ? j : null;
+    if(o && typeof o==='object' && o.q && typeof o.q==='object') return o;
+    return null;
+  }catch(e){}
+  /* texto com o código da ficha (OKR27:...~), como o do resumo copiado */
+  const m=/OKR27:([A-Za-z0-9+\/=\s]*?)~/.exec(texto);
+  return m ? decodificar(m[1].replace(/\s+/g,'')) : null;
+}
+/* por que um arquivo não serviu, em linguagem simples */
+function motivoBackup(texto){
+  texto=String(texto||'').replace(/^\uFEFF/,'').trim();
+  if(!texto) return 'O arquivo está vazio.';
+  try{
+    const j=JSON.parse(texto);
+    if(j && j.formato==='okr27-campanha') return 'Este é o backup da campanha, não de uma ficha. Use Carregar backup da campanha, na seção Importar e guardar.';
+    return 'Este arquivo é um JSON, mas não é um backup de ficha de OKRs. Escolha o arquivo gerado por "Fazer backup".';
+  }catch(e){ return 'O arquivo não é um JSON válido (pode estar cortado ou alterado). Escolha o arquivo gerado por "Fazer backup".'; }
 }
 function montarTexto(){
   const L = ['FICHA DE OKRs 2027'+(CFG.lider?' (LÍDER)':''),'Nome: '+(estado.nome||'(não informado)'),'Área: '+(estado.tema||'(não informada)'),''];
@@ -1034,7 +1049,7 @@ function iniciarFicha(opts){
       '<div class="summary"><h4 class="reg">Registro do personagem</h4><div class="sumgrid" id="f-sumgrid"></div><div class="diario"><h4 class="reg">Diário do personagem</h4><p class="hint">Registre ao longo do ano o que mudou e por que, ligando cada anotação aos pontos que você distribuiu. Ex.: "Troquei a certificação de Databricks pela da AWS porque o cliente mudou de nuvem."</p><div id="f-diario"></div>'+
         '<div class="novo"><label for="f-dia-txt">Nova anotação <small>(a data de hoje é registrada automaticamente)</small></label><textarea id="f-dia-txt" maxlength="400" rows="3" placeholder="O que mudou ou o que você concluiu, e por quê"></textarea><div class="novo-acoes"><button type="button" class="btn" id="f-dia-add">Adicionar ao diário</button></div></div></div><div id="f-hist" class="hist"></div>'+
         '<p id="f-salvo" class="hint"></p><div class="actions"><button type="button" class="btn" id="f-salvar">Salvar</button><button type="button" class="btn" id="f-backup">Fazer backup</button>'+
-        '<button type="button" class="btn ghost" id="f-imp">Importar backup</button><input type="file" id="f-arq" accept="application/json,.json" hidden>'+
+        '<button type="button" class="btn ghost" id="f-imp">Importar backup</button><input type="file" id="f-arq" accept="application/json,.json,.txt,text/plain" hidden>'+
         '<button type="button" class="btn ghost" id="f-copiar">Copiar resumo</button>'+
         (CFG.extra?'<button type="button" class="btn ghost" id="f-extra">'+esc(CFG.extra.rotulo)+'</button>':'')+
         '<button type="button" class="btn ghost" id="f-limpar">Zerar ficha</button>'+
@@ -1168,7 +1183,7 @@ function iniciarFicha(opts){
     const f=e.target.files&&e.target.files[0]; e.target.value=''; if(!f) return;
     let o=null;
     try{ o=lerBackup(await f.text()); }catch(x){ o=null; }
-    if(!o){ msg.textContent='Este arquivo não é um backup desta ficha. Escolha um arquivo .json gerado por "Fazer backup".'; return; }
+    if(!o){ let t=''; try{ t=await f.text(); }catch(x){} msg.textContent=motivoBackup(t); return; }
     if(!!o.l!==!!CFG.lider){ msg.textContent=o.l?'Este backup é de uma ficha de líder. Importe-o na ficha do líder.':'Este backup é de uma ficha do time. Importe-o na ficha do time.'; return; }
     if(vazia()){ concluirImport(o); return; }
     conf.hidden=false;

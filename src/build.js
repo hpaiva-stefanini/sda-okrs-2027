@@ -1,5 +1,5 @@
 const fs=require('fs'), path=require('path');
-const R=p=>fs.readFileSync(path.join(__dirname,p),'utf8');
+const R=p=>fs.readFileSync(path.join(__dirname,p),'utf8').replace(/\r\n/g,'\n');
 const svg0=n=>'<svg class="ic" viewBox="0 0 24 24" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="9"/><circle cx="12" cy="12" r="5"/><circle cx="12" cy="12" r="1"/></svg>';
 const engine=R('engine.js');
 let css=R('shared.css').replace('#msg{','#msg,#f-msg{');
